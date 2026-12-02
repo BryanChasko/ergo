@@ -210,8 +210,8 @@ rates checked on 2026-12-02 from the [sagemaker us-west-2 offer file](https://pr
 | ------------------ | --------------------- | ------------: | ----------: | -----------: | -------------: |
 | sagemaker training | `ml.p5en.48xlarge`    |        72.795 |      291.18 |     1,747.08 |       6,988.32 |
 | ec2 training       | `p5e.48xlarge`        |        63.296 |      253.18 |     1,519.10 |       6,076.42 |
-| sagemaker training | `ml.p6-b200.48xlarge` |       131.023 |      524.09 |     3,144.55 |      12,578.18 |
-| ec2 training       | `p6-b200.48xlarge`    |       113.933 |      455.73 |     2,734.39 |      10,937.55 |
+| sagemaker training | `ml.p6-b200.48xlarge` |     131.02272 |      524.09 |     3,144.55 |      12,578.18 |
+| ec2 training       | `p6-b200.48xlarge`    |      113.9328 |      455.73 |     2,734.39 |      10,937.55 |
 
 total training compute is `node_count * hours * usd_per_node_hour`. the four-node column is only a multiplier example. full fine-tuning memory, optimizer state, checkpoint size, data, and storage are not estimated. a parameter-efficient recipe would change the envelope and is unverified for ergo.
 
