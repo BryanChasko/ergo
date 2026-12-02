@@ -94,15 +94,15 @@ exit gate: the fixture suite produces result rows and a report on bedrock, with 
 
 open weights are the priority. self-hosting is one option, not the goal.
 
-| option                                   | operations model                                            | current fit for ergo                                                                    | role                                |
-| ---------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------- | ----------------------------------- |
-| bedrock custom model import              | managed import and inference                                | no. the text-model limit is 200 gb, mxfp4 is 626 gb, and the architecture is not listed | ruled out for the current artifacts |
-| bedrock marketplace                      | catalog with deployment to a sagemaker endpoint             | ergo is not in the current compatibility table                                          | not a current path                  |
-| sagemaker ai real-time endpoint with lmi | managed infrastructure, customer-managed model and endpoint | candidate. lmi supports vllm and multi-gpu inference; ergo container and fit unverified | first open-weight smoke             |
-| ec2 with vllm or sglang                  | self-managed host and endpoint                              | candidate. the model card documents both servers; sizing is unverified                  | fallback and control baseline       |
-| lambda or agentcore runtime              | serverless or agent runtime                                 | not a model-weight hosting path for this artifact                                       | not used for open-weight hosting    |
+| option                                   | operations model                                            | current fit for ergo                                                                                      | role                                |
+| ---------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| bedrock custom model import              | managed import and inference                                | no. the text-model limit is 200 gb, mxfp4 is 626 gb, and the architecture is not listed                   | ruled out for the current artifacts |
+| bedrock marketplace                      | catalog with deployment to a sagemaker endpoint             | ergo is not in the current compatibility table                                                            | not a current path                  |
+| sagemaker ai real-time endpoint with lmi | managed infrastructure, customer-managed model and endpoint | candidate. us-west-2 lists `ml.p5en.48xlarge` hosting at $72.795/hr; ergo container support is unverified | first open-weight smoke             |
+| ec2 with vllm or sglang                  | self-managed host and endpoint                              | candidate. `p5e.48xlarge` is $63.296/hr in us-west-2; sizing is unverified                                | fallback and control baseline       |
+| lambda or agentcore runtime              | serverless or agent runtime                                 | not a model-weight hosting path for this artifact                                                         | not used for open-weight hosting    |
 
-the first open-weight milestone is a managed-endpoint smoke, not a hand-built host. preflight sagemaker ai first. if quota, container support, or instance fit blocks it, use a bounded ec2 smoke. plan both, execute one at a time behind an explicit budget.
+the first open-weight milestone is a managed-endpoint smoke, not a hand-built host. preflight sagemaker ai first with `ml.p5en.48xlarge`. the us-west-2 sagemaker offer file lists that hosting product and does not list `ml.p5e.48xlarge` hosting. if quota, container support, or instance fit blocks the managed path, use a bounded ec2 smoke on `p5e.48xlarge`. plan both, execute one at a time behind an explicit budget.
 
 for either path:
 
@@ -182,6 +182,29 @@ sagemaker ai real-time endpoints use the same gpu instance families. the differe
 
 aws instance memory figures come from the [p5](https://aws.amazon.com/ec2/instance-types/p5/) and [p6](https://aws.amazon.com/ec2/instance-types/p6/) instance pages. they are weight-fit candidates, not validated ergo recipes.
 
+## smoke cost and teardown
+
+planning rates checked on 2026-12-02 for us-west-2 on-demand. these are estimates, not a quote. the first smoke duration is unknown until model download and startup are measured.
+
+| path      | instance           | usd/hour | 1 hour | 2 hours | 4 hours |
+| --------- | ------------------ | -------: | -----: | ------: | ------: |
+| sagemaker | `ml.p5en.48xlarge` |   72.795 |  72.80 |  145.59 |  291.18 |
+| ec2       | `p5e.48xlarge`     |   63.296 |  63.30 |  126.59 |  253.18 |
+| ec2       | `p6-b200.48xlarge` |  113.933 | 113.93 |  227.87 |  455.73 |
+
+rates come from the public [ec2 price map](https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/US%20West%20%28Oregon%29/Linux/index.json) and [sagemaker us-west-2 offer file](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/current/us-west-2/index.json). the sagemaker offer file does not list a p6-b200 hosting rate, so p6 is an ec2-only row. confirm the account and region rate in the [aws pricing calculator](https://calculator.aws/) before execution.
+
+these figures exclude s3, ebs, data transfer, cloudwatch, and bedrock token charges. the bedrock us fixture cost is `(input_tokens / 1,000,000 * $1.10) + (output_tokens / 1,000,000 * $3.30)`. the run manifest must set an explicit cap before `--execute`.
+
+### zero-compute teardown
+
+- wrap create, invoke, and verification in `try/finally`.
+- for sagemaker, delete the endpoint, endpoint configuration, and model in `finally`.
+- for ec2, terminate the instance in `finally` and confirm that attached volumes are deleted.
+- poll until the endpoint is not found or the instance is `terminated`. a delete request alone is not proof.
+- run a post-check with `list-endpoints` and `describe-instances`. an aws budget alert is a backstop, not teardown.
+- delete model artifacts from s3 if the goal is zero ongoing storage cost. otherwise record the remaining storage cost.
+
 ## open-weight ladder
 
 | rung                    | when    | how                                                                                                      | what it proves                             |
@@ -222,7 +245,7 @@ exit gate: the hosted fixture contract completes, result rows reconcile, no prot
 
 ### phase 3: open-weight hosting smoke
 
-- preflight a sagemaker ai real-time endpoint with lmi and vllm first. fall back to ec2 with vllm or sglang if quota, container support, or instance fit blocks the managed path.
+- preflight a sagemaker ai real-time endpoint with lmi and vllm on `ml.p5en.48xlarge` first. fall back to ec2 `p5e.48xlarge` with vllm or sglang if quota, container support, or instance fit blocks the managed path.
 - serve `Amazon-FMR/Ergo` mxfp4.
 - run the same fixtures with the same context hashes as bedrock.
 - record hosting option, startup seconds, instance type, gpu count, precision, memory headroom, throughput, concurrency, hourly cost, and verifier output.
