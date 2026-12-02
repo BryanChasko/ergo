@@ -2,7 +2,7 @@
 
 ## 2026-12-02
 
-- created private repository `BryanChasko/ergo`. pr 1 through pr 4 are merged. the roadmap and pilot are documented in this repository.
+- created private repository `BryanChasko/ergo`. pr 1 through pr 5 are merged. the roadmap and pilot are documented in this repository.
 - verified `amazon-ergo` in `kiro-cli chat --list-models --format json`: 1,048,576-token context in the model card, 1.2x credit multiplier in kiro.
 - added a standard-library probe, offline tests, pre-push check, and the evaluation manifest in `evals/tasks.json`.
 - `python3 -m ergo_lab smoke` exited 0 in 10.975 seconds. stdout was `ergo-ok`; the command used `--trust-tools=` and granted no tools.
