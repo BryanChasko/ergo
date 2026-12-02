@@ -11,8 +11,7 @@
 
 1. verify the bedrock model id, regions, and tool-use contract before writing a bedrock client.
 2. run the six ec2 harness tasks only after the provider seam is verified. keep the lambda harness external until its output checker exists.
-3. run the six ec2 harness tasks only after the provider seam is verified. keep the lambda harness external until its output checker exists.
-4. keep the december 17 ember workshop meta-only. use ergo for preparation and checks, not image judging.
+3. keep the december 17 ember workshop meta-only. use ergo for preparation and checks, not image judging.
 
 ## not done
 
