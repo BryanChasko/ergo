@@ -287,7 +287,9 @@ fixtures prove the pipeline contract, not model quality or retrieval lift.
 | repetitions | 1                                                                                                |
 | rows        | one per fixture and context arm, plus startup and serving metrics                                |
 
-preflight the sagemaker path first. if quota, container support, or instance fit blocks it, use the ec2 path through `ops/run-gpu`. plan both, execute one at a time behind an explicit budget. stop the endpoint or instance in the same run. a capacity or support failure blocks that path and does not trigger a different model.
+preflight the sagemaker path first. if quota, container support, or instance fit blocks it, use the ec2 path through `ops/run-gpu`. plan both, execute one at a time behind an explicit budget. delete the endpoint and endpoint configuration, or terminate the instance, in the same run. a capacity or support failure blocks that path and does not trigger a different model.
+
+for recurring sporadic runs, preflight asynchronous inference with scale-to-zero. serverless inference is not a candidate: it has a 6 gb memory limit and no gpu support. sources: [asynchronous inference](https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html) and [serverless inference](https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html).
 
 ### phase 4: real-task controlled generation
 
@@ -358,7 +360,7 @@ reports show paired per-task outcomes and exact counts. small task sets are pilo
 - `bin/check` runs offline with mocked clients only.
 - `rag run` is dry-run by default. `--execute` is required for any model or aws call.
 - the driver stops before a call that would exceed `--max-cost-usd`, default 10 dollars for the hosted pilot.
-- the open-weight smoke has a separate explicit gpu budget and stops the endpoint or instance in the same run.
+- the open-weight smoke has a separate explicit gpu budget. a sagemaker real-time endpoint bills while `InService` even when idle, so the smoke deletes the endpoint and endpoint configuration in the same run. ec2 instances are terminated in the same run. no endpoint is left running between evaluation runs.
 - every bedrock call sets `maxTokens=8192`.
 - the bedrock preflight uses the literal profile and region:
 
@@ -402,7 +404,7 @@ exit gate: offline tests pass, the hosted fixture contract completes, result row
 - serve `Amazon-FMR/Ergo` mxfp4.
 - run the same fixtures with the same context hashes as bedrock.
 - record hosting option, startup seconds, instance type, gpu count, precision, memory headroom, throughput, concurrency, hourly cost, and verifier output.
-- stop the endpoint or instance in the same run.
+- delete the sagemaker endpoint and endpoint configuration, or terminate the ec2 instance, in the same run. a real-time endpoint bills while `InService` even when idle.
 
 exit gate: one open-weight hosting path completes the fixture contract or is explicitly blocked with the failing command. the report compares serving metrics with bedrock and records why the other path was not run.
 
@@ -499,7 +501,7 @@ python3 -m ergo_lab rag score --run runs/<run-id>
 python3 -m ergo_lab rag report --run runs/<run-id>
 ```
 
-the open-weight smoke is dispatched through the selected hosting path. sagemaker work uses the aws sdk with the literal profile and region and a dry run first. ec2 work goes through `ops/run-gpu`. the driver command is part of the phase 3 implementation contract and must include the model repository, precision, hosting option, instance candidate, fixture config, and a stop-on-exit path.
+the open-weight smoke is dispatched through the selected hosting path. sagemaker work uses the aws sdk with the literal profile and region and a dry run first. ec2 work goes through `ops/run-gpu`. the driver command is part of the phase 3 implementation contract and must include the model repository, precision, hosting option, instance candidate, fixture config, and a delete-on-exit path.
 
 the exact subcommand names are part of the implementation contract. changing them requires updating this plan and the tests together.
 
