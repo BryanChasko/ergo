@@ -10,7 +10,7 @@ use a 100-dollar ceiling to learn how amazon ergo behaves in developer workflows
 
 no live calls have been made. execution requires preflight, an explicit `--execute` flag, and a per-run budget cap.
 
-the run-once protocol, task sources, artifact schemas, and visualization pipeline are in [ergo-study-protocol.md](ergo-study-protocol.md).
+the run-once protocol, task sources, artifact schemas, and visualization pipeline are in [ergo-study-protocol.md](ergo-study-protocol.md). the dispatch and blog workflow is in [ergo-dispatch-plan.md](ergo-dispatch-plan.md) and [ergo-blog-plan.md](ergo-blog-plan.md).
 
 ## rules
 
