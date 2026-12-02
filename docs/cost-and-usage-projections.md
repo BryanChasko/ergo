@@ -54,6 +54,33 @@ the controlled run assumes one call per task at 30k input and 5k output. the age
 
 actual usage can move several-fold with context re-sends, retries, and reasoning tokens. measure 10 representative tasks and extrapolate before setting a budget.
 
+## out-of-box versus tailored
+
+the paired study design, task qualification gate, artifact schemas, and visualization pipeline are in [ergo-study-protocol.md](ergo-study-protocol.md). the comparison uses the same tasks, model, sampling, and verifiers for both arms.
+
+| metric                 | out-of-box | tailored |    delta |
+| ---------------------- | ---------: | -------: | -------: |
+| pass at 1              |   measured | measured | measured |
+| pass at 3              |   measured | measured | measured |
+| calls per task         |   measured | measured | measured |
+| input tokens per task  |   measured | measured | measured |
+| output tokens per task |   measured | measured | measured |
+| p50 and p95 latency    |   measured | measured | measured |
+| cost per attempt       |   measured | measured | measured |
+| cost per passed task   |   measured | measured | measured |
+| human review minutes   |   measured | measured | measured |
+| regressions            |   measured | measured | measured |
+
+```text
+cost_per_passed = total_arm_cost / passed_tasks
+savings_per_passed = baseline_cost_per_passed - tailored_cost_per_passed
+savings_fraction = savings_per_passed / baseline_cost_per_passed
+monthly_savings = tasks_per_month * savings_per_passed - fixed_monthly_cost
+break_even_tasks = one_time_setup_cost / savings_per_passed
+```
+
+one-time costs are task qualification, prompt work, retrieval setup, and content preparation. recurring costs are bedrock tokens, optional hosting, and storage. tailored context can increase input tokens while reducing retries. the decision metric is cost per passed task and human review time, not token price alone.
+
 ## hosting projection
 
 open-weight hosting is separate from bedrock. the managed-first candidate is a sagemaker ai real-time endpoint with lmi and vllm on `ml.p5en.48xlarge`. the fallback is ec2 `p5e.48xlarge` with vllm or sglang.

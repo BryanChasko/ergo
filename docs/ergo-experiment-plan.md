@@ -10,11 +10,14 @@ use a 100-dollar ceiling to learn how amazon ergo behaves in developer workflows
 
 no live calls have been made. execution requires preflight, an explicit `--execute` flag, and a per-run budget cap.
 
+the run-once protocol, task sources, artifact schemas, and visualization pipeline are in [ergo-study-protocol.md](ergo-study-protocol.md).
+
 ## rules
 
 - use `us.amazon.ergo-1.0` for the primary study. record the profile and region.
 - use the same fixture tasks and context hashes across arms.
 - run offline checks first. `bin/check` makes no live calls.
+- complete the task qualification gate in [ergo-study-protocol.md](ergo-study-protocol.md) before any paid call.
 - start with 10 representative tasks, measure, then scale.
 - stop on credential or access failures. do not switch models.
 - mark blocked rows instead of dropping them.
@@ -85,34 +88,33 @@ a tiny mechanics-only job is not funded. revisit only if a supported cheaper pat
 
 ## experiments
 
-estimates use `us.amazon.ergo-1.0` at $1.10 per million input tokens and $3.30 per million output tokens. they are planning estimates, not measured usage.
+estimates use `us.amazon.ergo-1.0` at $1.10 per million input tokens and $3.30 per million output tokens. they are planning estimates, not measured usage. paired-row call estimates use the 20-call cap, so those costs are upper bounds.
 
-| experiment                  | design                                                                  | calls | input tokens | output tokens | estimated cost |
-| --------------------------- | ----------------------------------------------------------------------- | ----: | -----------: | ------------: | -------------: |
-| developer workflow baseline | 20 tasks x 20 calls x 2 repetitions at 10k input and 1k output per call |   800 |        8.00m |         0.80m |         $11.44 |
-| context and retrieval value | 30 tasks x 5 arms x 3 repetitions at 20k input and 3k output per call   |   450 |        9.00m |         1.35m |         $14.36 |
-| long-context practicality   | 4 calls each at 100k, 250k, 500k, and 1m input, 8k output               |    16 |        7.40m |        0.128m |          $8.56 |
-| reasoning and repair        | 20 tasks x 3 attempts at 30k input and 5k output per call               |    60 |        1.80m |         0.30m |          $2.97 |
-| held-out confirmation       | 20 tasks x 2 arms x 3 repetitions at 20k input and 3k output per call   |   120 |        2.40m |         0.36m |          $3.83 |
-| team policy simulation      | offline replay of measured traces                                       |     0 |            0 |             0 |          $0.00 |
-| recipe and dataset dry run  | local recipe inspection and schema/token validation                     |     0 |            0 |             0 |          $0.00 |
-| total                       |                                                                         | 1,446 |       28.60m |        2.938m |         $41.16 |
+| experiment                           | design                                                      | calls | input tokens | output tokens | estimated cost |
+| ------------------------------------ | ----------------------------------------------------------- | ----: | -----------: | ------------: | -------------: |
+| development paired comparison        | 6 tasks x 2 arms x 3 repetitions x 20 calls                 |   720 |        7.20m |         0.72m |         $10.30 |
+| context and retrieval ablation       | 6 tasks x 5 arms x 3 repetitions at 20k input and 3k output |    90 |        1.80m |         0.27m |          $2.87 |
+| long-context practicality            | 4 calls each at 100k, 250k, 500k, and 1m input, 8k output   |    16 |        7.40m |        0.128m |          $8.56 |
+| reasoning and repair                 | 6 tasks x 3 attempts at 30k input and 5k output             |    18 |        0.54m |         0.09m |          $0.89 |
+| held-out confirmation                | 6 tasks x 2 arms x 3 repetitions x 20 calls                 |   720 |        7.20m |         0.72m |         $10.30 |
+| policy simulation and recipe dry run | offline                                                     |     0 |            0 |             0 |          $0.00 |
+| total                                |                                                             | 1,564 |       24.14m |        1.928m |         $32.92 |
 
-### 1. developer workflow baseline
+### 1. development paired comparison
 
-question: what does one developer task cost when the agent reads, edits, tests, and retries?
+question: what does one developer task cost out of the box versus tailored?
 
-- run 20 representative tasks through the agent loop.
+- run 6 development tasks through both arms, three repetitions per arm.
 - record calls per task, input and output tokens per call, latency, retries, verifier result, and cost per passed task.
-- repeat once to estimate variance.
+- compare paired per-task outcomes. do not tune on held-out tasks.
 
-output: measured usage distributions that replace the light, active, and heavy assumptions in [cost-and-usage-projections.md](cost-and-usage-projections.md).
+output: measured usage distributions and the first out-of-box versus tailored comparison.
 
 ### 2. context and retrieval value
 
 question: does targeted context improve pass rate enough to justify its tokens?
 
-- compare `baseline`, `prompt-optimized`, `lexical`, `vector`, and length-matched `random` arms.
+- compare `baseline`, `prompt-optimized`, `lexical`, `vector`, and length-matched `random` arms on 6 development tasks.
 - use three repetitions per task and arm.
 - score pass rate, retrieval recall, context tokens, latency, and cost per passed task.
 - if the pinned embedding model is absent, mark vector rows blocked and continue with the other arms.
@@ -133,7 +135,7 @@ output: a practical context guide that separates the advertised maximum from use
 
 question: when does a retry help, and when does it only add cost?
 
-- allow an initial attempt and two repair attempts on 20 tasks.
+- allow an initial attempt and two repair attempts on 6 development tasks.
 - feed verifier output back without changing protected tests.
 - classify failures as missing context, unclear instructions, tool defect, reasoning gap, or capacity.
 
@@ -144,7 +146,7 @@ output: a retry policy and a failure taxonomy for the team playbook.
 question: do the selected context and retry policies generalize?
 
 - tune only on development tasks.
-- run the selected policy once on held-out tasks with three repetitions.
+- run the selected policy once on 6 held-out tasks with three repetitions.
 - compare against the no-context baseline on the same tasks.
 
 output: a held-out result that separates a real improvement from prompt tuning on the development set.
@@ -159,13 +161,23 @@ question: which defaults should a developer team adopt?
 
 output: recommended defaults, budget guardrails, and escalation rules.
 
+### 7. recipe and dataset dry run
+
+question: is a future lora run worth its topology cost?
+
+- inspect the official recipe and validate the `messages` and `tools` schema locally.
+- count dataset tokens and estimate steps from the recipe's batch and epoch settings.
+- record the 4-node cost estimate and a go/no-go recommendation. no gpu calls.
+
+output: a recipe and dataset decision record with a measured data profile and a clear budget gate.
+
 ## budget controls
 
 | item                                   |  amount |
 | -------------------------------------- | ------: |
-| planned experiments                    |  $41.16 |
+| planned experiments                    |  $32.92 |
 | replication and failure reruns, capped |  $30.00 |
-| unallocated contingency                |  $28.84 |
+| unallocated contingency                |  $37.08 |
 | hard ceiling                           | $100.00 |
 
 the planned experiments do not need to spend the full budget. the reserve covers reruns and additional held-out tasks. a run stops before a call that would exceed its configured cap.
@@ -173,10 +185,12 @@ the planned experiments do not need to spend the full budget. the reserve covers
 ## deliverables
 
 - measured calls per task, tokens per call, latency, and cost per passed task.
+- out-of-box versus tailored cost per passed task and human review time.
 - retrieval lift and context-token overhead.
 - a practical long-context guide.
 - a failure taxonomy and retry policy.
 - a developer-team playbook with budget defaults and escalation rules.
+- generated charts, heuristic cards, samples, and blog/video storyboards tied to result rows.
 - an open-weight hosting decision record that compares sagemaker, ec2, custom model import, and marketplace without running them.
 - a recipe and dataset decision record with schema validation, token counts, and a go/no-go estimate for the official lora path.
 - updates to [cost-and-usage-projections.md](cost-and-usage-projections.md) that separate measured values from assumptions.
@@ -188,6 +202,7 @@ the planned experiments do not need to spend the full budget. the reserve covers
 - no protected file changes and no unresolved driver errors.
 - `bin/check` remains offline and exits 0.
 - the final report reconciles token and cost totals with the rows.
+- charts, heuristic cards, samples, and storyboards are generated from the rows.
 - the report states what was not measured and what remains unverified.
 
 ## not in scope
@@ -196,4 +211,6 @@ the planned experiments do not need to spend the full budget. the reserve covers
 - non-ergo models.
 - coding-harness integration.
 - production deployments.
+- mid-run task, prompt, or policy changes.
+- public blog or video publication without approval and redaction.
 - claims from a single run or a small task set beyond the measured evidence.

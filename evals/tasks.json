@@ -6,6 +6,7 @@
   "evaluation": "docs/rag-eval-plan.md",
   "projections": "docs/cost-and-usage-projections.md",
   "experiment_plan": "docs/ergo-experiment-plan.md",
+  "protocol": "docs/ergo-study-protocol.md",
   "customization": {
     "recipe": "https://github.com/aws/sagemaker-hyperpod-recipes/tree/main/hyperpod_recipes/recipes_src/fine-tuning/ergo-0_9_0/",
     "technique": "sft-lora",
@@ -26,6 +27,8 @@
     "usage_projection": "scenario-only-no-measured-usage",
     "experiment_budget_usd": 100,
     "live_calls_require_execute": true,
+    "run_once": true,
+    "task_qualification": "base-fail-reference-pass",
     "ergo": {
       "fixed_reasoning": true,
       "no_image_inputs": true
