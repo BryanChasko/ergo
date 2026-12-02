@@ -144,7 +144,7 @@ the reserve is for predeclared reruns of failed or blocked rows. it is not for n
 
 ## artifacts
 
-all artifacts stay under gitignored `runs/<run-id>/` until reviewed.
+all artifacts stay under gitignored `runs/<run-id>/` until reviewed. the build lead owns `results.jsonl` and `ledger.json`; analysis agents read them and write separate outputs.
 
 ```text
 runs/<run-id>/

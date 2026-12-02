@@ -77,7 +77,7 @@ the build lead merges the three shards into `evals/study/tasks.jsonl`. a shard t
 
 ## live run ownership
 
-the build lead is the only writer to `results.jsonl` and `ledger.json`. this keeps the budget guard and arm order deterministic. parallel subagents do not write live results.
+the build lead is the only writer to `results.jsonl` and `ledger.json`. this keeps the budget guard and arm order deterministic. parallel subagents do not write live results. the metrics agent reads both files and writes only `metrics.json`.
 
 checkpoints are append-only. a failed driver resumes from the last complete row. a failed task records a row and continues. a credential or access failure stops the run.
 
@@ -87,7 +87,7 @@ run three `core/build-part` agents in parallel after the live run. each owns a s
 
 | owner    | owned files                                                                                 | input                          | output                                                    |
 | -------- | ------------------------------------------------------------------------------------------- | ------------------------------ | --------------------------------------------------------- |
-| metrics  | `scripts/analyze_study.py`, `runs/<run-id>/metrics.json`, `runs/<run-id>/ledger.json`       | result rows                    | paired metrics, cost per passed task, bootstrap intervals |
+| metrics  | `scripts/analyze_study.py`, `runs/<run-id>/metrics.json`                                    | result rows and `ledger.json`  | paired metrics, cost per passed task, bootstrap intervals |
 | figures  | `scripts/build_study_figures.py`, `runs/<run-id>/charts/`                                   | metrics and result rows        | svg figures and json sidecars                             |
 | evidence | `runs/<run-id>/heuristics.jsonl`, `runs/<run-id>/samples/`, `runs/<run-id>/storyboard.json` | traces, verifier logs, metrics | heuristic cards, sanitized samples, blog and video scenes |
 
