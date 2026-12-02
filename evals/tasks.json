@@ -14,7 +14,7 @@
   },
   "tracks": [
     {
-      "acceptance": "all six tasks produce result rows, no protected file changes, and the report includes pass rate and cost per accepted change",
+      "acceptance": "all six tasks produce result rows, no protected file changes, and the report includes pass rate and cost per passed task",
       "id": "ec2-harness",
       "metrics": [
         "passed",

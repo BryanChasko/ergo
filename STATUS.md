@@ -8,7 +8,7 @@
 - `python3 -m ergo_lab smoke` exited 0 in 10.975 seconds. stdout was `ergo-ok`; the command used `--trust-tools=` and granted no tools.
 - fixed `bin/install-hooks` after it followed global `core.hooksPath` and overwrote the host pre-push hook. it now installs only under the repository common git directory. the regression test fails against the old installer and passes against the fix. the restored host hook checksum stayed `9bbe8c5ee7183148386439b6f636ddebce3edff0c03192157e65eaa35f836f04`.
 - added `docs/agent-toolbox-roadmap.md`: purpose-built agents, model routing, local and ec2 compute profiles, agent runtime versus model hosting, and the customization path.
-- added `docs/moodle-agent-pilot.md`: 30 candidate gold tasks from real project history, six project skills, five model arms, and a held-out advance gate.
+- added `docs/moodle-agent-pilot.md`: a 30-task gold-set design with six candidate sources, six project skills, five model arms, and a held-out advance gate.
 - revised `docs/rag-eval-plan.md`: small models are first-class arms, controlled generation stays separate from agentic tool use, and bedrock, agentcore, sagemaker customization, and self-hosting have separate lanes.
 
 ## next

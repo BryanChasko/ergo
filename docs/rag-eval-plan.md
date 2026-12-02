@@ -6,7 +6,7 @@ owner: ergo-lab
 
 ## goal
 
-measure whether application-orchestrated retrieval improves coding-task pass rate and cost per accepted change for purpose-built agents. compare small open-weight models, existing harness baselines, and amazon ergo under the same context and verifier contracts.
+measure whether application-orchestrated retrieval improves coding-task pass rate and cost per passed task for purpose-built agents. compare small open-weight models, existing harness baselines, and amazon ergo under the same context and verifier contracts.
 
 the first implementation lives in `BryanChasko/ergo`. the ec2 harness, lambda harness, and moodle extension repositories stay read-only until their advance gates pass.
 
@@ -43,7 +43,7 @@ this is the controlled evaluation sub-plan of [agent-toolbox-roadmap.md](agent-t
 | custom model import   | supported architectures under 200 gb; not an ergo path                                      | [custom model import](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html)                                          |
 | license               | run, fine-tune, modify, redistribute, commercial use subject to the acceptable use policy   | [license](https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md)                                                                                     |
 
-bedrock pricing used by the cost guard, per million tokens:
+bedrock pricing used by the cost guard, per million tokens. source: [bedrock ergo model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html).
 
 | profile             | input | output | cache read | cache write |
 | ------------------- | ----: | -----: | ---------: | ----------: |
@@ -251,9 +251,12 @@ use the ec2 unified-diff contract. reject changes to protected tests and any pat
   "context_token_cap": 6000,
   "top_k": 6,
   "repetitions": 3,
-  "budget_usd": 10.0
+  "budget_usd": 10.0,
+  "local_hourly_cost_usd": null
 }
 ```
+
+`local_hourly_cost_usd` is null until a measured or estimated local rate is configured. null means the cost gate is blocked; it does not mean local inference is free.
 
 the small-model entry is a placeholder until preflight pins its exact tag, digest, license, quantization, and context window. use the same output limit where the model supports it. ergo requires at least 8192 output tokens. the lambda 1.5b coder has an 8192-token total context, so it cannot take an 8192-token output budget with a non-empty prompt. record any budget difference and keep cross-model claims secondary to the within-model rag comparison.
 
@@ -317,6 +320,14 @@ run only after the bedrock result justifies the infrastructure.
 no hardware sizing claim is made before the serving smoke.
 
 ## scoring
+
+### metric terms
+
+- a passed task passes the independent verifier in the controlled track.
+- an accepted change passes the verifier and, in the agentic phases, human review.
+- cost per passed task is total model and infrastructure cost divided by passed tasks. controlled reports use this metric.
+- cost per accepted change is total model and infrastructure cost divided by accepted changes. agentic reports use this metric.
+- local and self-hosted cost uses the configured hourly rate. if it is unknown, cost comparisons are blocked rather than reported as zero.
 
 ### retrieval
 
@@ -401,6 +412,7 @@ advance to harness integration only when all conditions hold:
 2. no task flips from pass to fail in a majority of repetitions for that arm.
 3. cost per passed task is no more than 25 percent worse than the no-context arm.
 4. there are no protected-file changes or unresolved driver errors.
+5. if the local hourly rate is unknown, the cost gate is blocked rather than treated as zero.
 
 otherwise record the negative result and stop. do not change either harness.
 

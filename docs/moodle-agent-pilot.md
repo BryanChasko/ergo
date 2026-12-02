@@ -131,6 +131,8 @@ the cascade is scored from paired outputs: when small-context fails a task, use 
 
 the primary comparison is within each model. the context artifact and its hash are identical across models for a given task and arm. the random arm is a control and is never eligible to be the best development arm.
 
+in this pilot, `retrieval` uses the retriever selected in the controlled evaluation, lexical or vector. `skills-retrieval` combines that retriever with the project skill. `small-context` and `ergo-context` mean the selected best development context arm, not a separate context type.
+
 the matrix is staged to keep it bounded:
 
 | stage                 | tasks | context arms                      | models      | repetitions | rows |
@@ -149,7 +151,8 @@ the best development arm is selected by pass rate, with cost per accepted change
 - escalation rate for the cascade.
 - wall seconds and time to first valid patch.
 - input, output, and cache tokens.
-- cost per accepted change.
+- cost per passed task in the controlled comparison.
+- cost per accepted change in the agent loop. an accepted change passes the verifier and human review.
 - retrieval recall at 6 for gold paths.
 - regressions on the full unit suite.
 

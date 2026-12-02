@@ -118,7 +118,7 @@ keep agent runtime separate from model serving.
 | bedrock custom model import | not used for ergo                     | only for supported architectures under 200 gb         | not an ergo path                                |
 | large self-hosted ergo      | not a desktop target                  | ec2 gpu node or larger layout after a smoke           | not a lambda or agentcore-runtime workload      |
 
-agentcore runtime is a candidate for hosted purpose-built agents. its microvm path has no gpu, so the model must be an external api. direct sageMaker-endpoint provider support in the agentcore harness is unverified; use an http or openai-compatible adapter only after a smoke test.
+agentcore runtime is a candidate for hosted purpose-built agents. its microvm compute type has no gpu, so the model must be an external api. the instances compute type can provide gpus, but that is agent compute in your account, not a managed model endpoint. direct sageMaker-endpoint provider support in the agentcore harness is unverified; use an http or openai-compatible adapter only after a smoke test. source: [agentcore runtime compute types](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html).
 
 ## path e: customization
 
@@ -182,6 +182,8 @@ the local computer used for this project has a 12 gb radeon rx 6700 xt, 62 gib r
 
 use private subnets, ssm access, no public ingress, and tag-scoped start and stop. the inference host serves models only. orchestration and verification stay elsewhere.
 
+aws instance memory figures come from the [p5](https://aws.amazon.com/ec2/instance-types/p5/) and [p6](https://aws.amazon.com/ec2/instance-types/p6/) instance pages. they are weight-fit candidates, not validated ergo recipes.
+
 ## phases and gates
 
 phase numbers in the linked evaluation and pilot documents are local to those documents. this roadmap owns the integration order.
@@ -230,7 +232,8 @@ exit gate: agentic results reproduce the controlled result within run variance, 
 
 - collect accepted and rejected attempts.
 - classify failures before creating training data.
-- test sagemaker ai customization on a supported small open-weight model.
+- test a supported small open-weight model through sagemaker ai customization.
+- for supported smaller models, use the customization workflow's documented deploy target: bedrock serverless inference or a sagemaker endpoint. do not route ergo through custom model import.
 - compare prompted, rag-assisted, and tuned variants on held-out tasks.
 
 exit gate: the tuned variant beats the context-and-skills arm on cost per accepted change without a held-out regression.
