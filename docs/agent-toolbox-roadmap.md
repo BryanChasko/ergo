@@ -184,6 +184,8 @@ aws instance memory figures come from the [p5](https://aws.amazon.com/ec2/instan
 
 ## cost projections and teardown
 
+developer usage patterns, agent-loop examples, duration expectations, and the full procedure are consolidated in [cost-and-usage-projections.md](cost-and-usage-projections.md).
+
 ### hosting projection
 
 planning rates checked on 2026-12-02 for us-west-2 on-demand. these are estimates, not a quote. the first smoke duration is unknown until model download and startup are measured.
