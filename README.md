@@ -124,4 +124,4 @@ bin/install-hooks
 
 ## status
 
-see [STATUS.md](STATUS.md) for verified results and open gaps.
+see [STATUS.md](STATUS.md) for verified results and open gaps. the active implementation plan is [docs/rag-eval-plan.md](docs/rag-eval-plan.md): external bedrock rag first, self-hosted open weights second, and harness changes only after a measured gain.
