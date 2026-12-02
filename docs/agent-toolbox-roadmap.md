@@ -66,20 +66,24 @@ build the project pack before tuning a model.
 - save the agent draft beside the human-corrected final. a refiner skill proposes systematic updates to the skill, and a person reviews them.
 - treat every installed skill as untrusted prompt content until it is read and pinned.
 
-the first project pack is for `chrome-extension-moodle-uploader`. its `agents.md`, architecture guide, development guide, test commands, and status file are the seed material.
+the first project pack targets a bounded real task with an existing verifier. the later moodle pack can seed from `chrome-extension-moodle-uploader`: its `agents.md`, architecture guide, development guide, test commands, and status file. moodle is not the hello-world target.
 
 ## path b: evaluation and evidence
 
-build gold tasks from real work, not synthetic prompts.
+prove the pipeline on fixture tasks before extracting real gold tasks.
 
-- each task has a pinned repository snapshot, prompt, verifier, protected paths, and source reference.
+- a fixture task is tiny, lives in this repository, and has a seed that fails, a reference that passes, a verifier, and protected paths.
+- fixtures test plumbing: corpus, retrieval, context hashes, prompt construction, output parsing, patch application, verification, result rows, and reports.
+- a fixture result is not evidence of model quality or retrieval lift.
+- after the fixture gate passes, build gold tasks from real work, not synthetic prompts.
+- each real task has a pinned repository snapshot, prompt, verifier, protected paths, and source reference.
 - split development and held-out tasks by pull request and time. never tune on the held-out set.
 - use the project's own checks as the verifier.
 - record model, endpoint, precision, context hash, sampling, tool calls, latency, tokens, cost, and verifier output.
 - keep a no-context arm, a relevant-context arm, and a length-matched random-context control.
 - report exact counts and paired task outcomes. small pilots do not support broad significance claims.
 
-the controlled experiment is specified in [rag-eval-plan.md](rag-eval-plan.md). the first project pilot is specified in [moodle-agent-pilot.md](moodle-agent-pilot.md).
+the controlled experiment is specified in [rag-eval-plan.md](rag-eval-plan.md). the deferred moodle stress test is specified in [moodle-agent-pilot.md](moodle-agent-pilot.md).
 
 ## path c: model portfolio and routing
 
@@ -104,6 +108,24 @@ the router starts with explicit rules, not a learned policy:
 5. change routing only from held-out evidence.
 
 ergo is text-only. image and screenshot tasks need a different model.
+
+## open-weight adoption ladder
+
+open weights are a ladder, not one decision. each rung uses them differently.
+
+| rung                          | when    | how                                                                                                         | what it proves                                                       |
+| ----------------------------- | ------- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| local small-model hello world | phase 2 | serve one pinned small open-weight model through the local runtime's openai-compatible endpoint on fixtures | the pipeline runs without a hosted model api                         |
+| real-task controlled eval     | phase 3 | run the same small model and bedrock ergo on identical context bytes and verifiers                          | quality, latency, and cost on real work                              |
+| purpose-built worker          | phase 4 | use small-context and cascade arms after the held-out gate                                                  | lower cost per accepted change on bounded work                       |
+| small-model customization     | phase 6 | tune a supported small model only after error analysis leaves a stable behavior gap                         | tuning beats context and skills on held-out cost per accepted change |
+| self-hosted ergo              | phase 7 | serve mxfp4 with vllm or sglang on a multi-gpu ec2 node after a residency, economics, or customization case | a measured reason to operate the large endpoint                      |
+
+phase 5 is runtime integration. it moves the agent surface, not the model layer, so it is not a separate open-weight rung.
+
+the hello-world model is a pipeline fixture, not the final worker selection. pin its exact tag, digest, license, quantization, and context window during preflight. local inference avoids per-token api charges, but it is not free: record wall time and imputed cost, and leave the cost gate blocked until an hourly rate is configured.
+
+current position: no open-weight model has run in this repository. the local computer has ollama and several small models installed, but no project model is pinned. phase 2 is the first open-weight milestone. self-hosted ergo and fine-tuning are later rungs.
 
 ## path d: runtime and hosting
 
@@ -195,32 +217,44 @@ phase numbers in the linked evaluation and pilot documents are local to those do
 - hook installer fixed and covered by a regression test.
 - rag evaluation plan and this roadmap.
 
-### phase 1: context and gold tasks
+### phase 1: offline fixture pipeline
 
-- build the corpus policy, chunker, lexical retriever, vector retriever, and context artifacts.
-- build the moodle gold-task set and lambda gold tests.
+- build the corpus policy, chunker, lexical retriever, vector retriever, context artifacts, prompt builder, output parser, workspace writer, verifier adapter, result rows, and report.
+- add tiny fixture repositories in this repository. each has a seed that fails, a reference that passes, a verifier, and protected paths.
+- exercise no-context, lexical, and random arms. vector runs when the pinned embedding model is present; otherwise its rows are explicitly blocked.
+- do not extract lambda or moodle gold tasks in this phase.
+
+exit gate: `bin/check` exits 0, every fixture seed fails and every reference passes, two corpus builds have identical hashes, exclusion tests pass, malformed model output fails closed, and no live calls occur.
+
+### phase 2: model hello world
+
+- pin one small open-weight model in the local runtime. record its exact tag, digest, license, quantization, and context window.
+- run the fixtures through the local openai-compatible endpoint. this is the first open-weight milestone.
+- add the bedrock client and dry run. run the same fixtures on bedrock only after preflight and an explicit budget.
+- keep fixture rows separate from real-task evidence.
+
+exit gate: the local model completes every pipeline stage and produces result rows and a report. bedrock rows are complete or explicitly blocked. context hashes match across models, no protected files change, and `bin/check` still makes no live calls.
+
+### phase 3: real-task controlled evaluation
+
+- extract ec2 gold paths and lambda gold tests only after the fixture gate passes.
+- run the ec2 controlled matrix first. run lambda after its gold tests and baseline credentials pass.
 - write the first project skills from existing docs and observed failures.
-
-exit gate: `bin/check` exits 0, context hashes are deterministic, exclusion tests pass, and no live calls occur.
-
-### phase 2: controlled model and rag evaluation
-
-- add the bedrock client and dry run.
-- run the ec2 controlled matrix.
-- run the moodle controlled pilot.
-- run lambda comparisons only after gold tests and credentials pass.
+- keep moodle extraction deferred until the bounded real-task agent gate passes.
 
 exit gate: every planned row is present or explicitly blocked, cost and token totals reconcile, and no protected files change.
 
-### phase 3: purpose-built agent pilot
+### phase 4: purpose-built agent pilot
 
-- run the moodle maintenance agent with narrow skills and targeted tests.
+- use bounded real tasks that already have verifiers. moodle is not the hello-world target.
+- run the real agent loop with narrow skills and targeted tests.
 - compare small local, small plus context, ergo, ergo plus context, and a cascade.
 - keep the agent read-only until its output passes the same gate as a human change.
+- moodle becomes eligible only after this gate and a separate task-extraction plan.
 
 exit gate: the cascade or small-context arm has no more than one additional held-out failure compared with ergo-context, lowers cost per accepted change by at least 30 percent, and causes no protected-file or gate regressions. if the local hourly rate is unknown, the cost gate is blocked.
 
-### phase 4: runtime integration
+### phase 5: runtime integration
 
 - add the provider and context hook to the ec2 harness after the advance gate.
 - run the real agent loop with the same turn, deadline, and repair budgets.
@@ -228,7 +262,7 @@ exit gate: the cascade or small-context arm has no more than one additional held
 
 exit gate: agentic results reproduce the controlled result within run variance, and the hosted path has the same verifier and trace contract.
 
-### phase 5: customization
+### phase 6: customization
 
 - collect accepted and rejected attempts.
 - classify failures before creating training data.
@@ -238,7 +272,7 @@ exit gate: agentic results reproduce the controlled result within run variance, 
 
 exit gate: the tuned variant beats the context-and-skills arm on cost per accepted change without a held-out regression.
 
-### phase 6: large self-hosted ergo
+### phase 7: large self-hosted ergo
 
 - run a bounded serving smoke only if residency, sustained economics, or customization justifies it.
 - record instance, precision, memory headroom, throughput, concurrency, and hourly cost.
@@ -251,7 +285,8 @@ exit gate: a measured reason to keep the endpoint. otherwise stay on bedrock.
 - no trainium training plan.
 - no assumption that agentcore hosts weights.
 - no bedrock custom model import for ergo.
-- no fine-tuning before gold tasks and error analysis.
+- no fine-tuning before fixture evidence, real gold tasks, and error analysis.
+- no moodle gold-task extraction before the fixture and bounded real-task gates.
 - no always-on gpu host by default.
 - no harness edits before the controlled advance gate.
 - no production moodle runs, publishes, or deploys from the pilot.
