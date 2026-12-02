@@ -1,6 +1,6 @@
 # ergo study protocol
 
-status: proposed
+status: proposed; qualification blocked on 2026-12-02 at 10 of 12 tasks; no paid run or frozen manifest
 date: 2026-12-02
 owner: ergo-lab
 

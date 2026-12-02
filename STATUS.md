@@ -2,7 +2,11 @@
 
 ## 2026-12-02
 
-- created private repository `BryanChasko/ergo`. planning prs are merged; implementation has not started.
+- created private repository `BryanChasko/ergo`. planning prs are merged; offline qualification is complete, and the paid study is blocked.
+- offline qualification run `qualification-20261202` qualified 10 of 12 tasks. python qualified 4 of 4, mixed qualified 4 of 4, and typescript qualified 2 of 4. the shard manifests and `runs/qualification-20261202/summary.json` hold the evidence. no study manifest is frozen.
+- removed the generated scratch clones and npm/cargo caches after qualification. retained the manifests, patch files, hashes, and verifier logs under `runs/qualification-20261202/`.
+- qualification blockers: `ts-s3-prefix` runs `npm run check:registry` at base with exit 0 and `registry-drift: clean`; `ts-week-json` runs `npx biome check data/reinvent26/week.json` at base with exit 0 and `Checked 1 file in 14ms. No fixes applied.` both fail the required base-fail gate.
+- the four mixed reference patches are authored scratch fixtures, not upstream fixes. the `mixed-scorecard-range` hole-number rule is fixture-defined and needs product review before reuse.
 - scope is amazon ergo only. removed the non-ergo model arms, the ec2 and lambda harness tracks, and the moodle maintenance pilot. other projects own the coding harnesses.
 - deleted `docs/moodle-agent-pilot.md`. it was created in this repository and is no longer in scope.
 - verified `amazon-ergo` in `kiro-cli chat --list-models --format json`: 1,048,576-token context in the model card, 1.2x credit multiplier in kiro.
@@ -21,11 +25,12 @@
 
 ## next
 
-1. implement phase 1: the offline fixture pipeline with tiny seed/reference/verifier fixtures, corpus, retrieval, context artifacts, prompt builder, output parser, verifier adapter, result rows, and report.
-2. implement phase 2: the bedrock client, dry run, and hosted fixture hello world. preflight with `--profile jitsi-video-hosting --region us-west-2`; stop on expired sso.
-3. implement phase 3: the open-weight hosting smoke. preflight sagemaker ai with lmi and vllm on `ml.p5en.48xlarge` first, then ec2 `p5e.48xlarge` with vllm or sglang. use the same fixtures and context hashes, record startup and serving metrics and cost, and delete the endpoint and endpoint configuration or terminate the instance in the same run. a real-time endpoint bills while `InService`, even when idle. planning rates for a 2-hour smoke are $145.59 on sagemaker and $126.59 on ec2, plus storage and token charges.
-4. implement phase 4: real tasks with pinned snapshots and verifiers, comparing bedrock and the selected open-weight endpoint on identical context artifacts.
-5. keep the december 17 ember workshop meta-only. use ergo for preparation and checks, not image judging.
+1. resolve the two typescript qualification inputs and run a new offline qualification gate. the live study stays blocked until all 12 tasks pass; no task manifest is frozen.
+2. implement phase 1: the offline fixture pipeline with tiny seed/reference/verifier fixtures, corpus, retrieval, context artifacts, prompt builder, output parser, verifier adapter, result rows, and report.
+3. implement phase 2: the bedrock client, dry run, and hosted fixture hello world. preflight with `--profile jitsi-video-hosting --region us-west-2`; stop on expired sso.
+4. implement phase 3: the open-weight hosting smoke. preflight sagemaker ai with lmi and vllm on `ml.p5en.48xlarge` first, then ec2 `p5e.48xlarge` with vllm or sglang. use the same fixtures and context hashes, record startup and serving metrics and cost, and delete the endpoint and endpoint configuration or terminate the instance in the same run. a real-time endpoint bills while `InService`, even when idle. planning rates for a 2-hour smoke are $145.59 on sagemaker and $126.59 on ec2, plus storage and token charges.
+5. implement phase 4: real tasks with pinned snapshots and verifiers, comparing bedrock and the selected open-weight endpoint on identical context artifacts.
+6. keep the december 17 ember workshop meta-only. use ergo for preparation and checks, not image judging.
 
 ## not done
 
