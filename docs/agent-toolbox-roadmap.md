@@ -121,6 +121,8 @@ open weights are a ladder, not one decision. each rung uses them differently.
 | small-model customization     | phase 6 | tune a supported small model only after error analysis leaves a stable behavior gap                         | tuning beats context and skills on held-out cost per accepted change |
 | self-hosted ergo              | phase 7 | serve mxfp4 with vllm or sglang on a multi-gpu ec2 node after a residency, economics, or customization case | a measured reason to operate the large endpoint                      |
 
+phase 5 is runtime integration. it moves the agent surface, not the model layer, so it is not a separate open-weight rung.
+
 the hello-world model is a pipeline fixture, not the final worker selection. pin its exact tag, digest, license, quantization, and context window during preflight. local inference avoids per-token api charges, but it is not free: record wall time and imputed cost, and leave the cost gate blocked until an hourly rate is configured.
 
 current position: no open-weight model has run in this repository. the local computer has ollama and several small models installed, but no project model is pinned. phase 2 is the first open-weight milestone. self-hosted ergo and fine-tuning are later rungs.
