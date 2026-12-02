@@ -187,7 +187,7 @@ aws instance memory figures come from the [p5](https://aws.amazon.com/ec2/instan
 
 ## cost projections and teardown
 
-developer usage patterns, agent-loop examples, duration expectations, and the full procedure are consolidated in [cost-and-usage-projections.md](cost-and-usage-projections.md). the measured study is in [ergo-experiment-plan.md](ergo-experiment-plan.md).
+developer usage patterns, agent-loop examples, duration expectations, and the full procedure are consolidated in [cost-and-usage-projections.md](cost-and-usage-projections.md). the planned study is in [ergo-experiment-plan.md](ergo-experiment-plan.md).
 
 ### hosting projection
 

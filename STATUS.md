@@ -14,7 +14,7 @@
 - open weights are the first milestone after the hosted fixture hello world. preflight a sagemaker ai real-time endpoint with lmi and vllm first, then fall back to a bounded ec2 smoke. self-hosting is one option, not the goal.
 - bedrock custom model import is ruled out for the current artifact: the text-model limit is 200 gb and mxfp4 is 626 gb. ergo is not in the current bedrock marketplace compatibility table.
 - added [cost and usage projections](docs/cost-and-usage-projections.md): bedrock developer usage patterns, agent-loop examples, hosting and training scenarios, duration expectations, the training procedure, and zero-compute teardown. all figures are scenarios, not measured usage or a training recipe.
-- added [100-dollar ergo study](docs/ergo-experiment-plan.md): a measured bedrock developer-workflow plan with five billed experiments plus an offline policy simulation, a 41.16-dollar planned model spend, a 100-dollar hard ceiling, and free config metadata. no live calls have been made.
+- added [100-dollar ergo study](docs/ergo-experiment-plan.md): a planned bedrock developer-workflow study with five billed experiments plus an offline policy simulation, a 41.16-dollar planned model spend, a 100-dollar hard ceiling, and free config metadata. no live calls have been made.
 - verified the official sagemaker hyperpod sft lora recipe: 4 `ml.p6-b200.48xlarge` nodes, 32 b200 gpus, bf16 weights, a 16,384-token sequence, and 2 epochs. at about 524.09 dollars per hour, it is outside the study budget. the serverless sequence-length table does not list ergo, so serverless customization is unverified.
 - no amazon ergo weights have been downloaded or served. bedrock access, sagemaker instance fit, and ec2 gpu capacity are unverified.
 
