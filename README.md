@@ -79,7 +79,9 @@ python3 -m ergo_lab smoke
 
 amazon bedrock is the first serving path. use `us.amazon.ergo-1.0` or `global.amazon.ergo-1.0`; the base model id is not directly callable. the bedrock model card lists knowledge bases as unsupported, so retrieval stays in this repository.
 
-open weights are the first milestone after the hosted fixture hello world. self-hosting is one option, not the goal. preflight a sagemaker ai real-time endpoint with the large model inference container and vllm first. fall back to a bounded ec2 node with vllm or sglang if quota, container support, or instance fit blocks the managed path. run the same fixtures, record startup, serving metrics, and cost, and stop the endpoint or instance in the same run.
+open weights are the first milestone after the hosted fixture hello world. self-hosting is one option, not the goal. preflight a sagemaker ai real-time endpoint with the large model inference container and vllm first. fall back to a bounded ec2 node with vllm or sglang if quota, container support, or instance fit blocks the managed path. run the same fixtures, record startup, serving metrics, and cost, and delete the endpoint and endpoint configuration or terminate the instance in the same run.
+
+a sagemaker real-time endpoint bills while `InService`, even when idle. no endpoint is left running between evaluation runs. for recurring sporadic runs, preflight asynchronous inference with scale-to-zero. serverless inference is not a candidate: it has a 6 gb memory limit and no gpu support.
 
 | hosting option                  | current fit                                                                |
 | ------------------------------- | -------------------------------------------------------------------------- |

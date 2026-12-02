@@ -19,7 +19,7 @@
 
 1. implement phase 1: the offline fixture pipeline with tiny seed/reference/verifier fixtures, corpus, retrieval, context artifacts, prompt builder, output parser, verifier adapter, result rows, and report.
 2. implement phase 2: the bedrock client, dry run, and hosted fixture hello world. preflight with `--profile jitsi-video-hosting --region us-west-2`; stop on expired sso.
-3. implement phase 3: the open-weight hosting smoke. preflight sagemaker ai with lmi and vllm first, then ec2 with vllm or sglang. use the same fixtures and context hashes, record startup and serving metrics and cost, and stop the endpoint or instance in the same run.
+3. implement phase 3: the open-weight hosting smoke. preflight sagemaker ai with lmi and vllm first, then ec2 with vllm or sglang. use the same fixtures and context hashes, record startup and serving metrics and cost, and delete the endpoint and endpoint configuration or terminate the instance in the same run. a real-time endpoint bills while `InService`, even when idle.
 4. implement phase 4: real tasks with pinned snapshots and verifiers, comparing bedrock and the selected open-weight endpoint on identical context artifacts.
 5. keep the december 17 ember workshop meta-only. use ergo for preparation and checks, not image judging.
 

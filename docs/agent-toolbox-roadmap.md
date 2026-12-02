@@ -109,7 +109,9 @@ for either path:
 1. use `Amazon-FMR/Ergo` mxfp4.
 2. run the same fixtures with the same context hashes as bedrock.
 3. record hosting option, startup seconds, instance type, gpu count, precision, memory headroom, throughput, concurrency, hourly cost, and verifier output.
-4. stop the endpoint or instance in the same run, including on failure.
+4. delete the sagemaker endpoint and endpoint configuration, or terminate the ec2 instance, in the same run, including on failure. a real-time endpoint bills while `InService` even when idle. do not leave one running between evaluation runs.
+
+for recurring sporadic runs, preflight asynchronous inference with scale-to-zero. serverless inference is not a candidate: it has a 6 gb memory limit and no gpu support. sources: [asynchronous inference](https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html) and [serverless inference](https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html).
 
 no hardware sizing or container-support claim is made before the smoke. the local computer is a control plane and is not an ergo host.
 
@@ -176,18 +178,18 @@ the local computer used for this project has a 12 gb radeon rx 6700 xt, 62 gib r
 
 use private subnets, ssm access, no public ingress, and tag-scoped start and stop. the inference host serves ergo only. orchestration and verification stay elsewhere.
 
-sagemaker ai real-time endpoints use the same gpu instance families. the difference is managed host operations, not gpu fit or model support.
+sagemaker ai real-time endpoints use the same gpu instance families. the difference is managed host operations, not gpu fit or model support. they bill while `InService`, so the smoke deletes the endpoint and configuration in the same run.
 
 aws instance memory figures come from the [p5](https://aws.amazon.com/ec2/instance-types/p5/) and [p6](https://aws.amazon.com/ec2/instance-types/p6/) instance pages. they are weight-fit candidates, not validated ergo recipes.
 
 ## open-weight ladder
 
-| rung                    | when    | how                                                                                                    | what it proves                             |
-| ----------------------- | ------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
-| hosted fixture baseline | phase 2 | run fixtures on bedrock with `us.amazon.ergo-1.0`                                                      | the pipeline works with ergo               |
-| open-weight smoke       | phase 3 | preflight a sagemaker ai endpoint with lmi and vllm, fall back to ec2, run the same fixtures, and stop | the weights can be served and at what cost |
-| real-task comparison    | phase 4 | run the same tasks and context hashes on bedrock and the selected open-weight endpoint                 | quality, latency, and cost by serving path |
-| sustained hosting       | phase 6 | keep an open-weight endpoint only if residency, sustained economics, or customization justifies it     | a measured reason to operate the endpoint  |
+| rung                    | when    | how                                                                                                      | what it proves                             |
+| ----------------------- | ------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| hosted fixture baseline | phase 2 | run fixtures on bedrock with `us.amazon.ergo-1.0`                                                        | the pipeline works with ergo               |
+| open-weight smoke       | phase 3 | preflight a sagemaker ai endpoint with lmi and vllm, fall back to ec2, run the same fixtures, and delete | the weights can be served and at what cost |
+| real-task comparison    | phase 4 | run the same tasks and context hashes on bedrock and the selected open-weight endpoint                   | quality, latency, and cost by serving path |
+| sustained hosting       | phase 6 | keep an open-weight endpoint only if residency, sustained economics, or customization justifies it       | a measured reason to operate the endpoint  |
 
 current position: no amazon ergo weights have been downloaded or served. bedrock access and sagemaker instance fit are unverified. phase 2 is the hosted hello world. phase 3 is the first open-weight milestone. self-hosting is a fallback, not the default.
 
@@ -224,7 +226,7 @@ exit gate: the hosted fixture contract completes, result rows reconcile, no prot
 - serve `Amazon-FMR/Ergo` mxfp4.
 - run the same fixtures with the same context hashes as bedrock.
 - record hosting option, startup seconds, instance type, gpu count, precision, memory headroom, throughput, concurrency, hourly cost, and verifier output.
-- stop the endpoint or instance in the same run.
+- delete the sagemaker endpoint and endpoint configuration, or terminate the ec2 instance, in the same run. a real-time endpoint bills while `InService` even when idle.
 
 exit gate: one open-weight hosting path completes the fixture contract or is explicitly blocked with the failing command. the report compares serving metrics with bedrock and records why the other path was not run.
 

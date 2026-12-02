@@ -31,7 +31,7 @@
       "tasks": ["fixture/hello-world"]
     },
     {
-      "acceptance": "a sagemaker ai endpoint with lmi and vllm, or the ec2 fallback, serves Amazon-FMR/Ergo mxfp4, runs the same fixtures with the same context hashes, records startup and memory and throughput and cost, and stops in the same run",
+      "acceptance": "a sagemaker ai endpoint with lmi and vllm, or the ec2 fallback, serves Amazon-FMR/Ergo mxfp4, runs the same fixtures with the same context hashes, records startup and memory and throughput and cost, and deletes the endpoint and endpoint configuration or terminates the instance in the same run",
       "hosting_options": ["sagemaker-lmi-vllm", "ec2-vllm-sglang"],
       "hosting_policy": "managed-first",
       "id": "ergo-open-weight-smoke",
