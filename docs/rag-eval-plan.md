@@ -378,7 +378,7 @@ aws bedrock list-inference-profiles --profile jitsi-video-hosting --region us-we
 
 ## cost projections and teardown
 
-developer usage patterns, agent-loop examples, duration expectations, and the full procedure are consolidated in [cost-and-usage-projections.md](cost-and-usage-projections.md).
+developer usage patterns, agent-loop examples, duration expectations, and the full procedure are consolidated in [cost-and-usage-projections.md](cost-and-usage-projections.md). the measured study is in [ergo-experiment-plan.md](ergo-experiment-plan.md).
 
 ### hosting projection
 

@@ -8,6 +8,8 @@ owner: ergo-lab
 
 planning estimates for amazon ergo. this repository has no measured usage yet. every figure is a scenario, not a quote, a training recipe, or a support claim. prices were checked on 2026-12-02 for us-west-2 unless noted.
 
+the planned measured study is in [ergo-experiment-plan.md](ergo-experiment-plan.md).
+
 ## bedrock base model
 
 the base model is pretrained by amazon. there is no separate untrained sku and no customization charge for using it as-is. bedrock is on-demand per token, with no hourly endpoint charge and no cost when idle.
