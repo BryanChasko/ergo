@@ -233,7 +233,7 @@ a sample is a compact teaching unit.
 
 ## visualization and content pipeline
 
-generate figures from result rows, not by hand.
+generate figures from result rows, not by hand. the dispatch and writing workflow is in [ergo-dispatch-plan.md](ergo-dispatch-plan.md). the outline and visual todos are in [ergo-blog-plan.md](ergo-blog-plan.md).
 
 | artifact                      | source                            | purpose                                |
 | ----------------------------- | --------------------------------- | -------------------------------------- |
