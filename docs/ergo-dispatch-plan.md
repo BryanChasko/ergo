@@ -20,6 +20,7 @@ the study protocol is in [ergo-study-protocol.md](ergo-study-protocol.md). the b
 - a denied call is a harness issue. record it in the inbox and take another path. never route around it.
 - two failed tries change the approach. a third failure writes a continuity note and reports the command.
 - no visual rendering in this plan. the art director writes scene sheets and visual todos only.
+- aws account: jitsi (170473530355). every aws cli call uses `--profile jitsi-video-hosting --region us-west-2` literally. no exported credentials.
 
 ## brief and report contract
 
