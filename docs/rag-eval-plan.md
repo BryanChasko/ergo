@@ -226,6 +226,7 @@ the output contract is one unified diff and no prose. the driver runs `git apply
       "arm": "sagemaker-ergo",
       "provider": "sagemaker-runtime",
       "endpoint_name": "<ergo-endpoint>",
+      "instance_type": "ml.p5en.48xlarge",
       "model_id": "Amazon-FMR/Ergo",
       "precision": "mxfp4",
       "max_output_tokens": 8192,
@@ -236,6 +237,7 @@ the output contract is one unified diff and no prose. the driver runs `git apply
       "arm": "ec2-ergo",
       "provider": "openai-compatible",
       "base_url": "http://<ergo-host>:8000/v1",
+      "instance_type": "p5e.48xlarge",
       "model_id": "Amazon-FMR/Ergo",
       "precision": "mxfp4",
       "max_output_tokens": 8192,
@@ -283,7 +285,7 @@ fixtures prove the pipeline contract, not model quality or retrieval lift.
 | tasks       | the same fixtures and context hashes as phase 2                                                  |
 | model       | `Amazon-FMR/Ergo` mxfp4                                                                          |
 | hosting     | sagemaker ai real-time endpoint with lmi and vllm first; ec2 with vllm or sglang as the fallback |
-| instance    | `p5e.48xlarge` candidate for either path, subject to preflight and quota                         |
+| instance    | sagemaker `ml.p5en.48xlarge`; ec2 `p5e.48xlarge`; both subject to preflight and quota            |
 | repetitions | 1                                                                                                |
 | rows        | one per fixture and context arm, plus startup and serving metrics                                |
 
@@ -374,6 +376,39 @@ aws bedrock list-inference-profiles --profile jitsi-video-hosting --region us-we
 - run artifacts go under gitignored `runs/`. no secrets, account exports, or raw credential material are written there.
 - no hosted ci, no deploy, and no infrastructure changes are part of this plan.
 
+## smoke cost and teardown
+
+planning rates checked on 2026-12-02 for us-west-2 on-demand. these are estimates, not a quote. the first smoke duration is unknown until model download and startup are measured.
+
+| path      | instance              | usd/hour | 1 hour | 2 hours | 4 hours |
+| --------- | --------------------- | -------: | -----: | ------: | ------: |
+| sagemaker | `ml.p5en.48xlarge`    |   72.795 |  72.80 |  145.59 |  291.18 |
+| ec2       | `p5e.48xlarge`        |   63.296 |  63.30 |  126.59 |  253.18 |
+| sagemaker | `ml.p6-b200.48xlarge` |  131.023 | 131.02 |  262.05 |  524.09 |
+| ec2       | `p6-b200.48xlarge`    |  113.933 | 113.93 |  227.87 |  455.73 |
+
+rates come from the public [ec2 price map](<https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/US%20West%20(Oregon)/Linux/index.json>) and [sagemaker us-west-2 offer file](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/current/us-west-2/index.json). the sagemaker offer file lists `ml.p5en.48xlarge` hosting and does not list `ml.p5e.48xlarge` hosting. confirm the account and region rate in the [aws pricing calculator](https://calculator.aws/) before execution.
+
+these figures exclude s3, ebs, data transfer, cloudwatch, and bedrock token charges. the bedrock us fixture cost is `(input_tokens / 1,000,000 * $1.10) + (output_tokens / 1,000,000 * $3.30)`. the run manifest must set an explicit cap before `--execute`.
+
+### zero-compute teardown
+
+- wrap create, invoke, and verification in `try/finally`.
+- for sagemaker, delete the endpoint, endpoint configuration, and model in `finally`:
+
+```bash
+aws sagemaker delete-endpoint --endpoint-name <ergo-endpoint> --profile jitsi-video-hosting --region us-west-2
+aws sagemaker delete-endpoint-config --endpoint-config-name <ergo-endpoint-config> --profile jitsi-video-hosting --region us-west-2
+aws sagemaker delete-model --model-name <ergo-model> --profile jitsi-video-hosting --region us-west-2
+```
+
+- poll `describe-endpoint` until it reports not found. a delete request alone is not proof.
+- for ec2, terminate the instance in `finally`, poll until `terminated`, and confirm attached volumes are deleted.
+- run a post-check with `list-endpoints` and `describe-instances`. an aws budget alert is a backstop, not teardown.
+- delete model artifacts from s3 if the goal is zero ongoing storage cost. otherwise record the remaining storage cost.
+
+these commands run only during the implementation phase with an explicit budget. planning and `bin/check` make no aws calls.
+
 ## implementation phases
 
 ### phase 0: plan
@@ -400,7 +435,7 @@ exit gate: offline tests pass, the hosted fixture contract completes, result row
 ### phase 3: open-weight hosting smoke
 
 - add the sagemaker and ec2 endpoint configs and serving metrics.
-- preflight a sagemaker ai real-time endpoint with lmi and vllm first. fall back to ec2 with vllm or sglang through `ops/run-gpu` if quota, container support, or instance fit blocks the managed path.
+- preflight a sagemaker ai real-time endpoint with lmi and vllm on `ml.p5en.48xlarge` first. fall back to ec2 `p5e.48xlarge` with vllm or sglang through `ops/run-gpu` if quota, container support, or instance fit blocks the managed path.
 - serve `Amazon-FMR/Ergo` mxfp4.
 - run the same fixtures with the same context hashes as bedrock.
 - record hosting option, startup seconds, instance type, gpu count, precision, memory headroom, throughput, concurrency, hourly cost, and verifier output.
