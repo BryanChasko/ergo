@@ -186,14 +186,13 @@ aws instance memory figures come from the [p5](https://aws.amazon.com/ec2/instan
 
 planning rates checked on 2026-12-02 for us-west-2 on-demand. these are estimates, not a quote. the first smoke duration is unknown until model download and startup are measured.
 
-| path      | instance              | usd/hour | 1 hour | 2 hours | 4 hours |
-| --------- | --------------------- | -------: | -----: | ------: | ------: |
-| sagemaker | `ml.p5en.48xlarge`    |   72.795 |  72.80 |  145.59 |  291.18 |
-| ec2       | `p5e.48xlarge`        |   63.296 |  63.30 |  126.59 |  253.18 |
-| sagemaker | `ml.p6-b200.48xlarge` |  131.023 | 131.02 |  262.05 |  524.09 |
-| ec2       | `p6-b200.48xlarge`    |  113.933 | 113.93 |  227.87 |  455.73 |
+| path      | instance           | usd/hour | 1 hour | 2 hours | 4 hours |
+| --------- | ------------------ | -------: | -----: | ------: | ------: |
+| sagemaker | `ml.p5en.48xlarge` |   72.795 |  72.80 |  145.59 |  291.18 |
+| ec2       | `p5e.48xlarge`     |   63.296 |  63.30 |  126.59 |  253.18 |
+| ec2       | `p6-b200.48xlarge` |  113.933 | 113.93 |  227.87 |  455.73 |
 
-rates come from the public [ec2 price map](https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/US%20West%20%28Oregon%29/Linux/index.json) and [sagemaker us-west-2 offer file](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/current/us-west-2/index.json). confirm the account and region rate in the [aws pricing calculator](https://calculator.aws/) before execution.
+rates come from the public [ec2 price map](https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/US%20West%20%28Oregon%29/Linux/index.json) and [sagemaker us-west-2 offer file](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/current/us-west-2/index.json). the sagemaker offer file does not list a p6-b200 hosting rate, so p6 is an ec2-only row. confirm the account and region rate in the [aws pricing calculator](https://calculator.aws/) before execution.
 
 these figures exclude s3, ebs, data transfer, cloudwatch, and bedrock token charges. the bedrock us fixture cost is `(input_tokens / 1,000,000 * $1.10) + (output_tokens / 1,000,000 * $3.30)`. the run manifest must set an explicit cap before `--execute`.
 
