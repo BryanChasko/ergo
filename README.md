@@ -105,13 +105,14 @@ a useful follow-up is a separate coding-only comparison on the python-to-rust tr
 
 ## coding harness evaluation
 
-`evals/tasks.json` defines three tracks:
+`evals/tasks.json` defines four tracks:
 
 1. the ec2 harness's six coding tasks, with pass rate, wall time, tool calls, turns, and protected-file changes.
 2. the lambda harness's three fixtures through an external driver that saves result text and applies a checker.
-3. offline ember trace tasks that use text only and keep `check_ledger.py` and `check_trace.py` as gates.
+3. the moodle maintenance-agent pilot, built from real project history and held-out tasks.
+4. offline ember trace tasks that use text only and keep `check_ledger.py` and `check_trace.py` as gates.
 
-no harness code changes come first. the ec2 harness currently speaks the ollama protocol, and the lambda harness has no provider abstraction. verify the ergo endpoint shape before adding either integration. compare cost per passed task, not token price alone.
+no harness code changes until the gates pass. the ec2 harness currently speaks the ollama protocol, and the lambda harness has no provider abstraction. the moodle extension stays read-only until its pilot gate passes. provider adapters and context hooks come only after the relevant advance gate. compare cost per accepted change, not token price alone.
 
 ## development
 
@@ -124,4 +125,10 @@ bin/install-hooks
 
 ## status
 
-see [STATUS.md](STATUS.md) for verified results and open gaps. the active implementation plan is [docs/rag-eval-plan.md](docs/rag-eval-plan.md): external bedrock rag first, self-hosted open weights second, and harness changes only after a measured gain.
+see [STATUS.md](STATUS.md) for verified results and open gaps.
+
+## plans
+
+- [agent toolbox roadmap](docs/agent-toolbox-roadmap.md): purpose-built agents, model routing, compute profiles, runtime choices, and the path from local experiments to hosted agents.
+- [rag evaluation plan](docs/rag-eval-plan.md): the controlled context and model matrix, data contracts, cost controls, and advance gate.
+- [moodle maintenance-agent pilot](docs/moodle-agent-pilot.md): the first project-specific agent, its gold tasks, skills, verifiers, and held-out gate.

@@ -1,11 +1,16 @@
 {
   "version": 1,
   "model": "amazon-ergo",
+  "model_portfolio": ["small-open-weight", "amazon-ergo"],
   "status": "planned",
+  "roadmap": "docs/agent-toolbox-roadmap.md",
+  "pilot": "docs/moodle-agent-pilot.md",
   "rules": {
-    "fixed_reasoning": true,
-    "no_image_inputs": true,
-    "no_live_calls_in_check": true
+    "no_live_calls_in_check": true,
+    "ergo": {
+      "fixed_reasoning": true,
+      "no_image_inputs": true
+    }
   },
   "tracks": [
     {
@@ -34,6 +39,28 @@
       "metrics": ["passed", "wall_s", "billed_ms", "cost_usd"],
       "repository": "chasko-labs/aws-serverless-ai-coding-harness",
       "tasks": ["py-function", "fix-bug", "pytest-test"]
+    },
+    {
+      "acceptance": "held-out cascade or small-context arm has no more than one additional failure versus ergo-context and lowers cost per accepted change by at least 30 percent, with no protected changes or gate regressions",
+      "id": "moodle-maintenance",
+      "metrics": [
+        "passed",
+        "wall_s",
+        "cost_usd",
+        "imputed_cost_usd",
+        "escalation_rate",
+        "protected_changed"
+      ],
+      "repository": "chasko-labs/chrome-extension-moodle-uploader",
+      "tasks": [],
+      "candidate_sources": [
+        "pr-1744-bare-url-fragments",
+        "pr-1741-resource-link-parsing",
+        "pr-1739-1740-no-steps-summary",
+        "pr-1734-fake-timer-save-tests",
+        "pr-1751-inspect-page-command-shape",
+        "e2e-timeout-investigation"
+      ]
     },
     {
       "acceptance": "text-only artifacts pass check_ledger.py and check_trace.py, with no image-quality claim",
