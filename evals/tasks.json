@@ -1,14 +1,14 @@
 {
   "version": 1,
   "model": "amazon-ergo",
-  "model_portfolio": ["small-open-weight", "amazon-ergo"],
   "status": "planned",
   "roadmap": "docs/agent-toolbox-roadmap.md",
-  "pilot": "docs/moodle-agent-pilot.md",
+  "evaluation": "docs/rag-eval-plan.md",
   "rules": {
+    "ergo_only": true,
     "no_live_calls_in_check": true,
     "fixtures_before_real_tasks": true,
-    "moodle_extraction": "deferred",
+    "no_coding_harness_integration": true,
     "ergo": {
       "fixed_reasoning": true,
       "no_image_inputs": true
@@ -16,8 +16,44 @@
   },
   "tracks": [
     {
-      "acceptance": "a pinned small open-weight model completes the fixture pipeline locally, and bedrock ergo completes it or has explicitly blocked rows; context hashes match and no protected file changes",
-      "id": "hello-world",
+      "acceptance": "amazon bedrock ergo completes the fixture pipeline with matching context hashes, reconciled result rows, and no protected file changes",
+      "id": "ergo-fixture-hello-world",
+      "metrics": [
+        "passed",
+        "wall_s",
+        "input_tokens",
+        "output_tokens",
+        "cost_usd",
+        "context_sha256"
+      ],
+      "model": "us.amazon.ergo-1.0",
+      "repository": "BryanChasko/ergo",
+      "tasks": ["fixture/hello-world"]
+    },
+    {
+      "acceptance": "a sagemaker ai endpoint with lmi and vllm, or the ec2 fallback, serves Amazon-FMR/Ergo mxfp4, runs the same fixtures with the same context hashes, records startup and memory and throughput and cost, and stops in the same run",
+      "hosting_options": ["sagemaker-lmi-vllm", "ec2-vllm-sglang"],
+      "hosting_policy": "managed-first",
+      "id": "ergo-open-weight-smoke",
+      "metrics": [
+        "passed",
+        "wall_s",
+        "startup_s",
+        "input_tokens",
+        "output_tokens",
+        "gpu_memory_gb",
+        "tokens_per_second",
+        "cost_usd",
+        "context_sha256"
+      ],
+      "model": "Amazon-FMR/Ergo",
+      "precision": "mxfp4",
+      "repository": "BryanChasko/ergo",
+      "tasks": ["fixture/hello-world"]
+    },
+    {
+      "acceptance": "bedrock and the selected open-weight endpoint complete the same real-task context arms with matching context hashes, paired outcomes, and reconciled token and cost totals",
+      "id": "ergo-rag-controlled",
       "metrics": [
         "passed",
         "wall_s",
@@ -25,69 +61,12 @@
         "output_tokens",
         "cost_usd",
         "imputed_cost_usd",
-        "context_sha256"
+        "context_sha256",
+        "protected_changed"
       ],
-      "model_order": ["small-open-weight", "amazon-ergo"],
+      "model": "amazon-ergo",
       "repository": "BryanChasko/ergo",
-      "tasks": ["fixture/hello-world"]
-    },
-    {
-      "acceptance": "all six tasks produce result rows, no protected file changes, and the report includes pass rate and cost per passed task",
-      "id": "ec2-harness",
-      "metrics": [
-        "passed",
-        "wall_s",
-        "tool_calls",
-        "turns",
-        "protected_changed"
-      ],
-      "repository": "chasko-labs/ec2-ai-coding-harness",
-      "tasks": [
-        "cloud-del-norte/return-to",
-        "heraldstack-mcp/argv-allowlist",
-        "moodle-uploader/answer-resolver",
-        "node/fix-bug",
-        "python/add-feature",
-        "python/fix-bug"
-      ]
-    },
-    {
-      "acceptance": "an external driver saves result text and applies a task checker without changing lambda infrastructure",
-      "id": "lambda-harness",
-      "metrics": ["passed", "wall_s", "billed_ms", "cost_usd"],
-      "repository": "chasko-labs/aws-serverless-ai-coding-harness",
-      "tasks": ["py-function", "fix-bug", "pytest-test"]
-    },
-    {
-      "acceptance": "held-out cascade or small-context arm has no more than one additional failure versus ergo-context and lowers cost per accepted change by at least 30 percent, with no protected changes or gate regressions",
-      "id": "moodle-maintenance",
-      "prerequisite": "hello-world and bounded real-task agent gates",
-      "status": "deferred",
-      "metrics": [
-        "passed",
-        "wall_s",
-        "cost_usd",
-        "imputed_cost_usd",
-        "escalation_rate",
-        "protected_changed"
-      ],
-      "repository": "chasko-labs/chrome-extension-moodle-uploader",
-      "tasks": [],
-      "candidate_sources": [
-        "pr-1744-bare-url-fragments",
-        "pr-1741-resource-link-parsing",
-        "pr-1739-1740-no-steps-summary",
-        "pr-1734-fake-timer-save-tests",
-        "pr-1751-inspect-page-command-shape",
-        "e2e-timeout-investigation"
-      ]
-    },
-    {
-      "acceptance": "text-only artifacts pass check_ledger.py and check_trace.py, with no image-quality claim",
-      "id": "ember-offline",
-      "metrics": ["parse_rate", "schema_errors", "human_agreement"],
-      "repository": "chasko-labs/meta-ember-make-my-cat",
-      "tasks": ["repair-two-malformed-replies", "audit-trace-json"]
+      "tasks": []
     }
   ]
 }
