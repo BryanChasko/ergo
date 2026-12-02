@@ -142,7 +142,7 @@ use sqlite fts5 with bm25 ranking. a preflight test must prove fts5 is available
 
 ### vector arm
 
-use a pinned local embedding model and its sha256 pin. run it locally through llama-server. do not deploy it.
+use a pinned local embedding model and its sha256 pin. run it locally through llama-server. do not deploy it. the embedding model is retrieval infrastructure, not a generative arm. it is not evaluated and no result row compares it.
 
 - vector size: 384.
 - similarity: cosine.
