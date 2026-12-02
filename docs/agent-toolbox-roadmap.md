@@ -198,11 +198,13 @@ rates come from the public [ec2 price map](https://b0.p.awsstatic.com/pricing/2.
 
 these figures exclude s3, ebs, data transfer, cloudwatch, and bedrock token charges. the bedrock us fixture cost is `(input_tokens / 1,000,000 * $1.10) + (output_tokens / 1,000,000 * $3.30)`. the run manifest must set an explicit cap before `--execute`.
 
-### training and customization projection
+### training projection
 
 training is a separate job from hosting. it has its own instance type, node count, duration, checkpoints, and storage. a training job does not create an endpoint, and an endpoint does not include training.
 
 there is no validated ergo training recipe, node count, duration, or managed customization support. the table is a scenario envelope, not a training plan. the sagemaker p6 figure is a training rate, not a hosting rate.
+
+rates checked on 2026-12-02 from the [sagemaker us-west-2 offer file](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/current/us-west-2/index.json): `ml.p5en.48xlarge` training is $72.795 per node-hour and `ml.p6-b200.48xlarge` training is $131.02272 per node-hour.
 
 | path               | instance              | usd/node-hour | 4h one node | 24h one node | 24h four nodes |
 | ------------------ | --------------------- | ------------: | ----------: | -----------: | -------------: |
