@@ -6,35 +6,42 @@ owner: ergo-lab
 
 ## goal
 
-measure whether application-orchestrated retrieval improves coding-task pass rate and cost per passed task for amazon ergo and the existing harness baselines.
+measure whether application-orchestrated retrieval improves coding-task pass rate and cost per accepted change for purpose-built agents. compare small open-weight models, existing harness baselines, and amazon ergo under the same context and verifier contracts.
 
-the first implementation lives in `BryanChasko/ergo`. both harness repositories stay read-only until the advance gate passes. the plan produces evidence for a later integration decision; it does not change either harness now.
+the first implementation lives in `BryanChasko/ergo`. the ec2 harness, lambda harness, and moodle extension repositories stay read-only until their advance gates pass.
+
+this is the controlled evaluation sub-plan of [agent-toolbox-roadmap.md](agent-toolbox-roadmap.md). the moodle-specific pilot is in [moodle-agent-pilot.md](moodle-agent-pilot.md). phase numbers below are local to this evaluation; the roadmap owns the integration phases.
 
 ## decisions
 
-1. use bedrock ergo first, then self-hosted open weights only if the hosted result justifies it.
-2. keep retrieval outside the model. the bedrock model card lists knowledge bases as unsupported, so the critical path must not depend on `RetrieveAndGenerate` with ergo.
-3. start with static, deterministic retrieval. retrieve once per task, save the exact context, and give the same bytes to every model arm. add agentic search only after the static result is understood.
-4. separate controlled generation from agentic tool use. the first matrix measures model plus context with one response per task. it does not measure the ec2 harness tool loop.
-5. keep fine-tuning and trainium out of this plan. open weights is a serving and customization option, not a prerequisite for rag.
-6. make no live model or aws calls from `bin/check`. live work requires an explicit `--execute` flag and a budget cap.
+1. use small open-weight models as the default candidates for purpose-built agents. use bedrock ergo as the hosted reference and escalation path.
+2. use bedrock ergo first for hosted evaluation. self-host small models when the local runtime fits; self-host ergo only after a separate serving and cost case.
+3. keep retrieval outside the model. the bedrock model card lists knowledge bases as unsupported, so the critical path must not depend on `RetrieveAndGenerate` with ergo.
+4. start with static, deterministic retrieval. retrieve once per task, save the exact context, and give the same bytes to every model arm. add agentic search only after the static result is understood.
+5. separate controlled generation from agentic tool use. the first matrix measures model plus context with one response per task. it does not measure the ec2 harness tool loop.
+6. keep agent runtime separate from model serving. agentcore runtime hosts agent code, not weights. bedrock custom model import is not an ergo path. sagemaker ai customization is a candidate for supported smaller models, not an assumed ergo path.
+7. keep fine-tuning and trainium out of this controlled plan. open weights is a serving and customization option, not a prerequisite for rag.
+8. make no live model or aws calls from `bin/check`. live work requires an explicit `--execute` flag and a budget cap.
 
 ## source facts
 
-| fact                  | value                                                                                     | source                                                                                                                                                     |
-| --------------------- | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| bedrock base model id | `amazon.ergo-1.0`, not directly callable                                                  | [coding tools](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-coding-tools.html)                                          |
-| inference profiles    | `us.amazon.ergo-1.0`, `global.amazon.ergo-1.0`                                            | same                                                                                                                                                       |
-| context and output    | 1,048,576 input tokens, 131,072 output tokens                                             | [model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html), [hugging face](https://huggingface.co/Amazon-FMR/Ergo) |
-| output limit          | at least 8,192 tokens because ergo always reasons                                         | coding tools                                                                                                                                               |
-| modality              | text only                                                                                 | hugging face                                                                                                                                               |
-| apis                  | converse, invoke model, chat completions, responses                                       | model card                                                                                                                                                 |
-| tool use              | client-side tool use                                                                      | model card                                                                                                                                                 |
-| knowledge bases       | listed as unsupported                                                                     | model card                                                                                                                                                 |
-| sampling              | temperature 1.0, top_p 0.99                                                               | hugging face                                                                                                                                               |
-| weights               | mxfp4 626 gb, mxfp8 1.17 tb, bf16 2.22 tb                                                 | hugging face                                                                                                                                               |
-| open-weight serving   | vllm and sglang                                                                           | hugging face                                                                                                                                               |
-| license               | run, fine-tune, modify, redistribute, commercial use subject to the acceptable use policy | [license](https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md)                                                                                     |
+| fact                  | value                                                                                       | source                                                                                                                                                     |
+| --------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| bedrock base model id | `amazon.ergo-1.0`, not directly callable                                                    | [coding tools](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-coding-tools.html)                                          |
+| inference profiles    | `us.amazon.ergo-1.0`, `global.amazon.ergo-1.0`                                              | same                                                                                                                                                       |
+| context and output    | 1,048,576 input tokens, 131,072 output tokens                                               | [model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html), [hugging face](https://huggingface.co/Amazon-FMR/Ergo) |
+| output limit          | at least 8,192 tokens because ergo always reasons                                           | coding tools                                                                                                                                               |
+| modality              | text only                                                                                   | hugging face                                                                                                                                               |
+| apis                  | converse, invoke model, chat completions, responses                                         | model card                                                                                                                                                 |
+| tool use              | client-side tool use                                                                        | model card                                                                                                                                                 |
+| knowledge bases       | listed as unsupported                                                                       | model card                                                                                                                                                 |
+| sampling              | temperature 1.0, top_p 0.99                                                                 | hugging face                                                                                                                                               |
+| weights               | mxfp4 626 gb, mxfp8 1.17 tb, bf16 2.22 tb                                                   | hugging face                                                                                                                                               |
+| open-weight serving   | vllm and sglang                                                                             | hugging face                                                                                                                                               |
+| agent runtime         | agentcore runtime hosts agent code and tools, not model weights                             | [agentcore overview](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html)                                         |
+| small-model tuning    | sagemaker ai customization supports listed open-weight families; ergo support is unverified | [sagemaker customization](https://aws.amazon.com/sagemaker/ai/model-customization/)                                                                        |
+| custom model import   | supported architectures under 200 gb; not an ergo path                                      | [custom model import](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html)                                          |
+| license               | run, fine-tune, modify, redistribute, commercial use subject to the acceptable use policy   | [license](https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md)                                                                                     |
 
 bedrock pricing used by the cost guard, per million tokens:
 
@@ -87,11 +94,13 @@ ergo_lab/
     __init__.py
     ec2.py            adapter to the ec2 harness verifier
     lambda_gold.py    local gold tests for lambda fixtures
+    moodle.py         moodle task extraction and verifier adapter
 evals/rag/
   arms.json           models, context arms, repetitions, budget
   corpus-policy.json  include and exclude rules
   gold/
     lambda/           tests and mutants for the three lambda fixtures
+    moodle/           task records and local tests for moodle gold tasks
 tests/
   test_bedrock.py
   test_corpus.py
@@ -116,6 +125,12 @@ exclude `solution/`, `.git`, dependency directories, caches, and protected test 
 ### lambda fixtures
 
 include only the `files` map in `bench_tasks.json`. do not use `exemplars.json` or `heldout.json` as coding context. those files measure routing, not coding quality.
+
+### moodle extension
+
+include `AGENTS.md`, `package.json`, `manifest.json`, `STATUS.md`, `src/`, `docs/`, and non-protected tests. exclude `solution/` data, `node_modules`, `dist`, `dist-share`, `.scratch`, coverage, screenshots, release zips, and protected tests.
+
+the task prompt and the project skill supply the requirements. retrieval must not reveal the reference patch or the held-out verifier.
 
 ### common rules
 
@@ -203,24 +218,44 @@ return one unified diff and no prose. the driver runs `git apply --check` before
 
 write the requested file to the task's configured target path. extract one fenced code block. reject extra files and paths outside the workspace.
 
+### moodle output contract
+
+use the ec2 unified-diff contract. reject changes to protected tests and any path outside the task worktree.
+
 ## model configuration
 
-`evals/rag/arms.json` defines:
+`evals/rag/arms.json` defines the model portfolio and run controls:
 
 ```json
 {
   "profile": "jitsi-video-hosting",
   "region": "us-west-2",
-  "model_id": "us.amazon.ergo-1.0",
-  "max_output_tokens": 8192,
-  "temperature": 1.0,
-  "top_p": 0.99,
+  "models": [
+    {
+      "arm": "bedrock-ergo",
+      "provider": "bedrock",
+      "model_id": "us.amazon.ergo-1.0",
+      "max_output_tokens": 8192,
+      "temperature": 1.0,
+      "top_p": 0.99
+    },
+    {
+      "arm": "small-local",
+      "provider": "openai-compatible",
+      "base_url": "http://127.0.0.1:<port>/v1",
+      "model_id": "<pinned-at-preflight>",
+      "max_output_tokens": 8192,
+      "temperature": 0.0
+    }
+  ],
   "context_token_cap": 6000,
   "top_k": 6,
   "repetitions": 3,
   "budget_usd": 10.0
 }
 ```
+
+the small-model entry is a placeholder until preflight pins its exact tag, digest, license, quantization, and context window. use the same output limit where the model supports it. ergo requires at least 8192 output tokens. the lambda 1.5b coder has an 8192-token total context, so it cannot take an 8192-token output budget with a non-empty prompt. record any budget difference and keep cross-model claims secondary to the within-model rag comparison.
 
 the bedrock client uses `boto3.Session(profile_name=..., region_name=...)`, a `bedrock-runtime` client, adaptive retry with at most five attempts, and explicit `maxTokens`. it records `inputTokens`, `outputTokens`, cache read and write tokens, stop reason, latency, and request id.
 
@@ -234,15 +269,15 @@ primary comparisons are within each model: `none` versus `lexical` or `vector`. 
 
 ### phase 3a: ec2 controlled generation
 
-| factor      | values                             |
-| ----------- | ---------------------------------- |
-| tasks       | six ec2 tasks with verifiers       |
-| context     | none, lexical, vector, random      |
-| models      | bedrock ergo, current ec2 baseline |
-| repetitions | 3 per task, context arm, and model |
-| rows        | 144 when every arm is available    |
+| factor      | values                                                        |
+| ----------- | ------------------------------------------------------------- |
+| tasks       | six ec2 tasks with verifiers                                  |
+| context     | none, lexical, vector, random                                 |
+| models      | bedrock ergo, small local, current ec2 baseline when distinct |
+| repetitions | 3 per task, context arm, and model                            |
+| rows        | 216 when all three model arms are distinct and available      |
 
-if vector is blocked, its 36 rows are marked blocked. they are not silently removed.
+if the small local model is also the current ec2 baseline, deduplicate it and run 144 rows. if vector is blocked, mark its rows blocked: 54 with three model arms or 36 with two. never drop them silently.
 
 ### phase 3b: lambda controlled generation
 
@@ -308,7 +343,8 @@ reports show paired per-task outcomes and exact counts. six ec2 tasks are a pilo
 - `bin/check` runs offline with mocked clients only.
 - `rag run` is dry-run by default. `--execute` is required for any model or aws call.
 - the driver stops before a call that would exceed `--max-cost-usd`, default 10 dollars for the pilot.
-- every call sets `maxTokens=8192` for ergo. baseline output limits are equal within a track.
+- every call sets `maxTokens=8192` for ergo. baseline output limits match where the model supports it. any difference is recorded and treated as a cross-model confound, not hidden.
+- local and self-hosted arms record wall time and an imputed cost from a configured hourly rate. reports show cash cost and imputed cost separately. if no rate is configured, cost is unknown, not zero. the cash budget applies to metered api calls.
 - the bedrock preflight uses the literal profile and region:
 
 ```bash
@@ -332,6 +368,7 @@ this document, the status link, and the continuity note. no implementation or li
 - add corpus policy, chunking, hashing, lexical retrieval, vector retrieval, and context artifacts.
 - add ec2 gold-path extraction without reading solution content into the corpus.
 - add lambda gold tests and mutants.
+- add moodle gold-task extraction and local tests for any task that lacks a usable verifier.
 - add deterministic fixtures and tests for every exclusion rule.
 
 exit gate: `bin/check` exits 0, two corpus builds have identical hashes, and tests prove `solution/`, protected files, and secret-shaped files are absent.
@@ -347,6 +384,7 @@ exit gate: offline tests pass, dry run exits 0 with no network, and the request 
 ### phase 3: controlled matrix
 
 - run the ec2 matrix first.
+- run the moodle controlled comparison from `moodle-agent-pilot.md` after its gold tasks and project pack pass their offline gates.
 - run the lambda matrix only after its gold tests and baseline preflight pass.
 - write one result row per attempt, including blocked and failed rows.
 - generate a report with paired outcomes and cost per passed task.
@@ -354,6 +392,8 @@ exit gate: offline tests pass, dry run exits 0 with no network, and the request 
 exit gate: every planned row is present or explicitly blocked, no protected file changes, and the report reconciles token and cost totals with the rows.
 
 ### phase 4: advance decision
+
+this is the ec2 advance gate. the moodle pilot has its own held-out gate in `moodle-agent-pilot.md`.
 
 advance to harness integration only when all conditions hold:
 
@@ -368,8 +408,10 @@ otherwise record the negative result and stop. do not change either harness.
 
 - open the ec2 provider and context-hook pr only after phase 4 passes.
 - run the agentic matrix with the harness's own loop.
-- run the self-hosted serving smoke only after the bedrock result justifies it.
-- write a separate fine-tuning plan only if error analysis shows a stable behavior gap that retrieval cannot fix.
+- run the moodle maintenance-agent pilot from `moodle-agent-pilot.md` after its gold tasks and project pack pass their offline gates.
+- self-host small models when the local or ec2 runtime fits. record exact model tag, digest, precision, and throughput.
+- run the large ergo serving smoke only after the bedrock result and a residency or cost case justify it. use `ops/run-gpu` and stop the instance in the same run.
+- write a separate fine-tuning plan only if error analysis shows a stable behavior gap that retrieval and skills cannot fix. use a supported small model through sagemaker ai customization before considering any ergo-specific path.
 
 ## result row
 
@@ -395,6 +437,7 @@ each attempt appends one json object:
   "cache_read_tokens": 0,
   "cache_write_tokens": 0,
   "cost_usd": 0.0,
+  "imputed_cost_usd": 0.0,
   "stop_reason": "end_turn",
   "output_sha256": "<sha256>",
   "verify_exit": 0,
@@ -422,6 +465,7 @@ build and inspect context without model calls:
 python3 -m ergo_lab rag build-corpus --task python/fix-bug --out runs/dev/corpus.jsonl
 python3 -m ergo_lab rag retrieve --corpus runs/dev/corpus.jsonl --task python/fix-bug --retriever lexical --out runs/dev/context.json
 python3 -m ergo_lab rag run --config evals/rag/arms.json --dry-run
+python3 -m ergo_lab moodle extract-tasks --out runs/dev/moodle-tasks.jsonl
 ```
 
 live pilot, only after preflight and with an explicit budget:
@@ -441,15 +485,19 @@ the exact subcommand names are part of the implementation contract. changing the
 - the bge model file may not exist on this host. vector retrieval is blocked until the pinned file is present.
 - six ec2 tasks are enough for a pilot, not a general model ranking.
 - the three lambda fixtures have no graders. no coding-quality claim is allowed before gold tests exist.
-- self-host memory and throughput are unknown. no gpu count or cost estimate is made before the serving smoke.
+- the moodle pilot needs 30 clean tasks from real history. if fewer exist, report the smaller pilot and do not pad it with synthetic tasks.
+- the local hourly rate is unknown. cost-per-accepted-change gates stay blocked until a rate is configured.
+- small-model tags, quantizations, licenses, and context windows are unverified until preflight pins them.
+- agentcore runtime does not host weights. direct sageMaker-endpoint provider support in its harness is unverified.
+- sagemaker ai customization does not list ergo in the fetched model tables. treat ergo tuning there as unverified.
 - retrieval can distract the model. the random control and per-task regression gate are mandatory.
 - bedrock and self-hosted outputs may differ by serving stack and precision. record both.
 
 ## not in scope
 
-- trainium training, fine-tuning, or a custom neuron port.
-- bedrock knowledge bases as a generation dependency.
-- deploying ergo into lambda.
-- changing either harness before the advance gate.
+- trainium training or a custom neuron port.
+- bedrock custom model import for ergo.
+- deploying ergo into lambda or an agentcore runtime container.
+- changing the ec2 harness, lambda harness, or moodle extension before their advance gates.
 - image, screenshot, or diagram inputs.
 - workshop content, lora training, production infrastructure, or deploy.
