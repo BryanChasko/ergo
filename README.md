@@ -83,7 +83,7 @@ open weights are the first milestone after the hosted fixture hello world. self-
 
 a sagemaker real-time endpoint bills while `InService`, even when idle. no endpoint is left running between evaluation runs. for recurring sporadic runs, preflight asynchronous inference with scale-to-zero. serverless inference is not a candidate: it has a 6 gb memory limit and no gpu support.
 
-planning rates for us-west-2 on-demand: a 2-hour smoke is about $145.59 on sagemaker `ml.p5en.48xlarge` or $126.59 on ec2 `p5e.48xlarge`, plus storage, data transfer, and bedrock token charges. see the [roadmap cost table](docs/agent-toolbox-roadmap.md#smoke-cost-and-teardown) for 1-hour and 4-hour scenarios and the delete-and-verify teardown contract.
+planning rates for us-west-2 on-demand: a 2-hour smoke is about $145.59 on sagemaker `ml.p5en.48xlarge` or $126.59 on ec2 `p5e.48xlarge`, plus storage, data transfer, and bedrock token charges. training is a separate job: sagemaker p5en training is $72.795 per node-hour, so 4 hours on one node is $291.18 and 24 hours is $1,747.08 before any node multiplier. there is no validated ergo training recipe. see the [roadmap cost tables](docs/agent-toolbox-roadmap.md#cost-projections-and-teardown) for hosting, training, and the delete-and-verify teardown contract.
 
 | hosting option                  | current fit                                                                                        |
 | ------------------------------- | -------------------------------------------------------------------------------------------------- |

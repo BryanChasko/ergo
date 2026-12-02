@@ -13,6 +13,7 @@
 - `docs/rag-eval-plan.md` now covers the fixture hello world, the open-weight hosting smoke, and the real-task controlled matrix.
 - open weights are the first milestone after the hosted fixture hello world. preflight a sagemaker ai real-time endpoint with lmi and vllm first, then fall back to a bounded ec2 smoke. self-hosting is one option, not the goal.
 - bedrock custom model import is ruled out for the current artifact: the text-model limit is 200 gb and mxfp4 is 626 gb. ergo is not in the current bedrock marketplace compatibility table.
+- added separate hosting and training cost projections. hosting uses the smoke rates above. training uses raw sagemaker and ec2 node-hour rates with explicit node-count multipliers, but there is no validated ergo training recipe, node count, duration, or managed customization support.
 - no amazon ergo weights have been downloaded or served. bedrock access, sagemaker instance fit, and ec2 gpu capacity are unverified.
 
 ## next
