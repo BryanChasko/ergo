@@ -22,17 +22,17 @@ the durable assets are fixtures, context artifacts, verifiers, traces, serving r
 
 ## source facts
 
-| source                                                                                                                              | consequence for the plan                                                                                                                                                              |
-| ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [ergo announcement](https://www.aboutamazon.com/amazon-ergo)                                                                        | bedrock serves ergo on trainium3 at over 400 output tokens per second. use trainium economics through bedrock without owning a trainium stack.                                        |
-| same                                                                                                                                | amazon pretrained on gpu clusters and post-trained on a mix that included trainium. that is amazon's training system, not a customer trainium recipe.                                 |
-| [bedrock model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html)                          | use `us.amazon.ergo-1.0` or `global.amazon.ergo-1.0`. the base id is not directly callable. knowledge bases are unsupported, so retrieval stays in our code.                          |
-| [hugging face](https://huggingface.co/Amazon-FMR/Ergo)                                                                              | text only, 1,048,576-token context, 131,072-token output, fixed reasoning, mxfp4 626 gb, mxfp8 1.17 tb, bf16 2.22 tb, and documented vllm and sglang serving paths.                   |
-| [agentcore overview](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html) and runtime docs | agentcore runtime hosts agent code and tools, not model weights. it belongs in the runtime path, not the model-hosting path.                                                          |
-| [bedrock custom model import](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html)           | import is for supported architectures under 200 gb. it is not an ergo path for the 626 gb mxfp4 artifact.                                                                             |
-| [sagemaker large model inference](https://docs.aws.amazon.com/sagemaker/latest/dg/large-model-inference.html)                       | sagemaker ai endpoints have an lmi container path with vllm and multi-gpu inference. it is managed infrastructure with a customer-managed model and endpoint. ergo fit is unverified. |
-| [bedrock marketplace compatibility](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-marketplace-model-reference.html)  | ergo is not in the current compatibility table. marketplace is not a current path.                                                                                                    |
-| [sagemaker ai model customization](https://aws.amazon.com/sagemaker/ai/model-customization/)                                        | the fetched model tables do not establish ergo support. treat ergo customization as unverified until the console or api confirms it.                                                  |
+| source                                                                                                                                                                                                                           | consequence for the plan                                                                                                                                                                                  |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [ergo announcement](https://www.aboutamazon.com/amazon-ergo)                                                                                                                                                                     | bedrock serves ergo on trainium3 at over 400 output tokens per second. use trainium economics through bedrock without owning a trainium stack.                                                            |
+| same                                                                                                                                                                                                                             | amazon pretrained on gpu clusters and post-trained on a mix that included trainium. that is amazon's training system, not a customer trainium recipe.                                                     |
+| [bedrock model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html)                                                                                                                       | use `us.amazon.ergo-1.0` or `global.amazon.ergo-1.0`. the base id is not directly callable. knowledge bases are unsupported, so retrieval stays in our code.                                              |
+| [hugging face](https://huggingface.co/Amazon-FMR/Ergo)                                                                                                                                                                           | text only, 1,048,576-token context, 131,072-token output, fixed reasoning, mxfp4 626 gb, mxfp8 1.17 tb, bf16 2.22 tb, and documented vllm and sglang serving paths.                                       |
+| [agentcore overview](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html) and runtime docs                                                                                              | agentcore runtime hosts agent code and tools, not model weights. it belongs in the runtime path, not the model-hosting path.                                                                              |
+| [bedrock custom model import](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html)                                                                                                        | import is for supported architectures under 200 gb. it is not an ergo path for the 626 gb mxfp4 artifact.                                                                                                 |
+| [sagemaker large model inference](https://docs.aws.amazon.com/sagemaker/latest/dg/large-model-inference.html)                                                                                                                    | sagemaker ai endpoints have an lmi container path with vllm and multi-gpu inference. it is managed infrastructure with a customer-managed model and endpoint. ergo fit is unverified.                     |
+| [bedrock marketplace compatibility](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-marketplace-model-reference.html)                                                                                               | ergo is not in the current compatibility table. marketplace is not a current path.                                                                                                                        |
+| [sagemaker ai model customization](https://aws.amazon.com/sagemaker/ai/model-customization/) and [ergo recipe](https://github.com/aws/sagemaker-hyperpod-recipes/tree/main/hyperpod_recipes/recipes_src/fine-tuning/ergo-0_9_0/) | aws confirms sagemaker customization and ships an sft lora recipe on `ml.p6-b200.48xlarge` with a 16k sequence. the serverless sequence table does not list ergo; treat serverless support as unverified. |
 
 the amazon benchmark charts are inputs to our evaluation, not substitutes for it. amazon's cost and latency figures come from amazon's harness, not ours.
 
@@ -139,9 +139,12 @@ customization is a later optimization, not the starting point.
 3. collect accepted and rejected attempts with verifier output.
 4. classify failures: missing context, unclear skill, tool defect, reasoning gap, or model capacity.
 5. fix context, skills, and tools first.
-6. consider ergo customization only when a stable behavior gap remains and the api or console confirms support.
+6. start with prompt optimization and retrieval. use the official sft lora recipe only after a measured gap and a budget that covers its topology.
+7. verify serverless support in the console or api before assuming token-priced training.
 
-bedrock custom model import is not an ergo path. sagemaker customization is not assumed to support ergo. no other model is tuned in this repository.
+aws confirms ergo customization on sagemaker and ships an official hyperpod sft lora recipe: 4 `ml.p6-b200.48xlarge` nodes, 32 b200 gpus, bf16 base weights, a 16,384-token sequence, 2 epochs, and lora rank 32. at about $524.09 per hour, a 100-dollar budget is not a useful training run. the [serverless sequence-length table](https://docs.aws.amazon.com/sagemaker/latest/dg/customizing-models-sequence-lengths.html) does not list ergo.
+
+bedrock custom model import is not an ergo path. no other model is tuned in this repository.
 
 ## path f: safety and operations
 
@@ -204,7 +207,7 @@ these figures exclude s3, ebs, data transfer, cloudwatch, and bedrock token char
 
 training is a separate job from hosting. it has its own instance type, node count, duration, checkpoints, and storage. a training job does not create an endpoint, and an endpoint does not include training.
 
-there is no validated ergo training recipe, node count, duration, or managed customization support. the table is a scenario envelope, not a training plan. the sagemaker p6 figure is a training rate, not a hosting rate.
+the official recipe fixes the topology, but duration, total cost, and serverless support remain unverified. the table is a scenario envelope, not a training plan. the sagemaker p6 figure is a training rate, not a hosting rate.
 
 rates checked on 2026-12-02 from the [sagemaker us-west-2 offer file](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/current/us-west-2/index.json): `ml.p5en.48xlarge` training is $72.795 per node-hour and `ml.p6-b200.48xlarge` training is $131.02272 per node-hour.
 
@@ -215,7 +218,7 @@ rates checked on 2026-12-02 from the [sagemaker us-west-2 offer file](https://pr
 | sagemaker training | `ml.p6-b200.48xlarge` |     131.02272 |      524.09 |     3,144.55 |      12,578.18 |
 | ec2 training       | `p6-b200.48xlarge`    |      113.9328 |      455.73 |     2,734.39 |      10,937.55 |
 
-total training compute is `node_count * hours * usd_per_node_hour`. the four-node column is only a multiplier example. full fine-tuning memory, optimizer state, checkpoint size, data, and storage are not estimated. a parameter-efficient recipe would change the envelope and is unverified for ergo.
+total training compute is `node_count * hours * usd_per_node_hour`. the four-node column is the official recipe topology; one-node rows are sensitivity scenarios. full fine-tuning memory, optimizer state, checkpoint size, data, and storage are not estimated. the official recipe is parameter-efficient lora.
 
 sagemaker training jobs bill until completion or stop. use `StopTrainingJob` on timeout or failure and verify no job remains `InProgress`. ec2 training instances are terminated in the same run.
 
@@ -297,8 +300,10 @@ exit gate: agentic results reproduce the controlled result within run variance, 
 ### phase 6: customization and residency decision
 
 - classify failures before creating training data.
-- consider ergo customization only after the api or console confirms support.
-- compare prompted, retrieval-assisted, and tuned variants on held-out tasks if tuning becomes available.
+- start with prompt optimization and retrieval.
+- validate the official recipe and dataset schema locally before any gpu job.
+- consider sft lora only after a measured gap and a budget that covers the 4-node topology. verify serverless support before assuming token-priced training.
+- compare prompted, retrieval-assisted, and tuned variants on held-out tasks if tuning becomes affordable.
 - keep an open-weight endpoint only if residency, sustained economics, or customization justifies it.
 
 exit gate: a measured reason to keep the endpoint or customize the model. otherwise stay on bedrock with context and skills.

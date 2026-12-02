@@ -40,6 +40,49 @@ the small configuration files are public even though the weights are 626 gb. the
 
 sources: [config.json](https://huggingface.co/Amazon-FMR/Ergo/raw/main/config.json) and [generation_config.json](https://huggingface.co/Amazon-FMR/Ergo/raw/main/generation_config.json), checked on 2026-12-02.
 
+## customization and retrieval ladder
+
+aws's optimizer guidance starts with the cheapest fix: prompt optimization, retrieval, supervised fine-tuning, then preference and reinforcement learning. this repository follows the same order. retrieval and prompt work need no training run.
+
+| rung                                 | what it changes                | evidence in this repo                                        | under the $100 ceiling                            |
+| ------------------------------------ | ------------------------------ | ------------------------------------------------------------ | ------------------------------------------------- |
+| prompt optimization                  | instructions and examples      | bedrock prompt optimization or a measured prompt revision    | yes, through the bedrock experiments              |
+| retrieval                            | context supplied at inference  | lexical, vector, and random-control arms                     | yes, through the context experiment               |
+| recipe dry run                       | dataset and configuration only | official recipe inspection and local schema/token validation | yes, no gpu calls                                 |
+| sft lora                             | adapter weights                | official sagemaker hyperpod recipe                           | no, the confirmed topology costs about $524.09/hr |
+| preference or reinforcement learning | reward and policy behavior     | no ergo recipe verified in this repository                   | no, not funded and not verified                   |
+
+### official sft lora recipe
+
+aws links an official recipe from the [sagemaker model customization page](https://aws.amazon.com/sagemaker/ai/model-customization/). the recipe is a starting point, not evidence of serverless support.
+
+| field        | value                                                                           |
+| ------------ | ------------------------------------------------------------------------------- |
+| recipe       | `verl-sft-ergo-1-dot-0-p6-b200-48xl-16k-tt-lora`                                |
+| technique    | supervised fine-tuning with lora, rank 32, alpha 64                             |
+| base weights | `Amazon-FMR/Ergo-bf16`                                                          |
+| topology     | 4 nodes, 8 gpus per node, 32 b200 gpus total                                    |
+| instance     | `ml.p6-b200.48xlarge`                                                           |
+| engine       | fsdp2, bf16, gradient checkpointing                                             |
+| sequence     | 16,384 tokens, errors on longer rows                                            |
+| data         | `messages` and `tools` keys, final-assistant supervision, legacy-v1 tool schema |
+| schedule     | 2 epochs, batch 32, micro-batch 1 per gpu                                       |
+| output       | lora adapter, merged on final save                                              |
+
+sources: [recipe](https://github.com/aws/sagemaker-hyperpod-recipes/blob/main/hyperpod_recipes/recipes_src/fine-tuning/ergo-0_9_0/verl-sft-ergo-1-dot-0-p6-b200-48xl-16k-tt-lora.yaml), [resolved recipe](https://raw.githubusercontent.com/aws/sagemaker-hyperpod-recipes/main/recipes_collection/recipes/fine-tuning/ergo-0_9_0/verl-sft-ergo-1-dot-0-p6-b200-48xl-16k-tt-lora.yaml), [model config](https://raw.githubusercontent.com/aws/sagemaker-hyperpod-recipes/main/hyperpod_recipes/recipes_src/fine-tuning/hydra_config/verl-0_9_0/model_config/ergo-1-dot-0.yaml), and [launcher](https://raw.githubusercontent.com/aws/sagemaker-hyperpod-recipes/main/launcher_scripts/ergo-0_9_0/run_verl_sft_ergo_1_dot_0_p6_b200_48xl_16k_tt_lora.sh).
+
+the [serverless sequence-length table](https://docs.aws.amazon.com/sagemaker/latest/dg/customizing-models-sequence-lengths.html) does not list ergo. serverless customization is therefore unverified for ergo, even though the product page advertises sagemaker customization. do not assume token-priced serverless training until the console or api confirms it.
+
+### customization budget reality
+
+the official topology costs `4 * $131.02272 = $524.09` per hour at the us-west-2 training rate. a 100-dollar budget buys about 11.4 minutes, before storage and data transfer. that is not a useful fine-tune and may not cover startup and one complete step.
+
+| topology                  | usd/hour | 30 minutes | 1 hour |  4 hours |  24 hours |
+| ------------------------- | -------: | ---------: | -----: | -------: | --------: |
+| 4 x `ml.p6-b200.48xlarge` |   524.09 |     262.05 | 524.09 | 2,096.36 | 12,578.18 |
+
+a tiny mechanics-only job is not funded. revisit only if a supported cheaper path is confirmed or the budget changes.
+
 ## experiments
 
 estimates use `us.amazon.ergo-1.0` at $1.10 per million input tokens and $3.30 per million output tokens. they are planning estimates, not measured usage.
@@ -47,12 +90,13 @@ estimates use `us.amazon.ergo-1.0` at $1.10 per million input tokens and $3.30 p
 | experiment                  | design                                                                  | calls | input tokens | output tokens | estimated cost |
 | --------------------------- | ----------------------------------------------------------------------- | ----: | -----------: | ------------: | -------------: |
 | developer workflow baseline | 20 tasks x 20 calls x 2 repetitions at 10k input and 1k output per call |   800 |        8.00m |         0.80m |         $11.44 |
-| context and retrieval value | 30 tasks x 4 arms x 3 repetitions at 20k input and 3k output per call   |   360 |        7.20m |         1.08m |         $11.48 |
-| long-context practicality   | 4 calls each at 100k, 250k, 500k, and 1m input, 8k output               |    16 |        7.40m |         0.13m |          $8.56 |
+| context and retrieval value | 30 tasks x 5 arms x 3 repetitions at 20k input and 3k output per call   |   450 |        9.00m |         1.35m |         $14.36 |
+| long-context practicality   | 4 calls each at 100k, 250k, 500k, and 1m input, 8k output               |    16 |        7.40m |        0.128m |          $8.56 |
 | reasoning and repair        | 20 tasks x 3 attempts at 30k input and 5k output per call               |    60 |        1.80m |         0.30m |          $2.97 |
 | held-out confirmation       | 20 tasks x 2 arms x 3 repetitions at 20k input and 3k output per call   |   120 |        2.40m |         0.36m |          $3.83 |
 | team policy simulation      | offline replay of measured traces                                       |     0 |            0 |             0 |          $0.00 |
-| total                       |                                                                         | 1,356 |       26.80m |         2.67m |         $38.28 |
+| recipe and dataset dry run  | local recipe inspection and schema/token validation                     |     0 |            0 |             0 |          $0.00 |
+| total                       |                                                                         | 1,446 |       28.60m |        2.938m |         $41.16 |
 
 ### 1. developer workflow baseline
 
@@ -68,7 +112,7 @@ output: measured usage distributions that replace the light, active, and heavy a
 
 question: does targeted context improve pass rate enough to justify its tokens?
 
-- compare `none`, `lexical`, `vector`, and length-matched `random` arms.
+- compare `baseline`, `prompt-optimized`, `lexical`, `vector`, and length-matched `random` arms.
 - use three repetitions per task and arm.
 - score pass rate, retrieval recall, context tokens, latency, and cost per passed task.
 - if the pinned embedding model is absent, mark vector rows blocked and continue with the other arms.
@@ -119,9 +163,9 @@ output: recommended defaults, budget guardrails, and escalation rules.
 
 | item                                   |  amount |
 | -------------------------------------- | ------: |
-| planned experiments                    |  $38.28 |
+| planned experiments                    |  $41.16 |
 | replication and failure reruns, capped |  $30.00 |
-| unallocated contingency                |  $31.72 |
+| unallocated contingency                |  $28.84 |
 | hard ceiling                           | $100.00 |
 
 the planned experiments do not need to spend the full budget. the reserve covers reruns and additional held-out tasks. a run stops before a call that would exceed its configured cap.
@@ -134,6 +178,7 @@ the planned experiments do not need to spend the full budget. the reserve covers
 - a failure taxonomy and retry policy.
 - a developer-team playbook with budget defaults and escalation rules.
 - an open-weight hosting decision record that compares sagemaker, ec2, custom model import, and marketplace without running them.
+- a recipe and dataset decision record with schema validation, token counts, and a go/no-go estimate for the official lora path.
 - updates to [cost-and-usage-projections.md](cost-and-usage-projections.md) that separate measured values from assumptions.
 
 ## acceptance
@@ -147,7 +192,7 @@ the planned experiments do not need to spend the full budget. the reserve covers
 
 ## not in scope
 
-- gpu hosting, weight downloads, training, or fine-tuning.
+- gpu hosting, full training, or fine-tuning. recipe inspection and local dataset validation are in scope; a gpu training job is not funded.
 - non-ergo models.
 - coding-harness integration.
 - production deployments.

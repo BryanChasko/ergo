@@ -83,7 +83,7 @@ open weights are the first milestone after the hosted fixture hello world. self-
 
 a sagemaker real-time endpoint bills while `InService`, even when idle. no endpoint is left running between evaluation runs. for recurring sporadic runs, preflight asynchronous inference with scale-to-zero. serverless inference is not a candidate: it has a 6 gb memory limit and no gpu support.
 
-planning rates for us-west-2 on-demand: a 2-hour smoke is about $145.59 on sagemaker `ml.p5en.48xlarge` or $126.59 on ec2 `p5e.48xlarge`, plus storage, data transfer, and bedrock token charges. training is a separate job: sagemaker p5en training is $72.795 per node-hour, so 4 hours on one node is $291.18 and 24 hours is $1,747.08 before any node multiplier. there is no validated ergo training recipe. see the [roadmap cost tables](docs/agent-toolbox-roadmap.md#cost-projections-and-teardown) for hosting, training, and the delete-and-verify teardown contract.
+planning rates for us-west-2 on-demand: a 2-hour smoke is about $145.59 on sagemaker `ml.p5en.48xlarge` or $126.59 on ec2 `p5e.48xlarge`, plus storage, data transfer, and bedrock token charges. training is a separate job: the official sft lora recipe uses 4 `ml.p6-b200.48xlarge` nodes at about $524.09 per hour, so a 100-dollar budget is not a useful training run. the sagemaker p5en rate is $72.795 per node-hour for sensitivity scenarios. see the [roadmap cost tables](docs/agent-toolbox-roadmap.md#cost-projections-and-teardown) for hosting, training, and the delete-and-verify teardown contract.
 
 | hosting option                  | current fit                                                                                        |
 | ------------------------------- | -------------------------------------------------------------------------------------------------- |
@@ -109,6 +109,12 @@ the model card documents vllm with `vllm serve "Amazon-FMR/Ergo"` and sglang wit
 | bf16                | p6e-gb200 ultraserver or a supported multi-node layout |
 
 these are weight-fit candidates, not validated ergo recipes. the local computer is a control plane and is not an ergo host.
+
+## customization
+
+aws confirms that ergo can be customized on sagemaker ai and ships an official sft lora recipe. the recipe uses 4 `ml.p6-b200.48xlarge` nodes, 32 b200 gpus, bf16 base weights, a 16,384-token sequence, and 2 epochs. at about $524.09 per hour, a 100-dollar budget is not a useful training run.
+
+the serverless sequence-length table does not list ergo, so token-priced serverless customization is unverified. the practical path is prompt optimization and retrieval first, then local recipe and dataset validation. the [100-dollar study](docs/ergo-experiment-plan.md) keeps gpu training out of scope.
 
 ## evaluation
 

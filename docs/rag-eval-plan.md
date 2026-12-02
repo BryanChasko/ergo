@@ -21,30 +21,30 @@ this is the controlled evaluation sub-plan of [agent-toolbox-roadmap.md](agent-t
 5. start with static, deterministic retrieval. retrieve once per task, save the exact context, and give the same bytes to both serving paths. add agentic search only after the static result is understood.
 6. separate controlled generation from agentic tool use. the first matrices measure model plus context with one response per task.
 7. keep agent runtime separate from model serving. agentcore runtime hosts agent code, not weights.
-8. keep fine-tuning and trainium out of the current plan. ergo customization is unverified until the api or console confirms support.
+8. keep full training and trainium out of the current study. aws confirms an official sft lora recipe for ergo on sagemaker; serverless customization support remains unverified.
 9. make no live model or aws calls from `bin/check`. live work requires an explicit `--execute` flag and a budget cap.
 
 ## source facts
 
-| fact                  | value                                                                                               | source                                                                                                                                                                             |
-| --------------------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| bedrock base model id | `amazon.ergo-1.0`, not directly callable                                                            | [coding tools](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-coding-tools.html)                                                                  |
-| inference profiles    | `us.amazon.ergo-1.0`, `global.amazon.ergo-1.0`                                                      | same                                                                                                                                                                               |
-| context and output    | 1,048,576 input tokens, 131,072 output tokens                                                       | [model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html), [hugging face](https://huggingface.co/Amazon-FMR/Ergo)                         |
-| output limit          | at least 8,192 tokens because ergo always reasons                                                   | coding tools                                                                                                                                                                       |
-| modality              | text only                                                                                           | hugging face                                                                                                                                                                       |
-| apis                  | converse, invoke model, chat completions, responses                                                 | model card                                                                                                                                                                         |
-| tool use              | client-side tool use                                                                                | model card                                                                                                                                                                         |
-| knowledge bases       | listed as unsupported                                                                               | model card                                                                                                                                                                         |
-| sampling              | temperature 1.0, top_p 0.99                                                                         | hugging face                                                                                                                                                                       |
-| weights               | mxfp4 626 gb, mxfp8 1.17 tb, bf16 2.22 tb                                                           | hugging face                                                                                                                                                                       |
-| open-weight serving   | vllm and sglang                                                                                     | hugging face                                                                                                                                                                       |
-| agent runtime         | agentcore runtime hosts agent code and tools, not model weights                                     | [agentcore overview](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html)                                                                 |
-| custom model import   | supported architectures under 200 gb; not an ergo path for the 626 gb mxfp4 artifact                | [custom model import](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html)                                                                  |
-| managed open weights  | sagemaker lmi supports vllm and multi-gpu endpoints; ergo container and instance fit are unverified | [sagemaker lmi](https://docs.aws.amazon.com/sagemaker/latest/dg/large-model-inference.html), [lmi containers](https://docs.djl.ai/master/docs/serving/serving/docs/lmi/index.html) |
-| marketplace           | ergo is not in the current bedrock marketplace compatibility table                                  | [marketplace compatibility](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-marketplace-model-reference.html)                                                         |
-| customization         | sagemaker model tables do not establish ergo support                                                | [sagemaker customization](https://aws.amazon.com/sagemaker/ai/model-customization/)                                                                                                |
-| license               | run, fine-tune, modify, redistribute, commercial use subject to the acceptable use policy           | [license](https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md)                                                                                                             |
+| fact                  | value                                                                                                                                            | source                                                                                                                                                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| bedrock base model id | `amazon.ergo-1.0`, not directly callable                                                                                                         | [coding tools](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-coding-tools.html)                                                                                                    |
+| inference profiles    | `us.amazon.ergo-1.0`, `global.amazon.ergo-1.0`                                                                                                   | same                                                                                                                                                                                                                 |
+| context and output    | 1,048,576 input tokens, 131,072 output tokens                                                                                                    | [model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html), [hugging face](https://huggingface.co/Amazon-FMR/Ergo)                                                           |
+| output limit          | at least 8,192 tokens because ergo always reasons                                                                                                | coding tools                                                                                                                                                                                                         |
+| modality              | text only                                                                                                                                        | hugging face                                                                                                                                                                                                         |
+| apis                  | converse, invoke model, chat completions, responses                                                                                              | model card                                                                                                                                                                                                           |
+| tool use              | client-side tool use                                                                                                                             | model card                                                                                                                                                                                                           |
+| knowledge bases       | listed as unsupported                                                                                                                            | model card                                                                                                                                                                                                           |
+| sampling              | temperature 1.0, top_p 0.99                                                                                                                      | hugging face                                                                                                                                                                                                         |
+| weights               | mxfp4 626 gb, mxfp8 1.17 tb, bf16 2.22 tb                                                                                                        | hugging face                                                                                                                                                                                                         |
+| open-weight serving   | vllm and sglang                                                                                                                                  | hugging face                                                                                                                                                                                                         |
+| agent runtime         | agentcore runtime hosts agent code and tools, not model weights                                                                                  | [agentcore overview](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html)                                                                                                   |
+| custom model import   | supported architectures under 200 gb; not an ergo path for the 626 gb mxfp4 artifact                                                             | [custom model import](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html)                                                                                                    |
+| managed open weights  | sagemaker lmi supports vllm and multi-gpu endpoints; ergo container and instance fit are unverified                                              | [sagemaker lmi](https://docs.aws.amazon.com/sagemaker/latest/dg/large-model-inference.html), [lmi containers](https://docs.djl.ai/master/docs/serving/serving/docs/lmi/index.html)                                   |
+| marketplace           | ergo is not in the current bedrock marketplace compatibility table                                                                               | [marketplace compatibility](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-marketplace-model-reference.html)                                                                                           |
+| customization         | aws confirms sagemaker customization and ships an sft lora recipe on `ml.p6-b200.48xlarge` with a 16k sequence; serverless support is unverified | [sagemaker customization](https://aws.amazon.com/sagemaker/ai/model-customization/), [ergo recipe](https://github.com/aws/sagemaker-hyperpod-recipes/tree/main/hyperpod_recipes/recipes_src/fine-tuning/ergo-0_9_0/) |
+| license               | run, fine-tune, modify, redistribute, commercial use subject to the acceptable use policy                                                        | [license](https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md)                                                                                                                                               |
 
 bedrock pricing used by the cost guard, per million tokens. source: [bedrock ergo model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html).
 
@@ -398,9 +398,11 @@ these figures exclude s3, ebs, data transfer, cloudwatch, and bedrock token char
 
 training is a separate job from hosting. it has its own instance type, node count, duration, checkpoints, and storage. a training job does not create an endpoint, and an endpoint does not include training.
 
-there is no validated ergo training recipe, node count, duration, or managed customization support. the table is a scenario envelope, not a training plan. the sagemaker p6 figure is a training rate, not a hosting rate.
+the official recipe fixes the topology, but duration, total cost, and serverless support remain unverified. the table is a scenario envelope, not a training plan. the sagemaker p6 figure is a training rate, not a hosting rate.
 
 rates checked on 2026-12-02 from the [sagemaker us-west-2 offer file](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/current/us-west-2/index.json): `ml.p5en.48xlarge` training is $72.795 per node-hour and `ml.p6-b200.48xlarge` training is $131.02272 per node-hour.
+
+the official sft lora recipe uses 4 `ml.p6-b200.48xlarge` nodes, 32 b200 gpus total, bf16 base weights, a 16,384-token sequence, and 2 epochs. the four-node column below is the recipe topology. one-node rows are sensitivity scenarios only.
 
 | path               | instance              | usd/node-hour | 4h one node | 24h one node | 24h four nodes |
 | ------------------ | --------------------- | ------------: | ----------: | -----------: | -------------: |
@@ -409,7 +411,15 @@ rates checked on 2026-12-02 from the [sagemaker us-west-2 offer file](https://pr
 | sagemaker training | `ml.p6-b200.48xlarge` |     131.02272 |      524.09 |     3,144.55 |      12,578.18 |
 | ec2 training       | `p6-b200.48xlarge`    |      113.9328 |      455.73 |     2,734.39 |      10,937.55 |
 
-total training compute is `node_count * hours * usd_per_node_hour`. the four-node column is only a multiplier example. full fine-tuning memory, optimizer state, checkpoint size, data, and storage are not estimated. a parameter-efficient recipe would change the envelope and is unverified for ergo.
+total training compute is `node_count * hours * usd_per_node_hour`. the four-node column is the official recipe topology; one-node rows are sensitivity scenarios. full fine-tuning memory, optimizer state, checkpoint size, data, and storage are not estimated. the official recipe is parameter-efficient lora.
+
+the official recipe topology costs `4 * $131.02272 = $524.09` per hour. a 100-dollar budget buys about 11.4 minutes, before storage and data transfer. that is not a useful fine-tune and may not cover startup and one complete step.
+
+| topology                  | usd/hour | 30 minutes | 1 hour |  4 hours |  24 hours |
+| ------------------------- | -------: | ---------: | -----: | -------: | --------: |
+| 4 x `ml.p6-b200.48xlarge` |   524.09 |     262.05 | 524.09 | 2,096.36 | 12,578.18 |
+
+the [serverless sequence-length table](https://docs.aws.amazon.com/sagemaker/latest/dg/customizing-models-sequence-lengths.html) does not list ergo. serverless customization is unverified for ergo. do not assume token-priced serverless training until the console or api confirms it.
 
 sagemaker training jobs bill until completion or stop. use `StopTrainingJob` on timeout or failure and verify no job remains `InProgress`. ec2 training instances are terminated in the same run.
 
@@ -486,8 +496,10 @@ exit gate: agentic results reproduce the controlled result within run variance, 
 ### phase 6: customization and residency decision
 
 - classify failures before creating training data.
-- consider ergo customization only after the api or console confirms support.
-- compare prompted, retrieval-assisted, and tuned variants on held-out tasks if tuning becomes available.
+- start with prompt optimization and retrieval.
+- validate the official recipe and dataset schema locally before any gpu job.
+- consider sft lora only after a measured gap and a budget that covers the 4-node topology. verify serverless support before assuming token-priced training.
+- compare prompted, retrieval-assisted, and tuned variants on held-out tasks if tuning becomes affordable.
 - keep an open-weight endpoint only if residency, sustained economics, or customization justifies it.
 
 exit gate: a measured reason to keep the endpoint or customize the model. otherwise stay on bedrock with context and skills.
@@ -571,7 +583,7 @@ the exact subcommand names are part of the implementation contract. changing the
 - bedrock and open-weight outputs may differ by serving stack and precision. record both.
 - open-weight hourly cost is unknown until the smoke records an instance rate. cost comparisons stay blocked until then.
 - agentcore runtime does not host weights. direct sagemaker-endpoint provider support in its harness is unverified.
-- sagemaker ai customization does not list ergo in the fetched model tables. treat ergo tuning there as unverified.
+- the [serverless sequence-length table](https://docs.aws.amazon.com/sagemaker/latest/dg/customizing-models-sequence-lengths.html) does not list ergo. the official hyperpod recipe is 4 `ml.p6-b200.48xlarge` nodes, so a training run exceeds the 100-dollar study budget.
 - retrieval can distract the model. the random control and per-task regression gate are mandatory.
 
 ## not in scope
