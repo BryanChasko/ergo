@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "model": "amazon-ergo",
+  "status": "planned",
+  "rules": {
+    "fixed_reasoning": true,
+    "no_image_inputs": true,
+    "no_live_calls_in_check": true
+  },
+  "tracks": [
+    {
+      "acceptance": "all six tasks produce result rows, no protected file changes, and the report includes pass rate and cost per passed task",
+      "id": "ec2-harness",
+      "metrics": [
+        "passed",
+        "wall_s",
+        "tool_calls",
+        "turns",
+        "protected_changed"
+      ],
+      "repository": "chasko-labs/ec2-ai-coding-harness",
+      "tasks": [
+        "cloud-del-norte/return-to",
+        "heraldstack-mcp/argv-allowlist",
+        "moodle-uploader/answer-resolver",
+        "node/fix-bug",
+        "python/add-feature",
+        "python/fix-bug"
+      ]
+    },
+    {
+      "acceptance": "an external driver saves result text and applies a task checker without changing lambda infrastructure",
+      "id": "lambda-harness",
+      "metrics": ["passed", "wall_s", "billed_ms", "cost_usd"],
+      "repository": "chasko-labs/aws-serverless-ai-coding-harness",
+      "tasks": ["py-function", "fix-bug", "pytest-test"]
+    },
+    {
+      "acceptance": "text-only artifacts pass check_ledger.py and check_trace.py, with no image-quality claim",
+      "id": "ember-offline",
+      "metrics": ["parse_rate", "schema_errors", "human_agreement"],
+      "repository": "chasko-labs/meta-ember-make-my-cat",
+      "tasks": ["repair-two-malformed-replies", "audit-trace-json"]
+    }
+  ]
+}

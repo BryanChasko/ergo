@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$repo_root"
+
+ruff format --check .
+ruff check .
+python3 -m pytest
+shellcheck bin/check bin/install-hooks .githooks/pre-push
+shfmt -d bin/check bin/install-hooks .githooks/pre-push
