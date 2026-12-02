@@ -66,7 +66,7 @@ no paid call happens until all 12 tasks pass this gate in scratch clones:
 5. confirm the verifier needs no network and writes only inside the scratch clone or a temp directory.
 6. record the base sha, reference sha, test patch hash, verifier command, and protected paths in the task manifest.
 
-a task that fails any step is excluded and reported. if fewer than 6 development and 6 held-out tasks qualify, the paid study stops. no task is substituted after the manifest is frozen.
+a task that fails any step is excluded and reported. the manifest has exactly 6 development and 6 held-out tasks, so any exclusion stops the paid study. no task is substituted after the manifest is frozen.
 
 ## arms
 
@@ -78,6 +78,8 @@ both arms use `us.amazon.ergo-1.0`, the same task snapshot, the same verifier, t
 | tailored   | prompt-optimized instructions | best development retrieval arm and context cap | retry policy from experiment 4 | measure the tuned developer experience |
 
 arm order is randomized per task with seed 42. the model, region, sampling, and verifier do not change between arms. the tailored arm is frozen before held-out runs.
+
+a call is one model invocation. an attempt is a verifier cycle. the 20-call figure is a hard cap per task-arm-repetition, not a prediction of actual usage. out-of-box gets one attempt. tailored may use up to three attempts within the same 20-call cap. the repair experiment uses one model call per attempt. reaching the cap fails the task and records the row.
 
 ## experiment matrix
 
