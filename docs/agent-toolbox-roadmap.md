@@ -193,7 +193,7 @@ planning rates checked on 2026-12-02 for us-west-2 on-demand. these are estimate
 | sagemaker | `ml.p6-b200.48xlarge` |  131.023 | 131.02 |  262.05 |  524.09 |
 | ec2       | `p6-b200.48xlarge`    |  113.933 | 113.93 |  227.87 |  455.73 |
 
-rates come from the public [ec2 price map](<https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/US%20West%20(Oregon)/Linux/index.json>) and [sagemaker us-west-2 offer file](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/current/us-west-2/index.json). confirm the account and region rate in the [aws pricing calculator](https://calculator.aws/) before execution.
+rates come from the public [ec2 price map](https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/US%20West%20%28Oregon%29/Linux/index.json) and [sagemaker us-west-2 offer file](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/current/us-west-2/index.json). confirm the account and region rate in the [aws pricing calculator](https://calculator.aws/) before execution.
 
 these figures exclude s3, ebs, data transfer, cloudwatch, and bedrock token charges. the bedrock us fixture cost is `(input_tokens / 1,000,000 * $1.10) + (output_tokens / 1,000,000 * $3.30)`. the run manifest must set an explicit cap before `--execute`.
 
