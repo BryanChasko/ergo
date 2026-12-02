@@ -88,7 +88,7 @@ a tiny mechanics-only job is not funded. revisit only if a supported cheaper pat
 
 ## experiments
 
-estimates use `us.amazon.ergo-1.0` at $1.10 per million input tokens and $3.30 per million output tokens. they are planning estimates, not measured usage.
+estimates use `us.amazon.ergo-1.0` at $1.10 per million input tokens and $3.30 per million output tokens. they are planning estimates, not measured usage. paired-row call estimates use the 20-call cap, so those costs are upper bounds.
 
 | experiment                           | design                                                      | calls | input tokens | output tokens | estimated cost |
 | ------------------------------------ | ----------------------------------------------------------- | ----: | -----------: | ------------: | -------------: |

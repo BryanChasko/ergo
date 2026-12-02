@@ -83,7 +83,7 @@ a call is one model invocation. an attempt is a verifier cycle. the 20-call figu
 
 ## experiment matrix
 
-estimates use $1.10 per million input tokens and $3.30 per million output tokens. they are planning estimates, not measured usage.
+estimates use $1.10 per million input tokens and $3.30 per million output tokens. they are planning estimates, not measured usage. paired-row call estimates use the 20-call cap, so those costs are upper bounds.
 
 | experiment                           | design                                                      | calls | input tokens | output tokens | estimated cost |
 | ------------------------------------ | ----------------------------------------------------------- | ----: | -----------: | ------------: | -------------: |
