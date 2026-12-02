@@ -1,14 +1,27 @@
 # moodle maintenance-agent pilot
 
-status: proposed
+status: deferred until the fixture and bounded real-task gates pass
 date: 2026-12-02
 owner: ergo-lab
 
 ## purpose
 
-build the first purpose-built agent for `chrome-extension-moodle-uploader`. the agent maintains a chrome mv3 extension that turns csv files into moodle courses. it works from real project history, uses the project's own checks, and stays read-only until its output passes the same gate as a human change.
+build a later purpose-built agent for `chrome-extension-moodle-uploader`. the agent maintains a chrome mv3 extension that turns csv files into moodle courses. it works from real project history, uses the project's own checks, and stays read-only until its output passes the same gate as a human change.
+
+this is a hard stress test, not the hello-world pilot. the general pipeline must work on fixtures and bounded real tasks before this project is used to challenge it.
 
 this pilot tests the larger theory: a smaller model with the right project context, skills, tools, and feedback can do useful maintenance work at lower cost and latency than a general model starting cold.
+
+## prerequisites
+
+do not extract moodle tasks, build the moodle skill pack, or modify the moodle repository until all conditions hold:
+
+1. the fixture hello-world gate in [agent-toolbox-roadmap.md](agent-toolbox-roadmap.md) passes: task, corpus, retrieval, context artifact, prompt, model, parser, verifier, result row, and report.
+2. a pinned small open-weight model and bedrock ergo complete the same fixture contract.
+3. a bounded real-task controlled evaluation and agent pilot pass on tasks that already have verifiers.
+4. a separate moodle extraction plan is reviewed.
+
+the moodle history is a hard, long-running maintenance target. using it to debug the basic pipeline would confound pipeline defects with task difficulty.
 
 ## why this project
 
@@ -170,7 +183,9 @@ if the small model does not clear the gate, keep it for narrower tasks or stop. 
 
 ## phases
 
-### phase 1: task extraction
+### phase 1: task extraction, deferred
+
+entry gate: the prerequisites above pass. no moodle task extraction happens in the hello-world phase.
 
 - select 30 tasks and record their base shas and verifiers.
 - prove each seed fails and each reference solution passes.
@@ -214,6 +229,7 @@ exit gate: tuning beats the context-and-skills arm on cost per accepted change w
 
 ## not done in this pilot
 
+- no moodle gold-task extraction in the hello-world phase.
 - no production moodle run.
 - no extension publish, version bump, or aws write.
 - no model training in the first pass.

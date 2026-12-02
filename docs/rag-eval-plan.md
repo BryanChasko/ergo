@@ -15,13 +15,14 @@ this is the controlled evaluation sub-plan of [agent-toolbox-roadmap.md](agent-t
 ## decisions
 
 1. use small open-weight models as the default candidates for purpose-built agents. use bedrock ergo as the hosted reference and escalation path.
-2. use bedrock ergo first for hosted evaluation. self-host small models when the local runtime fits; self-host ergo only after a separate serving and cost case.
-3. keep retrieval outside the model. the bedrock model card lists knowledge bases as unsupported, so the critical path must not depend on `RetrieveAndGenerate` with ergo.
-4. start with static, deterministic retrieval. retrieve once per task, save the exact context, and give the same bytes to every model arm. add agentic search only after the static result is understood.
-5. separate controlled generation from agentic tool use. the first matrix measures model plus context with one response per task. it does not measure the ec2 harness tool loop.
-6. keep agent runtime separate from model serving. agentcore runtime hosts agent code, not weights. bedrock custom model import is not an ergo path. sagemaker ai customization is a candidate for supported smaller models, not an assumed ergo path.
-7. keep fine-tuning and trainium out of this controlled plan. open weights is a serving and customization option, not a prerequisite for rag.
-8. make no live model or aws calls from `bin/check`. live work requires an explicit `--execute` flag and a budget cap.
+2. prove the pipeline on fixture tasks before extracting real gold tasks. moodle extraction is deferred until the fixture and bounded real-task gates pass.
+3. use bedrock ergo first for hosted evaluation. self-host small models when the local runtime fits; self-host ergo only after a separate serving and cost case.
+4. keep retrieval outside the model. the bedrock model card lists knowledge bases as unsupported, so the critical path must not depend on `RetrieveAndGenerate` with ergo.
+5. start with static, deterministic retrieval. retrieve once per task, save the exact context, and give the same bytes to every model arm. add agentic search only after the static result is understood.
+6. separate controlled generation from agentic tool use. the first matrix measures model plus context with one response per task. it does not measure the ec2 harness tool loop.
+7. keep agent runtime separate from model serving. agentcore runtime hosts agent code, not weights. bedrock custom model import is not an ergo path. sagemaker ai customization is a candidate for supported smaller models, not an assumed ergo path.
+8. keep fine-tuning and trainium out of this controlled plan. open weights is a serving and customization option, not a prerequisite for rag.
+9. make no live model or aws calls from `bin/check`. live work requires an explicit `--execute` flag and a budget cap.
 
 ## source facts
 
@@ -96,11 +97,13 @@ ergo_lab/
     lambda_gold.py    local gold tests for lambda fixtures
     moodle.py         moodle task extraction and verifier adapter
 evals/rag/
+  fixtures/
+    hello-world/    seed, reference, verifier, and protected paths
   arms.json           models, context arms, repetitions, budget
   corpus-policy.json  include and exclude rules
-  gold/
+  gold/               real-task gold, added only after the fixture gate
     lambda/           tests and mutants for the three lambda fixtures
-    moodle/           task records and local tests for moodle gold tasks
+    moodle/           deferred until the bounded real-task agent gate
 tests/
   test_bedrock.py
   test_corpus.py
@@ -270,6 +273,20 @@ primary comparisons are within each model: `none` versus `lexical` or `vector`. 
 
 ## experiment matrix
 
+### phase 2: fixture hello world
+
+run this before any real-task extraction.
+
+| factor      | values                                                        |
+| ----------- | ------------------------------------------------------------- |
+| tasks       | tiny fixture tasks in `evals/rag/fixtures`                    |
+| context     | none, lexical, random; vector when the embedding model exists |
+| models      | small local open-weight first, bedrock ergo second            |
+| repetitions | 1 until the pipeline is stable                                |
+| rows        | one per task, context arm, and model; blocked rows explicit   |
+
+fixtures prove the pipeline contract, not model quality or retrieval lift. the small model is pinned at preflight with its exact tag, digest, license, quantization, and context window. a bedrock access failure blocks hosted rows but does not invalidate a completed local open-weight run.
+
 ### phase 3a: ec2 controlled generation
 
 | factor      | values                                                        |
@@ -320,6 +337,8 @@ run only after the bedrock result justifies the infrastructure.
 no hardware sizing claim is made before the serving smoke.
 
 ## scoring
+
+fixture rows prove plumbing only. they are not evidence of model quality, retrieval lift, or a routing decision.
 
 ### metric terms
 
@@ -374,29 +393,31 @@ aws bedrock list-inference-profiles --profile jitsi-video-hosting --region us-we
 
 this document, the status link, and the continuity note. no implementation or live calls.
 
-### phase 1: offline corpus and retrieval
+### phase 1: offline fixture pipeline
 
-- add corpus policy, chunking, hashing, lexical retrieval, vector retrieval, and context artifacts.
-- add ec2 gold-path extraction without reading solution content into the corpus.
-- add lambda gold tests and mutants.
-- add moodle gold-task extraction and local tests for any task that lacks a usable verifier.
-- add deterministic fixtures and tests for every exclusion rule.
+- add tiny fixture repositories with a seed, reference solution, verifier, and protected paths.
+- add corpus policy, chunking, hashing, lexical retrieval, vector retrieval, context artifacts, prompt builder, output parser, workspace writer, verifier adapter, result rows, and report.
+- add deterministic fixtures and tests for every exclusion rule and for malformed model output.
+- do not add lambda or moodle gold tasks in this phase.
 
-exit gate: `bin/check` exits 0, two corpus builds have identical hashes, and tests prove `solution/`, protected files, and secret-shaped files are absent.
+exit gate: `bin/check` exits 0, every fixture seed fails and every reference passes, two corpus builds have identical hashes, tests prove `solution/`, protected files, and secret-shaped files are absent, and malformed output fails closed.
 
-### phase 2: bedrock client and dry run
+### phase 2: model clients and hello world
 
-- add the converse client, config loader, retry policy, usage accounting, cost guard, and result schema.
-- add `--dry-run` output that lists every planned call and estimated maximum cost without creating a client.
-- mock boto3 in tests.
+- add the local openai-compatible client and the bedrock converse client, config loader, retry policy, usage accounting, cost guard, and result schema.
+- pin one small open-weight model and record its exact tag, digest, license, quantization, and context window.
+- run the fixture matrix on the local model first. this is the first open-weight milestone.
+- add `--dry-run` output that lists every planned bedrock call and estimated maximum cost without creating a client. run bedrock fixtures only after preflight and an explicit budget.
+- mock both clients in tests.
 
-exit gate: offline tests pass, dry run exits 0 with no network, and the request builder uses the inference profile id with explicit `maxTokens`.
+exit gate: offline tests pass, the local model completes the fixture contract, result rows and the report reconcile, bedrock rows are complete or explicitly blocked, and the request builder uses the inference profile id with explicit `maxTokens`.
 
-### phase 3: controlled matrix
+### phase 3: real-task controlled matrix
 
+- extract ec2 gold paths and lambda gold tests only after the fixture gate passes.
 - run the ec2 matrix first.
-- run the moodle controlled comparison from `moodle-agent-pilot.md` after its gold tasks and project pack pass their offline gates.
 - run the lambda matrix only after its gold tests and baseline preflight pass.
+- keep the moodle controlled comparison deferred until the bounded real-task agent gate passes and a separate extraction plan is reviewed.
 - write one result row per attempt, including blocked and failed rows.
 - generate a report with paired outcomes and cost per passed task.
 
@@ -420,7 +441,7 @@ otherwise record the negative result and stop. do not change either harness.
 
 - open the ec2 provider and context-hook pr only after phase 4 passes.
 - run the agentic matrix with the harness's own loop.
-- run the moodle maintenance-agent pilot from `moodle-agent-pilot.md` after its gold tasks and project pack pass their offline gates.
+- run the moodle maintenance-agent pilot from `moodle-agent-pilot.md` only after the bounded real-task agent gate passes and a separate extraction plan is reviewed.
 - self-host small models when the local or ec2 runtime fits. record exact model tag, digest, precision, and throughput.
 - run the large ergo serving smoke only after the bedrock result and a residency or cost case justify it. use `ops/run-gpu` and stop the instance in the same run.
 - write a separate fine-tuning plan only if error analysis shows a stable behavior gap that retrieval and skills cannot fix. use a supported small model through sagemaker ai customization before considering any ergo-specific path.
@@ -477,7 +498,6 @@ build and inspect context without model calls:
 python3 -m ergo_lab rag build-corpus --task python/fix-bug --out runs/dev/corpus.jsonl
 python3 -m ergo_lab rag retrieve --corpus runs/dev/corpus.jsonl --task python/fix-bug --retriever lexical --out runs/dev/context.json
 python3 -m ergo_lab rag run --config evals/rag/arms.json --dry-run
-python3 -m ergo_lab moodle extract-tasks --out runs/dev/moodle-tasks.jsonl
 ```
 
 live pilot, only after preflight and with an explicit budget:
@@ -486,6 +506,12 @@ live pilot, only after preflight and with an explicit budget:
 python3 -m ergo_lab rag run --config evals/rag/arms.json --execute --max-cost-usd 10
 python3 -m ergo_lab rag score --run runs/<run-id>
 python3 -m ergo_lab rag report --run runs/<run-id>
+```
+
+deferred moodle command, only after its prerequisites pass:
+
+```bash
+python3 -m ergo_lab moodle extract-tasks --out runs/dev/moodle-tasks.jsonl
 ```
 
 the exact subcommand names are part of the implementation contract. changing them requires updating this plan and the tests together.
@@ -497,7 +523,7 @@ the exact subcommand names are part of the implementation contract. changing the
 - the bge model file may not exist on this host. vector retrieval is blocked until the pinned file is present.
 - six ec2 tasks are enough for a pilot, not a general model ranking.
 - the three lambda fixtures have no graders. no coding-quality claim is allowed before gold tests exist.
-- the moodle pilot needs 30 clean tasks from real history. if fewer exist, report the smaller pilot and do not pad it with synthetic tasks.
+- the moodle pilot needs 30 clean tasks from real history, but it is not the hello-world gate. do not extract those tasks until the fixture and bounded real-task gates pass. if fewer than 30 clean tasks exist later, report the smaller pilot and do not pad it with synthetic tasks.
 - the local hourly rate is unknown. cost-per-accepted-change gates stay blocked until a rate is configured.
 - small-model tags, quantizations, licenses, and context windows are unverified until preflight pins them.
 - agentcore runtime does not host weights. direct sageMaker-endpoint provider support in its harness is unverified.
@@ -511,5 +537,6 @@ the exact subcommand names are part of the implementation contract. changing the
 - bedrock custom model import for ergo.
 - deploying ergo into lambda or an agentcore runtime container.
 - changing the ec2 harness, lambda harness, or moodle extension before their advance gates.
+- using moodle gold tasks to debug the base pipeline.
 - image, screenshot, or diagram inputs.
 - workshop content, lora training, production infrastructure, or deploy.

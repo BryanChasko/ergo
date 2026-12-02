@@ -79,6 +79,8 @@ python3 -m ergo_lab smoke
 
 amazon bedrock is the hosted path. the model card lists $1 per million input tokens, $0.03 per million cached input tokens, and $3 per million output tokens, with zero data retention. the bedrock model id and region list are not verified in this repo yet, so there is no bedrock client here.
 
+the first open-weight milestone is a small local model on fixture tasks, not self-hosted ergo. it runs through the local runtime's openai-compatible endpoint with a pinned tag, digest, license, quantization, and context window. self-hosting ergo is a later rung that needs a residency, sustained-economics, or customization case.
+
 the weights are available in three formats:
 
 | precision | repository              | download size |
@@ -105,12 +107,13 @@ a useful follow-up is a separate coding-only comparison on the python-to-rust tr
 
 ## coding harness evaluation
 
-`evals/tasks.json` defines four tracks:
+`evals/tasks.json` defines five tracks:
 
-1. the ec2 harness's six coding tasks, with pass rate, wall time, tool calls, turns, and protected-file changes.
-2. the lambda harness's three fixtures through an external driver that saves result text and applies a checker.
-3. the moodle maintenance-agent pilot, built from real project history and held-out tasks.
-4. offline ember trace tasks that use text only and keep `check_ledger.py` and `check_trace.py` as gates.
+1. the hello-world fixture track, which proves the pipeline with a pinned small open-weight model first and bedrock ergo second.
+2. the ec2 harness's six coding tasks, with pass rate, wall time, tool calls, turns, and protected-file changes.
+3. the lambda harness's three fixtures through an external driver that saves result text and applies a checker.
+4. the deferred moodle maintenance-agent stress test, built from real project history and held-out tasks only after the fixture and bounded real-task gates pass.
+5. offline ember trace tasks that use text only and keep `check_ledger.py` and `check_trace.py` as gates.
 
 no harness code changes until the gates pass. the ec2 harness currently speaks the ollama protocol, and the lambda harness has no provider abstraction. the moodle extension stays read-only until its pilot gate passes. provider adapters and context hooks come only after the relevant advance gate. compare cost per accepted change, not token price alone.
 
@@ -129,6 +132,6 @@ see [STATUS.md](STATUS.md) for verified results and open gaps.
 
 ## plans
 
-- [agent toolbox roadmap](docs/agent-toolbox-roadmap.md): purpose-built agents, model routing, compute profiles, runtime choices, and the path from local experiments to hosted agents.
-- [rag evaluation plan](docs/rag-eval-plan.md): the controlled context and model matrix, data contracts, cost controls, and advance gate.
-- [moodle maintenance-agent pilot](docs/moodle-agent-pilot.md): the first project-specific agent, its gold tasks, skills, verifiers, and held-out gate.
+- [agent toolbox roadmap](docs/agent-toolbox-roadmap.md): fixture-first delivery, the open-weight adoption ladder, purpose-built agents, model routing, compute profiles, and runtime choices.
+- [rag evaluation plan](docs/rag-eval-plan.md): the fixture hello world, controlled context and model matrix, data contracts, cost controls, and advance gate.
+- [moodle maintenance-agent pilot](docs/moodle-agent-pilot.md): a deferred stress test with gold tasks, skills, verifiers, and a held-out gate after the general pipeline is proven.
