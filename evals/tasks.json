@@ -5,6 +5,18 @@
   "roadmap": "docs/agent-toolbox-roadmap.md",
   "evaluation": "docs/rag-eval-plan.md",
   "projections": "docs/cost-and-usage-projections.md",
+  "experiment_plan": "docs/ergo-experiment-plan.md",
+  "customization": {
+    "recipe": "https://github.com/aws/sagemaker-hyperpod-recipes/tree/main/hyperpod_recipes/recipes_src/fine-tuning/ergo-0_9_0/",
+    "technique": "sft-lora",
+    "instance_type": "ml.p6-b200.48xlarge",
+    "node_count": 4,
+    "gpus_per_node": 8,
+    "sequence_length": 16384,
+    "epochs": 2,
+    "serverless": "unverified",
+    "study_budget_fit": false
+  },
   "rules": {
     "ergo_only": true,
     "no_live_calls_in_check": true,
@@ -12,6 +24,8 @@
     "no_coding_harness_integration": true,
     "training_projection": "scenario-only-no-validated-recipe",
     "usage_projection": "scenario-only-no-measured-usage",
+    "experiment_budget_usd": 100,
+    "live_calls_require_execute": true,
     "ergo": {
       "fixed_reasoning": true,
       "no_image_inputs": true

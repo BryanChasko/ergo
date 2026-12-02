@@ -8,6 +8,8 @@ owner: ergo-lab
 
 planning estimates for amazon ergo. this repository has no measured usage yet. every figure is a scenario, not a quote, a training recipe, or a support claim. prices were checked on 2026-12-02 for us-west-2 unless noted.
 
+the planned study is in [ergo-experiment-plan.md](ergo-experiment-plan.md).
+
 ## bedrock base model
 
 the base model is pretrained by amazon. there is no separate untrained sku and no customization charge for using it as-is. bedrock is on-demand per token, with no hourly endpoint charge and no cost when idle.
@@ -70,9 +72,11 @@ a real-time endpoint bills while `InService`, even when idle. the smoke deletes 
 
 training is a separate job from hosting. it has its own instance type, node count, duration, checkpoints, and storage. a training job does not create an endpoint, and an endpoint does not include training.
 
-there is no validated ergo training recipe, node count, duration, or managed customization support. the table is a scenario envelope, not a training plan. the sagemaker p6 figure is a training rate, not a hosting rate.
+the official recipe fixes the topology, but duration, total cost, and serverless support remain unverified. the table is a scenario envelope, not a training plan. the sagemaker p6 figure is a training rate, not a hosting rate.
 
 rates checked on 2026-12-02 from the [sagemaker us-west-2 offer file](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/current/us-west-2/index.json): `ml.p5en.48xlarge` training is $72.795 per node-hour and `ml.p6-b200.48xlarge` training is $131.02272 per node-hour.
+
+the official sft lora recipe uses 4 `ml.p6-b200.48xlarge` nodes, 32 b200 gpus total, bf16 base weights, a 16,384-token sequence, and 2 epochs. the four-node column below is the recipe topology. one-node rows are sensitivity scenarios only.
 
 | path               | instance              | usd/node-hour | 4h one node | 24h one node | 24h four nodes |
 | ------------------ | --------------------- | ------------: | ----------: | -----------: | -------------: |
@@ -81,7 +85,15 @@ rates checked on 2026-12-02 from the [sagemaker us-west-2 offer file](https://pr
 | sagemaker training | `ml.p6-b200.48xlarge` |     131.02272 |      524.09 |     3,144.55 |      12,578.18 |
 | ec2 training       | `p6-b200.48xlarge`    |      113.9328 |      455.73 |     2,734.39 |      10,937.55 |
 
-total training compute is `node_count * hours * usd_per_node_hour`. the four-node column is only a multiplier example. full fine-tuning memory, optimizer state, checkpoint size, data, and storage are not estimated. a parameter-efficient recipe would change the envelope and is unverified for ergo.
+total training compute is `node_count * hours * usd_per_node_hour`. the four-node column is the official recipe topology; one-node rows are sensitivity scenarios. full fine-tuning memory, optimizer state, checkpoint size, data, and storage are not estimated. the official recipe is parameter-efficient lora.
+
+the official recipe topology costs `4 * $131.02272 = $524.09` per hour. a 100-dollar budget buys about 11.4 minutes, before storage and data transfer. that is not a useful fine-tune and may not cover startup and one complete step.
+
+| topology                  | usd/hour | 30 minutes | 1 hour |  4 hours |  24 hours |
+| ------------------------- | -------: | ---------: | -----: | -------: | --------: |
+| 4 x `ml.p6-b200.48xlarge` |   524.09 |     262.05 | 524.09 | 2,096.36 | 12,578.18 |
+
+the [serverless sequence-length table](https://docs.aws.amazon.com/sagemaker/latest/dg/customizing-models-sequence-lengths.html) does not list ergo. serverless customization is unverified for ergo. do not assume token-priced serverless training until the console or api confirms it.
 
 sagemaker training jobs bill until completion or stop. use `StopTrainingJob` on timeout or failure and verify no job remains `InProgress`. ec2 training instances are terminated in the same run.
 
@@ -89,13 +101,13 @@ sagemaker training jobs bill until completion or stop. use `StopTrainingJob` on 
 
 there is no typical ergo training time yet. the 4-hour and 24-hour rows are billing units, not predictions.
 
-| approach                   | weight change  | duration                             | confidence and notes                           |
-| -------------------------- | -------------- | ------------------------------------ | ---------------------------------------------- |
-| prompt and retrieval       | none           | minutes to hours for an evaluation   | high confidence; no training                   |
-| parameter-efficient tuning | small adapters | hours to days on a small dataset     | low confidence for ergo; support is unverified |
-| full fine-tuning           | all weights    | days to weeks on multiple gpu nodes  | low confidence for ergo; no validated recipe   |
-| continued pretraining      | broad weights  | days to weeks, plus data preparation | low confidence for ergo                        |
-| pretraining from scratch   | everything     | weeks to months on a large cluster   | high confidence that this is out of scope      |
+| approach                   | weight change  | duration                             | confidence and notes                                         |
+| -------------------------- | -------------- | ------------------------------------ | ------------------------------------------------------------ |
+| prompt and retrieval       | none           | minutes to hours for an evaluation   | high confidence; no training                                 |
+| parameter-efficient tuning | small adapters | hours to days on a small dataset     | official recipe is 4 nodes and 2 epochs; duration unverified |
+| full fine-tuning           | all weights    | days to weeks on multiple gpu nodes  | low confidence for ergo; no validated recipe                 |
+| continued pretraining      | broad weights  | days to weeks, plus data preparation | low confidence for ergo                                      |
+| pretraining from scratch   | everything     | weeks to months on a large cluster   | high confidence that this is out of scope                    |
 
 the 626 gb mxfp4 artifact is an inference format. training would need a supported higher-precision path, gradient memory, optimizer state, activations, and checkpoints. the 55b active parameters reduce compute per token compared with a dense 1.1t model, but all experts still need memory and communication. a single-node or 4-hour full fine-tune is not a realistic assumption.
 
@@ -103,7 +115,7 @@ the 626 gb mxfp4 artifact is an inference format. training would need a supporte
 
 1. define the behavior and a held-out evaluation before training.
 2. choose prompt/rag, adapters, full fine-tuning, or continued pretraining.
-3. verify framework and license support for the exact model and precision.
+3. verify framework and license support for the exact model and precision. for ergo, start with the official sft lora recipe and validate its `messages` and `tools` schema, 16,384-token limit, and 4-node topology locally.
 4. estimate memory and node count, then stage data, weights, and checkpoints.
 5. run a tiny pipeline smoke to validate mechanics, not quality.
 6. run the bounded job, evaluate against the untouched baseline, and tear down.
@@ -136,7 +148,8 @@ for recurring sporadic runs, preflight asynchronous inference with scale-to-zero
 - optimizer state, checkpoint size, data, and storage are not estimated for training.
 - actual token usage and agent calls vary several-fold until measured.
 - bedrock access, sagemaker container support, instance fit, quota, and ec2 capacity are unverified.
-- no training recipe, node count, duration, or managed customization support is validated.
+- serverless customization for ergo is unverified because the sequence-length table does not list it.
+- no training recipe, node count, duration, or managed customization support is validated beyond the official 4-node sft lora recipe.
 - no endpoint, training job, or weight download has been run.
 
 ## sources
@@ -146,6 +159,10 @@ for recurring sporadic runs, preflight asynchronous inference with scale-to-zero
 - [ec2 us-west-2 price map](https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/US%20West%20%28Oregon%29/Linux/index.json)
 - [sagemaker us-west-2 offer file](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/current/us-west-2/index.json)
 - [sagemaker large model inference](https://docs.aws.amazon.com/sagemaker/latest/dg/large-model-inference.html)
+- [sagemaker model customization](https://aws.amazon.com/sagemaker/ai/model-customization/)
+- [ergo sft lora recipe](https://github.com/aws/sagemaker-hyperpod-recipes/tree/main/hyperpod_recipes/recipes_src/fine-tuning/ergo-0_9_0/)
+- [serverless sequence lengths](https://docs.aws.amazon.com/sagemaker/latest/dg/customizing-models-sequence-lengths.html)
+- [sagemaker optimizer walkthrough](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-ai-optimizer-walkthrough.html)
 - [asynchronous inference](https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html)
 - [serverless inference](https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html)
 - [aws pricing calculator](https://calculator.aws/)
