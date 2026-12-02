@@ -1,6 +1,6 @@
 # ergo
 
-field notes and reproducible evaluations for amazon ergo, with a focus on coding agents, the muse ember workshop, and the ec2 and lambda coding harnesses.
+field notes and reproducible evaluations for amazon ergo: the hosted bedrock model, the open-weight release, application-orchestrated retrieval, and open-weight hosting.
 
 ## what it is
 
@@ -75,11 +75,18 @@ python3 -m ergo_lab smoke
 
 `models` checks the local kiro inventory for `amazon-ergo`. `smoke` sends one fixed prompt with `--trust-tools=` and prints the exit code, elapsed time, stdout, and stderr as json. a non-zero model command returns exit code 1; a local probe failure returns 2.
 
-## hosted and self-hosted paths
+## hosted and open-weight paths
 
-amazon bedrock is the hosted path. the model card lists $1 per million input tokens, $0.03 per million cached input tokens, and $3 per million output tokens, with zero data retention. the bedrock model id and region list are not verified in this repo yet, so there is no bedrock client here.
+amazon bedrock is the first serving path. use `us.amazon.ergo-1.0` or `global.amazon.ergo-1.0`; the base model id is not directly callable. the bedrock model card lists knowledge bases as unsupported, so retrieval stays in this repository.
 
-the first open-weight milestone is a small local model on fixture tasks, not self-hosted ergo. it runs through the local runtime's openai-compatible endpoint with a pinned tag, digest, license, quantization, and context window. self-hosting ergo is a later rung that needs a residency, sustained-economics, or customization case.
+open weights are the first milestone after the hosted fixture hello world. self-hosting is one option, not the goal. preflight a sagemaker ai real-time endpoint with the large model inference container and vllm first. fall back to a bounded ec2 node with vllm or sglang if quota, container support, or instance fit blocks the managed path. run the same fixtures, record startup, serving metrics, and cost, and stop the endpoint or instance in the same run.
+
+| hosting option                  | current fit                                                                |
+| ------------------------------- | -------------------------------------------------------------------------- |
+| bedrock custom model import     | ruled out for the current artifact: 200 gb text limit, mxfp4 is 626 gb     |
+| bedrock marketplace             | ergo is not in the current compatibility table                             |
+| sagemaker ai real-time endpoint | first candidate; managed infrastructure, lmi and vllm, ergo fit unverified |
+| ec2 with vllm or sglang         | fallback; the model card documents both servers, sizing unverified         |
 
 the weights are available in three formats:
 
@@ -90,6 +97,26 @@ the weights are available in three formats:
 | bf16      | `Amazon-FMR/Ergo-bf16`  | 2.22 tb       |
 
 the model card documents vllm with `vllm serve "Amazon-FMR/Ergo"` and sglang with `python3 -m sglang.launch_server --model-path "Amazon-FMR/Ergo"`. neither path is tested here, and the card does not state a minimum gpu configuration.
+
+| use                 | ec2 candidate                                          |
+| ------------------- | ------------------------------------------------------ |
+| mxfp4 serving smoke | `p5e.48xlarge`, 8x h200, 1,128 gb                      |
+| mxfp8               | `p6-b200.48xlarge`, 8x blackwell, 1,432 gb             |
+| bf16                | p6e-gb200 ultraserver or a supported multi-node layout |
+
+these are weight-fit candidates, not validated ergo recipes. the local computer is a control plane and is not an ergo host.
+
+## evaluation
+
+`evals/tasks.json` defines three ergo-only tracks:
+
+1. the hosted fixture hello world on bedrock.
+2. the open-weight smoke on `Amazon-FMR/Ergo` mxfp4.
+3. the real-task controlled comparison of bedrock and the selected open-weight endpoint with identical context artifacts.
+
+the fixture pipeline comes first. it proves corpus construction, retrieval, context hashes, prompt construction, output parsing, patch application, verification, result rows, and reports. fixture results are plumbing evidence, not model-quality evidence.
+
+there are no non-ergo model arms. there is no coding-harness integration. other projects own the ec2 harness, lambda harness, and moodle extension. this repository does not change them.
 
 ## ember workshop fit
 
@@ -102,20 +129,6 @@ keep the december 17 workshop meta-only. ergo can help behind the scenes with la
 | lab pack          | generate candidate tests, check stable ids, and review replay logic         |
 | specs and art     | copy review only; no art generation or visual claims                        |
 | listing           | code and test review                                                        |
-
-a useful follow-up is a separate coding-only comparison on the python-to-rust transfer track. it does not belong in the 90-minute agenda.
-
-## coding harness evaluation
-
-`evals/tasks.json` defines five tracks:
-
-1. the hello-world fixture track, which proves the pipeline with a pinned small open-weight model first and bedrock ergo second.
-2. the ec2 harness's six coding tasks, with pass rate, wall time, tool calls, turns, and protected-file changes.
-3. the lambda harness's three fixtures through an external driver that saves result text and applies a checker.
-4. the deferred moodle maintenance-agent stress test, built from real project history and held-out tasks only after the fixture and bounded real-task gates pass.
-5. offline ember trace tasks that use text only and keep `check_ledger.py` and `check_trace.py` as gates.
-
-no harness code changes until the gates pass. the ec2 harness currently speaks the ollama protocol, and the lambda harness has no provider abstraction. the moodle extension stays read-only until its pilot gate passes. provider adapters and context hooks come only after the relevant advance gate. compare cost per accepted change, not token price alone.
 
 ## development
 
@@ -132,6 +145,5 @@ see [STATUS.md](STATUS.md) for verified results and open gaps.
 
 ## plans
 
-- [agent toolbox roadmap](docs/agent-toolbox-roadmap.md): fixture-first delivery, the open-weight adoption ladder, purpose-built agents, model routing, compute profiles, and runtime choices.
-- [rag evaluation plan](docs/rag-eval-plan.md): the fixture hello world, controlled context and model matrix, data contracts, cost controls, and advance gate.
-- [moodle maintenance-agent pilot](docs/moodle-agent-pilot.md): a deferred stress test with gold tasks, skills, verifiers, and a held-out gate after the general pipeline is proven.
+- [amazon ergo roadmap](docs/agent-toolbox-roadmap.md): the ergo-only scope, hosted and open-weight serving paths, retrieval, runtime, compute profiles, and phase gates.
+- [amazon ergo rag evaluation plan](docs/rag-eval-plan.md): the fixture hello world, open-weight smoke, controlled real-task matrix, data contracts, cost controls, and result schema.
