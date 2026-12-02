@@ -20,6 +20,7 @@ the study protocol is in [ergo-study-protocol.md](ergo-study-protocol.md). the b
 - a denied call is a harness issue. record it in the inbox and take another path. never route around it.
 - two failed tries change the approach. a third failure writes a continuity note and reports the command.
 - no visual rendering in this plan. the art director writes scene sheets and visual todos only.
+- aws account: jitsi (170473530355). every aws cli call uses `--profile jitsi-video-hosting --region us-west-2` literally. no exported credentials.
 
 ## brief and report contract
 
@@ -44,6 +45,49 @@ not_done:
 evidence:
 next_action:
 ```
+
+## fleets and backgrounding
+
+| stage                | fleet                               | mode                                      | reason                                                |
+| -------------------- | ----------------------------------- | ----------------------------------------- | ----------------------------------------------------- |
+| task mining          | 3 `core/scout-repo` agents          | parallel, read-only                       | independent project histories                         |
+| qualification        | 3 `core/build-part` agents          | parallel background jobs, one per project | independent scratch clones and verifiers              |
+| freeze and preflight | build lead                          | foreground                                | one manifest, one budget, one access check            |
+| live run             | build lead only                     | one supervised process                    | one budget guard, one ledger, deterministic arm order |
+| analysis             | 3 `core/build-part` agents          | parallel background jobs                  | separate metrics, figures, and evidence outputs       |
+| writing              | copy and art director               | parallel after evidence freeze            | text and visual todos are independent                 |
+| review               | fact, style, and `core/review-diff` | parallel where inputs are frozen          | independent checks                                    |
+
+background only idempotent offline work: qualification, tests, figure generation, and transcription. each job writes a log and a pid under `runs/<run-id>/logs/`. poll with `kill -0 <pid>` and read the log. do not run two writers against one file.
+
+the paid run is not a fleet. it is one supervised process with the budget guard, append-only rows, and checkpoints. if it runs in the background, the same single-process and pid rules apply. a second paid process is never started to speed it up.
+
+## git as a group
+
+- the build lead creates the integration branch `agent/<yyyymmdd>-<slug>`.
+- each parallel build-part gets its own worktree and branch named `<integration>-<part>`. it commits only its owned files, runs the formatter first, and never uses `--no-verify`.
+- the build lead merges part branches into the integration branch, resolves conflicts, runs `./bin/check`, dispatches `core/review-diff`, pushes, opens the pr, and merges with `~/.kiro/bin/merge-reviewed`.
+- merge order follows the dependency chain: qualification shards, then the frozen manifest, then the live run, then analysis shards, then writing.
+- the live run uses the integration branch sha recorded in the run manifest. code does not change during the run. artifacts stay in gitignored `runs/`.
+- the blog draft lives in the writing repo on its own branch and worktree. the evidence pack is read-only input. the writing pr is separate from the ergo pr.
+- no force push, `reset --hard`, `clean -f`, or `branch -D`. work the agent did not make is left alone. replaced artifacts the agent created are deleted and recorded in `STATUS.md`.
+
+## readiness
+
+done:
+
+- task sources and candidate tasks.
+- study protocol, experiment plan, cost projections, dispatch plan, and blog plan.
+- budget ceiling and visual-todo policy.
+
+not done:
+
+- qualification of all 12 tasks.
+- fixture manifests, analysis scripts, chart generator, and redaction checks.
+- bedrock preflight and a frozen run manifest.
+- live calls, analysis, drafting, or publication.
+
+the next action is offline qualification. paid calls wait until every task passes and the manifest is frozen.
 
 ## stages
 
