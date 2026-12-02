@@ -9,6 +9,7 @@
     "no_live_calls_in_check": true,
     "fixtures_before_real_tasks": true,
     "no_coding_harness_integration": true,
+    "training_projection": "scenario-only-no-validated-recipe",
     "ergo": {
       "fixed_reasoning": true,
       "no_image_inputs": true

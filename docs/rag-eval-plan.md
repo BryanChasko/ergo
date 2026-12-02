@@ -376,7 +376,9 @@ aws bedrock list-inference-profiles --profile jitsi-video-hosting --region us-we
 - run artifacts go under gitignored `runs/`. no secrets, account exports, or raw credential material are written there.
 - no hosted ci, no deploy, and no infrastructure changes are part of this plan.
 
-## smoke cost and teardown
+## cost projections and teardown
+
+### hosting projection
 
 planning rates checked on 2026-12-02 for us-west-2 on-demand. these are estimates, not a quote. the first smoke duration is unknown until model download and startup are measured.
 
@@ -389,6 +391,25 @@ planning rates checked on 2026-12-02 for us-west-2 on-demand. these are estimate
 rates come from the public [ec2 price map](https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/US%20West%20%28Oregon%29/Linux/index.json) and [sagemaker us-west-2 offer file](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/current/us-west-2/index.json). the sagemaker offer file lists `ml.p5en.48xlarge` hosting and does not list `ml.p5e.48xlarge` hosting or a p6-b200 hosting rate. confirm the account and region rate in the [aws pricing calculator](https://calculator.aws/) before execution.
 
 these figures exclude s3, ebs, data transfer, cloudwatch, and bedrock token charges. the bedrock us fixture cost is `(input_tokens / 1,000,000 * $1.10) + (output_tokens / 1,000,000 * $3.30)`. the run manifest must set an explicit cap before `--execute`.
+
+### training projection
+
+training is a separate job from hosting. it has its own instance type, node count, duration, checkpoints, and storage. a training job does not create an endpoint, and an endpoint does not include training.
+
+there is no validated ergo training recipe, node count, duration, or managed customization support. the table is a scenario envelope, not a training plan. the sagemaker p6 figure is a training rate, not a hosting rate.
+
+rates checked on 2026-12-02 from the [sagemaker us-west-2 offer file](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/current/us-west-2/index.json): `ml.p5en.48xlarge` training is $72.795 per node-hour and `ml.p6-b200.48xlarge` training is $131.02272 per node-hour.
+
+| path               | instance              | usd/node-hour | 4h one node | 24h one node | 24h four nodes |
+| ------------------ | --------------------- | ------------: | ----------: | -----------: | -------------: |
+| sagemaker training | `ml.p5en.48xlarge`    |        72.795 |      291.18 |     1,747.08 |       6,988.32 |
+| ec2 training       | `p5e.48xlarge`        |        63.296 |      253.18 |     1,519.10 |       6,076.42 |
+| sagemaker training | `ml.p6-b200.48xlarge` |     131.02272 |      524.09 |     3,144.55 |      12,578.18 |
+| ec2 training       | `p6-b200.48xlarge`    |      113.9328 |      455.73 |     2,734.39 |      10,937.55 |
+
+total training compute is `node_count * hours * usd_per_node_hour`. the four-node column is only a multiplier example. full fine-tuning memory, optimizer state, checkpoint size, data, and storage are not estimated. a parameter-efficient recipe would change the envelope and is unverified for ergo.
+
+sagemaker training jobs bill until completion or stop. use `StopTrainingJob` on timeout or failure and verify no job remains `InProgress`. ec2 training instances are terminated in the same run.
 
 ### zero-compute teardown
 
