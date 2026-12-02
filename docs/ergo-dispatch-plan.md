@@ -54,7 +54,7 @@ next_action:
 | freeze        | build lead                                  | qualified manifests                | frozen `evals/study/tasks.jsonl` and run manifest | hashes recorded, no substitutions        |
 | preflight     | build lead, `ops/check-host` if needed      | frozen manifest and budget         | access, tool, and budget checks                   | bedrock access and tools pass            |
 | live run      | build lead, single writer                   | frozen manifest                    | `runs/<run-id>/results.jsonl` and checkpoints     | every planned row present or blocked     |
-| metrics       | `core/build-part`                           | raw result rows                    | `metrics.json` and `ledger.json`                  | totals reconcile                         |
+| metrics       | `core/build-part`                           | result rows and `ledger.json`      | `metrics.json`                                    | totals reconcile                         |
 | figures       | `core/build-part`                           | result rows and ledger             | `charts/*.svg` and sidecars                       | every figure has source hashes           |
 | evidence      | `core/build-part`                           | traces and verifier logs           | `heuristics.jsonl`, `samples/`, `storyboard.json` | every claim links to a row               |
 | blog draft    | copy agent                                  | evidence pack and blog plan        | draft in the writing repo                         | voice, code, and caption checks pass     |
