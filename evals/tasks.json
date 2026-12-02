@@ -4,12 +4,14 @@
   "status": "planned",
   "roadmap": "docs/agent-toolbox-roadmap.md",
   "evaluation": "docs/rag-eval-plan.md",
+  "projections": "docs/cost-and-usage-projections.md",
   "rules": {
     "ergo_only": true,
     "no_live_calls_in_check": true,
     "fixtures_before_real_tasks": true,
     "no_coding_harness_integration": true,
     "training_projection": "scenario-only-no-validated-recipe",
+    "usage_projection": "scenario-only-no-measured-usage",
     "ergo": {
       "fixed_reasoning": true,
       "no_image_inputs": true
