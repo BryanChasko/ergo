@@ -25,7 +25,8 @@ def test_install_hooks_ignores_core_hooks_path(tmp_path: Path) -> None:
     global_hook.write_text("#!/bin/sh\necho global hook\n")
     global_hook.chmod(0o755)
 
-    env = os.environ.copy()
+    # a pre-push hook runs with GIT_DIR and friends set; drop them so the temp repo stays separate
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     env["HOME"] = str(tmp_path)
     env["GIT_CONFIG_NOSYSTEM"] = "1"
 

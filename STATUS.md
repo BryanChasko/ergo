@@ -1,6 +1,17 @@
 # status
 
-## 2026-12-02
+## 2026-12-04 docs fleets
+
+- added docs mode to `ergo_lab/agent.py`: text tasks with writes limited to `write_paths`, a reduced tool set, and a finish that needs one written file. test `test_docs_mode_limits_writes_and_finish`; `./bin/check` 28 passed.
+- docs fleets r1 to r5 audited and rewrote the public repo readme (BryanChasko/blender-asl-cheremes-public#17), found 8 third-party signer stills, and wrote docs/ergo-agents.md. 11 agent runs, 1.3567 usd. one whole-readme agent wrote nothing in 24 turns; three 220-line shards finished in 5 turns each. evidence: `runs/ergo-docs-20261204-r*/`, `runs/ergo-docs-20261204-evidence/`.
+- friend twist cap was lead work, not ergo: `runs/iteration-20261204/friend-twist/NOTE.md`.
+- removed scratch worktrees pub-wt-readme2, pub-wt-readme3, pub-wt-assets, pub-wt-ergodoc and their branches after merging their output into the pr branch.
+
+## 2026-12-04
+
+- live bedrock smoke: `hello friend` to `us.amazon.ergo-1.0` on profile `jitsi-video-hosting`, region `us-west-2`, exited 0. response `Hello! How can I help you today?`, 68 input tokens, 67 output tokens, 841 ms, estimated 0.00029590 usd. request and response are under `runs/ergo-hello-friend-20261204/`.
+- shared gpu lease: `i-010153f385faf5098`, g6.4xlarge one-time spot in us-west-2b, account `170473530355`, started after the existing stopped box had no spot capacity. recorded in `~/.local/state/kiro-core/known-gpu.list` and `run-gpu:lease:i-010153f385faf5098`. stop and verify in the same run.
+- parallel ergo api workers produced the hello layout patch and the friend ASLLVD mapping patch. offline tests pass before integration.
 
 - created private repository `BryanChasko/ergo`. planning prs are merged; offline qualification is complete, and the paid study is blocked.
 - offline qualification run `qualification-20261202` qualified 10 of 12 tasks. python qualified 4 of 4, mixed qualified 4 of 4, and typescript qualified 2 of 4. the shard manifests and `runs/qualification-20261202/summary.json` hold the evidence. no study manifest is frozen.

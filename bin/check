@@ -7,5 +7,5 @@ cd "$repo_root"
 ruff format --check .
 ruff check .
 python3 -m pytest
-shellcheck bin/check bin/install-hooks .githooks/pre-push
-shfmt -d bin/check bin/install-hooks .githooks/pre-push
+shellcheck bin/check bin/install-hooks bin/blender-gpu .githooks/pre-push
+shfmt -d bin/check bin/install-hooks bin/blender-gpu .githooks/pre-push
