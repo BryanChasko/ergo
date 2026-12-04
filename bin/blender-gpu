@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+state_dir="${KIRO_CORE_STATE:-$HOME/.local/state/kiro-core}"
+lock_dir="$state_dir/locks"
+mkdir -p "$lock_dir"
+exec 9>"$lock_dir/blender-gpu.lock"
+if ! flock -w "${BLENDER_GPU_LOCK_TIMEOUT:-1800}" 9; then
+	echo "blender-gpu: timed out waiting for the shared gpu lock" >&2
+	exit 75
+fi
+exec "${BLENDER_BIN:-blender}" -b --factory-startup --python-exit-code 1 "$@"
