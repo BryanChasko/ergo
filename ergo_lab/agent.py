@@ -400,6 +400,7 @@ class SignTools:
         self.lock = threading.Lock()
         self.require_two_hand = require_two_hand
         self.write_paths = write_paths
+        self.written: set[str] = set()
         self.state: dict[str, Any] = {
             "dirty": True,
             "tests_ok": False,
@@ -540,6 +541,7 @@ class SignTools:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(content)
         self.invalidate()
+        self.written.add(path)
         return f"created {path} ({len(content)} bytes)"
 
     def edit_file(self, path: str, old: str, new: str) -> str:
@@ -550,6 +552,7 @@ class SignTools:
             raise ToolFailure(f"old text must occur exactly once, found {count}")
         target.write_text(src.replace(old, new, 1))
         self.invalidate()
+        self.written.add(path)
         return f"edited {path}"
 
     def merge_reference_map(self) -> str:
@@ -790,6 +793,8 @@ class SignTools:
         return result
 
     def verify_clip(self, host: str = "fiona") -> dict[str, Any]:
+        if not SAFE_HOST.fullmatch(host):
+            raise ToolFailure("host must be a lowercase host name")
         output = f"sign-{self.sign}-{host}.glb"
         if not (self.root / ".ergo" / "export" / output).exists():
             raise ToolFailure(f"export_clip for host {host} must succeed first")
@@ -883,7 +888,7 @@ class SignTools:
 
     def finish(self, summary: str) -> str:
         if self.write_paths is not None:
-            written = [p for p in self.write_paths if (self.root / p).exists()]
+            written = [p for p in self.write_paths if p in self.written]
             if not written:
                 raise ToolFailure(f"finish requires writing one of {list(self.write_paths)}")
             self.state["finished"] = True

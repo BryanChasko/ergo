@@ -252,3 +252,25 @@ def test_docs_mode_limits_writes_and_finish(tmp_path):
         {"mode": "docs", "prompt": "do x", "write_paths": ["report.md"], "max_turns": 5}
     )
     assert "report.md" in prompt and "5 model turns" in prompt
+
+
+def test_docs_finish_needs_a_write_in_this_run(tmp_path):
+    from ergo_lab import agent
+
+    (tmp_path / "README.md").write_text("hello\n")
+    tools = agent.SignTools(
+        root=tmp_path,
+        sign="docs",
+        out_dir=tmp_path / "out",
+        remote_runner=tmp_path / "none",
+        rig_dir=tmp_path,
+        state_dir=tmp_path,
+        bwrap=tmp_path / "none",
+        write_paths=("README.md",),
+    )
+    _, err = tools.execute("finish", {"summary": "s"})
+    assert err
+    _, err = tools.execute("edit_file", {"path": "README.md", "old": "hello", "new": "hi"})
+    assert not err
+    _, err = tools.execute("finish", {"summary": "s"})
+    assert not err
