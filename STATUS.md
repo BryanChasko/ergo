@@ -1,5 +1,13 @@
 # status
 
+## 2026-12-04 workflow w1
+
+- runner `runs/workflow-20261204-w1/run.sh`: one ergo fleet per stage, then the stage checks; evidence in that folder.
+- stage1 (3 agents in parallel, staged `.ergo/` context): heuristic cards done in 3 turns, context builder hit its 10-turn cap with passing files, joint-range stopped on max_tokens 16384. stage1b retry with the error fed back and 32768 tokens: done in 6 turns.
+- stage2: friend end-wrist candidates done in 4 turns. stage3 (no model): exported t25, t35, t45 on the gpu box, captured four-host playback, built sheets. host load average near 30 cut shots per view to 2 to 11.
+- merged: ergo #18, #19; signs #222 (joint_range), #223 (friend_candidates).
+- fixed: the hook test inherited GIT_DIR during push and set core.bare true on this clone; config restored, test now drops GIT_* vars.
+
 ## 2026-12-04 docs fleets
 
 - added docs mode to `ergo_lab/agent.py`: text tasks with writes limited to `write_paths`, a reduced tool set, and a finish that needs one written file. test `test_docs_mode_limits_writes_and_finish`; `./bin/check` 28 passed.
