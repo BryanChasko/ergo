@@ -1,5 +1,9 @@
 # status
 
+## 2026-12-05 strands eval task pack
+
+- added [strands eval task pack](docs/strands-eval-task-pack.md): three frozen tasks (audit shard, small code fix with pinned test, forced tool-use judge call) plus shared rules, baselines from the recorded hand-loop runs, and the deliverable back. executor is the ec2 harness team; this repo supplies the pack and records the outcome.
+
 ## 2026-12-05 bedrock fleet notes
 
 - added [bedrock ergo fleet field notes](docs/bedrock-fleet-field-notes.md) with measured bedrock behavior and costs: text only on `us.amazon.ergo-1.0` and `global.amazon.ergo-1.0`, image blocks rejected, temperature rejected, forced tool use works, tool calls need `maxTokens` at or above 1024, long code needs 16384 to 32768, sharded audits finish in 5 turns where whole file tasks hit the cap with no output.
