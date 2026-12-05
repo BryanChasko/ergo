@@ -114,3 +114,5 @@ for image judging, composite views plus a strict pass or fail enum beat a single
 - tie break is `us.amazon.nova-premier-v1:0`. runs only on disagreement or spot audit.
 - pre screen is `us.amazon.nova-lite-v1:0` or `us.amazon.nova-2-lite-v1:0`. filters bulk only, never clears a sign. 2 lite needs one thank-you composite run before bulk use.
 - lambda coder, ec2 ollama pool, and local rocm card stay text paths. none is the pose judge.
+
+- amazon models only on amazon bedrock. never route a fleet call to a non-amazon model via bedrock.
