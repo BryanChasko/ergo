@@ -1,5 +1,12 @@
 # status
 
+## 2026-12-05 workflow w1 stage 4
+
+- gpu `i-010153f385faf5098` was terminated by aws spot reclaim (`Server.SpotInstanceTermination`); the friend candidate gates failed on `InvalidInstanceId` and did not run. no gpu is running for this project.
+- merged #21: run_agent retries a turn once on max_tokens (doubles the cap to 32768) and reports `blocked_reason`; context_prompt names `.ergo/` paths. three agent rounds: the first two hit turn caps while reading; staging the exact lines to edit got both done.
+- exp1 (one small docs task, 2 runs per arm): out-of-box 4-5 turns, 0.0076-0.0103 usd; tailored with the unnamed context dir 9 turns, about 0.02 usd; tailored after the fix 6-7 turns, 0.0083-0.0095 usd. all six pass the citation check. staging gave no gain on a task this small.
+- signs #224: sign_rotation_budget.py, 7 of 115 signs exceed the 90 deg start-to-end budget (learn, sad, start, that, welcome, work, yes).
+
 ## 2026-12-04 workflow w1
 
 - runner `runs/workflow-20261204-w1/run.sh`: one ergo fleet per stage, then the stage checks; evidence in that folder.
