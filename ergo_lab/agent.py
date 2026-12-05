@@ -1218,61 +1218,98 @@ def run_agent(
         "id": task_id,
         "sign": task.get("sign", task_id),
         "status": "progress",
+        "max_tokens_retries": 0,
     }
+    blocked_reason: str | None = None
 
     for turn in range(max_turns):
         budget.check()
         reply: bedrock.Reply | None = None
         last_error: Exception | None = None
-        for attempt in range(attempts):
-            try:
-                reply = invoke(
-                    messages,
-                    profile=profile,
-                    region=region,
-                    model=model,
-                    max_tokens=max_tokens,
-                    tools=tool_config,
-                    metadata={"study": "ergo-cheremes-agent", "task": task_id},
-                )
+        retried_max_tokens = False
+        while True:
+            for attempt in range(attempts):
+                try:
+                    reply = invoke(
+                        messages,
+                        profile=profile,
+                        region=region,
+                        model=model,
+                        max_tokens=max_tokens,
+                        tools=tool_config,
+                        metadata={"study": "ergo-cheremes-agent", "task": task_id},
+                    )
+                    break
+                except Exception as exc:
+                    last_error = exc
+                    retryable = bool(getattr(exc, "retryable", True))
+                    append_jsonl(
+                        task_out / "api.jsonl",
+                        {
+                            "turn": turn + 1,
+                            "attempt": attempt + 1,
+                            "status": "error",
+                            "error": str(exc),
+                            "retryable": retryable,
+                        },
+                    )
+                    if not retryable:
+                        raise
+                    if attempt < attempts - 1:
+                        sleep(min(60.0, 2.0**attempt))
+            if reply is None:
+                raise RuntimeError(f"{task_id}: no reply after {attempts} attempts: {last_error}")
+            budget.add(reply.usage)
+            cost += bedrock.cost_usd(reply.usage)
+            for key in total_usage:
+                total_usage[key] += int(reply.usage.get(key, 0))
+            append_jsonl(
+                task_out / "api.jsonl",
+                {
+                    "turn": turn + 1,
+                    "status": 200,
+                    "usage": reply.usage,
+                    "metrics": reply.metrics,
+                    "stop_reason": reply.stop_reason,
+                    "seconds": reply.seconds,
+                    "estimated_cost_usd": bedrock.cost_usd(reply.usage),
+                },
+            )
+            if reply.stop_reason != "max_tokens":
                 break
-            except Exception as exc:
-                last_error = exc
-                retryable = bool(getattr(exc, "retryable", True))
-                append_jsonl(
-                    task_out / "api.jsonl",
-                    {
-                        "turn": turn + 1,
-                        "attempt": attempt + 1,
-                        "status": "error",
-                        "error": str(exc),
-                        "retryable": retryable,
-                    },
-                )
-                if not retryable:
-                    raise
-                if attempt < attempts - 1:
-                    sleep(min(60.0, 2.0**attempt))
-        if reply is None:
-            raise RuntimeError(f"{task_id}: no reply after {attempts} attempts: {last_error}")
-        budget.add(reply.usage)
-        cost += bedrock.cost_usd(reply.usage)
-        for key in total_usage:
-            total_usage[key] += int(reply.usage.get(key, 0))
-        append_jsonl(
-            task_out / "api.jsonl",
-            {
-                "turn": turn + 1,
-                "status": 200,
-                "usage": reply.usage,
-                "metrics": reply.metrics,
-                "stop_reason": reply.stop_reason,
-                "seconds": reply.seconds,
-                "estimated_cost_usd": bedrock.cost_usd(reply.usage),
-            },
-        )
-        if reply.stop_reason == "max_tokens":
-            raise fleet.OutputTruncated(f"{task_id}: increase max_tokens above {max_tokens}")
+            if max_tokens >= 32768:
+                blocked_reason = f"{task_id}: reply hit max_tokens at cap {max_tokens}"
+                break
+            if retried_max_tokens:
+                blocked_reason = f"{task_id}: reply hit max_tokens after one retry"
+                break
+            retried_max_tokens = True
+            max_tokens = min(2 * max_tokens, 32768)
+            report["max_tokens_retries"] += 1
+            append_jsonl(
+                task_out / "api.jsonl",
+                {
+                    "turn": turn + 1,
+                    "event": "max_tokens_retry",
+                    "max_tokens": max_tokens,
+                },
+            )
+            messages.append(
+                {
+                    "role": "user",
+                    "content": [
+                        {
+                            "text": (
+                                "your last reply hit the output limit. keep the reply short: "
+                                "one tool call, no prose restating files."
+                            )
+                        }
+                    ],
+                }
+            )
+            reply = None
+        if blocked_reason is not None:
+            break
         messages.append(reply.message or {"role": "assistant", "content": [{"text": reply.text}]})
         tool_uses = [
             block["toolUse"]
@@ -1339,6 +1376,8 @@ def run_agent(
             "turns": turn + 1,
         }
     )
+    if blocked_reason:
+        report["blocked_reason"] = blocked_reason
     write_json(task_out / "report.json", report)
     return report
 
@@ -1418,7 +1457,10 @@ def main(argv: list[str] | None = None) -> int:
         for future in as_completed(futures):
             task_id = futures[future]
             try:
-                reports.append(future.result())
+                task_report = future.result()
+                reports.append(task_report)
+                if task_report.get("blocked_reason"):
+                    failures.append(task_report["blocked_reason"])
             except Exception as exc:
                 failures.append(f"{task_id}: {exc}")
     ok = (

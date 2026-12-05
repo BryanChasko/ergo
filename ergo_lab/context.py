@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -101,7 +102,7 @@ def build_context(
         }
     )
 
-    context = {"files": files}
+    context = {"dir": Path(os.path.relpath(out_dir, root)).as_posix(), "files": files}
     manifest = json.dumps(context, indent=2, sort_keys=True) + "\n"
     (out_dir / "context.json").write_bytes(manifest.encode("utf-8"))
     return context
@@ -112,8 +113,12 @@ def context_prompt(context: dict) -> str:
     names = [entry["path"] for entry in context.get("files", [])]
     if not names:
         return "no staged context files were written; read the task prompt first."
-    ordered = ", ".join(f"{number}. {name}" for number, name in enumerate(names, start=1))
+    directory = context.get("dir", "")
+    ordered = ", ".join(
+        f"{number}. {directory + '/' if directory else ''}{name}"
+        for number, name in enumerate(names, start=1)
+    )
     return (
         "read the staged context files first, in this order: "
-        f"{ordered}. they are in the context directory."
+        f"{ordered}. they are in the {directory or 'context'} directory."
     )

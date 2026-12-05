@@ -1,4 +1,5 @@
 import hashlib
+import json
 
 import pytest
 
@@ -78,13 +79,18 @@ def test_deterministic_hashes_across_two_builds(tmp_path):
     first = build_context(root, excerpts, out_one, facts)
     second = build_context(root, excerpts, out_two, facts)
 
-    assert first == second
+    assert first["files"] == second["files"]
     for entry in first["files"]:
         bytes_one = (out_one / entry["path"]).read_bytes()
         bytes_two = (out_two / entry["path"]).read_bytes()
         assert bytes_one == bytes_two
         assert hashlib.sha256(bytes_one).hexdigest() == entry["sha256"]
-    assert (out_one / "context.json").read_bytes() == (out_two / "context.json").read_bytes()
+    manifest_one = json.loads((out_one / "context.json").read_text())
+    manifest_two = json.loads((out_two / "context.json").read_text())
+    # the staged dir differs by design; everything else is byte for byte the same
+    assert manifest_one.pop("dir") == "../out_one"
+    assert manifest_two.pop("dir") == "../out_two"
+    assert manifest_one == manifest_two
 
 
 def test_facts_file(tmp_path):
@@ -112,7 +118,7 @@ def test_facts_file(tmp_path):
 
 def test_context_prompt_lists_files(tmp_path):
     root = make_root(tmp_path)
-    out_dir = tmp_path / "out"
+    out_dir = root / ".ergo"
     context = build_context(
         root,
         [Excerpt("a.txt", 1, 1), Excerpt("b.txt", 1, 1)],
@@ -124,5 +130,8 @@ def test_context_prompt_lists_files(tmp_path):
 
     names = [entry["path"] for entry in context["files"]]
     assert names == ["1-a.txt.md", "2-b.txt.md", "facts.md"]
-    positions = [prompt.index(name) for name in names]
+    assert context["dir"] == ".ergo"
+    paths = [f"{context['dir']}/{name}" for name in names]
+    assert paths == [".ergo/1-a.txt.md", ".ergo/2-b.txt.md", ".ergo/facts.md"]
+    positions = [prompt.index(path) for path in paths]
     assert positions == sorted(positions)
