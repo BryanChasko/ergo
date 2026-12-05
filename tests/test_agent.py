@@ -274,3 +274,106 @@ def test_docs_finish_needs_a_write_in_this_run(tmp_path):
     assert not err
     _, err = tools.execute("finish", {"summary": "s"})
     assert not err
+
+
+def test_max_tokens_retry_doubles_budget_and_continues(tmp_path):
+    seen_max_tokens = []
+    replies = [
+        bedrock.Reply(
+            text="",
+            usage={"inputTokens": 10, "outputTokens": 4, "totalTokens": 14},
+            metrics={"latencyMs": 1},
+            stop_reason="max_tokens",
+            seconds=0.1,
+        ),
+        bedrock.Reply(
+            text="",
+            usage={"inputTokens": 10, "outputTokens": 4, "totalTokens": 14},
+            metrics={"latencyMs": 1},
+            stop_reason="tool_use",
+            seconds=0.1,
+            message={
+                "role": "assistant",
+                "content": [
+                    {
+                        "toolUse": {
+                            "toolUseId": "call_finish",
+                            "name": "finish",
+                            "input": {"summary": "done"},
+                        }
+                    }
+                ],
+            },
+        ),
+        bedrock.Reply(
+            text="continuing",
+            usage={"inputTokens": 10, "outputTokens": 4, "totalTokens": 14},
+            metrics={"latencyMs": 1},
+            stop_reason="end_turn",
+            seconds=0.1,
+            message={"role": "assistant", "content": [{"text": "continuing"}]},
+        ),
+    ]
+
+    def fake_invoke(messages, **kwargs):
+        seen_max_tokens.append(kwargs["max_tokens"])
+        return replies.pop(0)
+
+    worktree = tmp_path / "worktree"
+    worktree.mkdir()
+    (worktree / "README.md").write_text("hello\n")
+    report = agent.run_agent(
+        {
+            "id": "docs",
+            "sign": "docs",
+            "mode": "docs",
+            "prompt": "write the report",
+            "write_paths": ["README.md"],
+            "worktree": str(worktree),
+            "max_turns": 2,
+        },
+        out_dir=tmp_path / "run",
+        profile="jitsi-video-hosting",
+        region="us-west-2",
+        model=bedrock.DEFAULT_MODEL,
+        max_tokens=8192,
+        budget=fleet.Budget(1000),
+        remote_runner=tmp_path / "remote.sh",
+        rig_dir=tmp_path / "rigs",
+        state_dir=tmp_path / "state",
+        bwrap=tmp_path / "bwrap",
+        invoke=fake_invoke,
+        sleep=lambda _: None,
+    )
+    assert seen_max_tokens[1] > seen_max_tokens[0]
+    assert report["max_tokens_retries"] == 1
+
+
+def test_max_tokens_at_cap_blocks(tmp_path):
+    def fake_invoke(messages, **kwargs):
+        return bedrock.Reply(
+            text="",
+            usage={"inputTokens": 10, "outputTokens": 4, "totalTokens": 14},
+            metrics={"latencyMs": 1},
+            stop_reason="max_tokens",
+            seconds=0.1,
+        )
+
+    worktree = tmp_path / "worktree"
+    worktree.mkdir()
+    report = agent.run_agent(
+        {"id": "friend", "sign": "friend", "worktree": str(worktree)},
+        out_dir=tmp_path / "run",
+        profile="jitsi-video-hosting",
+        region="us-west-2",
+        model=bedrock.DEFAULT_MODEL,
+        max_tokens=32768,
+        budget=fleet.Budget(1000),
+        remote_runner=tmp_path / "remote.sh",
+        rig_dir=tmp_path / "rigs",
+        state_dir=tmp_path / "state",
+        bwrap=tmp_path / "bwrap",
+        invoke=fake_invoke,
+        sleep=lambda _: None,
+    )
+    assert report["status"] == "blocked"
