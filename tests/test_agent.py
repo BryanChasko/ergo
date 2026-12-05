@@ -377,3 +377,4 @@ def test_max_tokens_at_cap_blocks(tmp_path):
         sleep=lambda _: None,
     )
     assert report["status"] == "blocked"
+    assert "max_tokens" in report["blocked_reason"]

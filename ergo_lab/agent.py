@@ -1376,6 +1376,8 @@ def run_agent(
             "turns": turn + 1,
         }
     )
+    if blocked_reason:
+        report["blocked_reason"] = blocked_reason
     write_json(task_out / "report.json", report)
     return report
 
@@ -1455,7 +1457,10 @@ def main(argv: list[str] | None = None) -> int:
         for future in as_completed(futures):
             task_id = futures[future]
             try:
-                reports.append(future.result())
+                task_report = future.result()
+                reports.append(task_report)
+                if task_report.get("blocked_reason"):
+                    failures.append(task_report["blocked_reason"])
             except Exception as exc:
                 failures.append(f"{task_id}: {exc}")
     ok = (
