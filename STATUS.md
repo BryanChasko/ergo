@@ -1,5 +1,10 @@
 # status
 
+## 2026-12-05 bedrock fleet notes
+
+- added [bedrock ergo fleet field notes](docs/bedrock-fleet-field-notes.md) with measured bedrock behavior and costs: text only on `us.amazon.ergo-1.0` and `global.amazon.ergo-1.0`, image blocks rejected, temperature rejected, forced tool use works, tool calls need `maxTokens` at or above 1024, long code needs 16384 to 32768, sharded audits finish in 5 turns where whole file tasks hit the cap with no output.
+- api only performance levers are task shape, output budget, staged context, parallel fleet with one token budget, and a verifier at the tool boundary. weights, sampler, and reasoning setting stay fixed on the hosted endpoint.
+
 ## 2026-12-04 workflow w1
 
 - runner `runs/workflow-20261204-w1/run.sh`: one ergo fleet per stage, then the stage checks; evidence in that folder.
