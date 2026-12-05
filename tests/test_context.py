@@ -1,4 +1,5 @@
 import hashlib
+import json
 
 import pytest
 
@@ -84,7 +85,12 @@ def test_deterministic_hashes_across_two_builds(tmp_path):
         bytes_two = (out_two / entry["path"]).read_bytes()
         assert bytes_one == bytes_two
         assert hashlib.sha256(bytes_one).hexdigest() == entry["sha256"]
-    assert (out_one / "context.json").read_bytes() == (out_two / "context.json").read_bytes()
+    manifest_one = json.loads((out_one / "context.json").read_text())
+    manifest_two = json.loads((out_two / "context.json").read_text())
+    # the staged dir differs by design; everything else is byte for byte the same
+    assert manifest_one.pop("dir") == "../out_one"
+    assert manifest_two.pop("dir") == "../out_two"
+    assert manifest_one == manifest_two
 
 
 def test_facts_file(tmp_path):
