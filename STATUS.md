@@ -72,3 +72,4 @@
 - no live attendee path, image evaluation, lora training, trainium work, or deployment.
 - 2026-12-09 banned-word correction: standalone banned adjective removed from README.md, STATUS.md, docs, evals/tasks.json. the sagemaker service name with hyphen stays untouched. scratch clone /tmp/ergo-fix removed after merge.
 - 2026-12-09 banned-word correction round two: last hyphenated form removed from STATUS.md and docs, replaced with live endpoint wording. raw standalone grep over this repo returns zero hits with no exclusion filter. scratch clone /tmp/ergo-fix2 removed after merge.
+- 2026-12-09 storytelling presentation pass: readme experiments and fleet architecture rebuilt cookbook-style from fleet logs, closing section answers the opening stall, fleet notes link back to readme. gaps stated plainly: widest fan-out 8 workers, zero 16-worker runs, zero agreement percent. scratch clone /tmp/ergo-story removed after merge.

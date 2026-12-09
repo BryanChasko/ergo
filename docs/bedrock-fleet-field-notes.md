@@ -4,9 +4,9 @@ status: measured
 date: 2026-12-05
 owner: ergo-lab
 
-measured behavior of amazon ergo on amazon bedrock for fleet work. a reader with no local checkout history can follow this file alone.
+measured behavior of amazon ergo on amazon bedrock for fleet work. a reader with no local checkout history can follow this file alone. story told in [readme](../README.md). this file carries the metered rows behind the readme.
 
-no private paths or account ids appear here. run folders under `runs/` hold the raw request and response json for every number below.
+no private paths or account ids appear here. raw request and response json behind every number below sits in team run folders cited by date in [status](../STATUS.md).
 
 ## what bedrock serves
 
