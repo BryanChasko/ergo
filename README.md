@@ -1,165 +1,211 @@
-# ergo
+# amazon ergo 1.0, measured on real code jobs
 
-field notes and reproducible evaluations for amazon ergo: the hosted bedrock model, the open-weight release, application-orchestrated retrieval, and open-weight hosting.
+amazon ergo 1.0 read code, wrote code, ran tests, fixed bugs for us. 13 real jobs took 187 turns and cost $0.90 in model fees. small jobs finished in 7 to 17 turns for 2 to 9 cents each. big jobs split into small chunks finished in 5 turns each. whole-file jobs stalled for 24 turns and wrote nothing. numbers below come from our run logs. links point at every log.
 
-## what it is
+## what amazon ergo 1.0 is
 
-amazon ergo is an open-weights, text-only mixture-of-experts model for software engineering and agentic workflows. amazon frontier model research released it on december 1, 2026.
+amazon ergo 1.0 is a big computer brain for coding. amazon released amazon ergo 1.0 on december 1, 2026. amazon ergo 1.0 reads text. amazon ergo 1.0 writes text, code, and tool calls. amazon ergo 1.0 thinks hard on every job. thinking time counts toward the bill.
 
-| fact             | value                                                                                 |
-| ---------------- | ------------------------------------------------------------------------------------- |
-| parameters       | 1.1t total, 55b active per token                                                      |
-| architecture     | 256 routed experts, 8 active, plus 1 shared expert                                    |
-| context          | 1,048,576 tokens                                                                      |
-| maximum output   | 128k tokens                                                                           |
-| reasoning        | fixed; ergo always reasons                                                            |
-| input            | text only; no images, screenshots, or diagrams                                        |
-| license          | amazon ergo open-weights license, commercial use subject to the acceptable use policy |
-| knowledge cutoff | june 2026                                                                             |
+| fact                  | value                                                                     |
+| --------------------- | ------------------------------------------------------------------------- |
+| total size            | 1.1 trillion parameters                                                   |
+| working size per word | 55 billion parameters                                                     |
+| experts inside        | 256 experts, 8 working per word, plus 1 always-on expert                  |
+| reading room          | 1,048,576 tokens, about 750,000 plain words                               |
+| longest answer        | 128,000 tokens                                                            |
+| thinking              | always on, fixed strength                                                 |
+| senses                | text only                                                                 |
+| release license       | amazon ergo open-weights license, business use allowed under amazon rules |
+| knowledge cutoff      | june 2026                                                                 |
 
-sources: [model card](https://huggingface.co/Amazon-FMR/Ergo), [aws product page](https://aws.amazon.com/products/ergo/), [kiro model table](https://kiro.dev/docs/models/).
+sources: [ergo model card](https://huggingface.co/Amazon-FMR/Ergo), [aws ergo page](https://aws.amazon.com/products/ergo/), [kiro model list](https://kiro.dev/docs/models/).
 
-## use it for
+amazon reports 74.2% on deepswe, 31.5% on frontierswe v2, 46.2% on terminal-bench 4.0. amazon measured those scores. our scores below come from our own run logs.
 
-- feature work, refactors, and code migrations that have tests.
-- debugging, test generation, and review where the agent can run the check.
-- repository-scale reading and changes that benefit from the 1m-token context.
-- trace, log, and json analysis where the input is text.
-- building and checking workshop tooling, fixtures, and replay paths.
+## three jobs, real numbers
 
-amazon reports 74.2% on deepswe, 31.5% on frontierswe v2, and 46.2% on terminal-bench 4.0. treat these as vendor-reported results until the local evaluation in `evals/tasks.json` produces its own rows.
+amazon ergo 1.0 finished small code jobs for pennies. one small docs job took 4 to 5 turns out of the box, cost $0.0076 to $0.0103, passed every check. tailored prompts took 6 to 7 turns, cost $0.0083 to $0.0095, passed every check. six runs, six passes.
 
-## do not use it for
+amazon ergo 1.0 finished chunked jobs fast and stalled on whole-file jobs. one agent faced a whole readme file. 24 turns passed. zero words written. three agents each faced a 220-line chunk. 5 turns each. three finished files. chunking won by 19 turns.
 
-- judging photos, screenshots, or diagrams. this release cannot read them.
-- unreviewed merges. amazon says first-attempt accuracy trails the strongest closed models and recommends self-verification.
-- simple, high-volume calls where fixed reasoning adds output tokens without adding value.
-- general-knowledge or scientific-reasoning work that needs the strongest available model.
-- claims about the ember workshop. the workshop evidence and cookbooks stay meta-only.
+amazon ergo 1.0 ran 13 coding jobs in fleets. 7 jobs finished. 6 jobs stalled. finished jobs took 7 to 17 turns, cost $0.0195 to $0.0925 each. stalled jobs took 14 to 24 turns, cost $0.038 to $0.1737 each, delivered zero files. total bill: $0.9018.
 
-## quickstart in kiro cli
+full logs: [bedrock fleet field notes](docs/bedrock-fleet-field-notes.md), [status](STATUS.md).
 
-the local cli reports the exact model id as `amazon-ergo`, with a 1,000,000-token context and a 1.2x credit multiplier.
+## what one job costs on amazon bedrock
+
+amazon bedrock runs amazon ergo 1.0 for us. amazon bedrock charges per million tokens. thinking tokens count as output tokens. output costs triple input. plan for thinking time in every bill.
+
+| bedrock name             | input per 1m tokens | output per 1m tokens |
+| ------------------------ | ------------------: | -------------------: |
+| `us.amazon.ergo-1.0`     |               $1.10 |                $3.30 |
+| `global.amazon.ergo-1.0` |               $1.00 |                $3.00 |
+
+worked examples from our logs:
+
+- hello job: 68 tokens in, 67 tokens out, 0.84 seconds, $0.0003.
+- tool job: about 195 tokens in, about 775 tokens out, about $0.0025.
+- finished coding job: $0.0195 to $0.0925.
+- stalled coding job: $0.038 to $0.1737, zero files delivered.
+
+recipe per job: name exact files in the prompt. cap turns above expected turns. set output budget high enough for thinking plus final code. run a real test after every save. test results decide pass or fail. agent summaries carry zero weight.
+
+output budgets that worked for amazon ergo 1.0:
+
+- tool calls: set `maxTokens` at 1024 or higher. 256 starved 7 of 8 parallel workers. zero tool calls came back.
+- long code jobs: set `maxTokens` at 16384 to 32768. 8192 cut jobs mid-thought. doubling from 16384 to 32768 finished a stalled job in 6 turns.
+- plain chat, zero tools: `maxTokens` 1024 carried fine.
+
+## what a company pays per month
+
+amazon ergo 1.0 on amazon bedrock bills per use. idle time bills zero dollars. companies pay for thinking tokens plus reading tokens. table below projects monthly bills from token rates above. assumptions: 22 workdays per month, repeated file reading per turn, thinking counted as output.
+
+| team pattern      | jobs per day | tokens per call in/out | bill per month, us price |
+| ----------------- | -----------: | ---------------------- | -----------------------: |
+| light             |           20 | 8k in, 1k out          |                    $5.32 |
+| active            |           60 | 20k in, 3k out         |                   $42.11 |
+| heavy agent fleet |          150 | 50k in, 8k out         |                  $268.62 |
+| stress fleet      |          300 | 100k in, 15k out       |                $1,052.70 |
+
+global prices run about 9% lower. projections, zero idle fees, zero rented computers. full math: [cost and usage projections](docs/cost-and-usage-projections.md).
+
+enterprise payoff shape: coding fleets cost cents per finished job. chunking turns stalled $0.17 jobs into 5-turn finished jobs. staged files cut search turns. parallel workers share one budget cap. tests guard every merge. big savings come from job shape, budget size, and file staging.
+
+## run amazon ergo 1.0 in kiro cli
+
+kiro cli lists amazon ergo 1.0 as `amazon-ergo`. kiro cli gives amazon ergo 1.0 a 1,000,000-token reading room. kiro cli charges 1.2x credits per call. kiro cli marks amazon ergo 1.0 experimental, us region only, paid plans only.
 
 ```bash
 kiro-cli chat --list-models --format json
 kiro-cli chat --v3 --model amazon-ergo
 ```
 
-inside an interactive session, `/model` selects the model and `/model fallback` controls fallback. kiro lists ergo as experimental, us-only, and unavailable on the free tier. do not pass `--effort` for ergo; its reasoning effort is fixed.
+inside a live kiro session, `/model` picks amazon ergo 1.0. amazon ergo 1.0 thinking strength stays fixed. kiro cli accepts zero effort flags for amazon ergo 1.0.
 
-for a headless run with no tools:
+headless hello job, zero tools granted:
 
 ```bash
 kiro-cli chat --v3 --no-interactive --model amazon-ergo \
   --trust-tools= "Reply with exactly: ergo-ok"
 ```
 
-for a read-only review, trust only the read tools:
+headless review job, read tools only:
 
 ```bash
 kiro-cli chat --v3 --no-interactive --model amazon-ergo \
-  --trust-tools=read_file,grep_search "Review this repository for defects. Do not edit."
+  --trust-tools=read_file,grep_search "Review this repository for defects. Write nothing."
 ```
 
-headless syntax: [kiro headless documentation](https://kiro.dev/docs/cli/headless/).
+headless syntax: [kiro headless guide](https://kiro.dev/docs/cli/headless/).
 
-## local probe
+## run amazon ergo 1.0 on amazon bedrock
 
-the probe uses only the python standard library. it does not call aws, read credentials, or grant tools to the model.
+amazon bedrock hosts amazon ergo 1.0 at two names. `us.amazon.ergo-1.0` serves us calls. `global.amazon.ergo-1.0` serves global calls and costs about 9% less. name the profile and region on every call. log profile and region in every result row.
+
+local probe, python standard library only, zero aws calls, zero credential reads, zero tools granted to amazon ergo 1.0:
 
 ```bash
 python3 -m ergo_lab models
 python3 -m ergo_lab smoke
 ```
 
-`models` checks the local kiro inventory for `amazon-ergo`. `smoke` sends one fixed prompt with `--trust-tools=` and prints the exit code, elapsed time, stdout, and stderr as json. a non-zero model command returns exit code 1; a local probe failure returns 2.
+`models` checks local kiro cli for `amazon-ergo`. `smoke` sends one fixed hello prompt, zero tools granted, prints exit code, elapsed seconds, stdout, stderr as json. hello probe result on record: exit 0, `ergo-ok`, 10.975 seconds.
 
-## hosted and open-weight paths
+amazon ergo 1.0 skills with a clear division of labor:
 
-amazon bedrock is the first serving path. use `us.amazon.ergo-1.0` or `global.amazon.ergo-1.0`; the base model id is not directly callable. the bedrock model card lists knowledge bases as unsupported, so retrieval stays in this repository.
+- amazon ergo 1.0 plans, codes, writes tests, ranks text candidates, writes docs.
+- nova models on amazon bedrock judge pictures, poses, layouts, screenshots.
+- local tests and checkers pass or fail every code job.
+- humans approve every merge.
 
-open weights are the first milestone after the hosted fixture hello world. self-hosting is one option, not the goal. preflight a sagemaker ai real-time endpoint with the large model inference container and vllm first. fall back to a bounded ec2 node with vllm or sglang if quota, container support, or instance fit blocks the managed path. run the same fixtures, record startup, serving metrics, and cost, and delete the endpoint and endpoint configuration or terminate the instance in the same run.
+hybrid fleet shape from our logs: amazon ergo 1.0 workers take one bounded text job each. nova workers judge picture jobs. one checker confirms every candidate received exactly one verdict. one shared budget caps total fleet spend.
 
-a sagemaker real-time endpoint bills while `InService`, even when idle. no endpoint is left running between evaluation runs. for recurring sporadic runs, preflight asynchronous inference with scale-to-zero. serverless inference is not a candidate: it has a 6 gb memory limit and no gpu support.
+## pictures go to nova, text goes to amazon ergo 1.0
 
-planning rates for us-west-2 on-demand: a 2-hour smoke is about $145.59 on sagemaker `ml.p5en.48xlarge` or $126.59 on ec2 `p5e.48xlarge`, plus storage, data transfer, and bedrock token charges. training is a separate job: the official sft lora recipe uses 4 `ml.p6-b200.48xlarge` nodes at about $524.09 per hour, so a 100-dollar budget is not a useful training run. the sagemaker p5en rate is $72.795 per node-hour for sensitivity scenarios. see the [roadmap cost tables](docs/agent-toolbox-roadmap.md#cost-projections-and-teardown) for hosting, training, and the delete-and-verify teardown contract.
+amazon ergo 1.0 reads text only. nova pro reads pictures for our pose and layout checks. composite picture sheets plus strict pass/fail choices beat single pictures plus loose choices in our tests. composite arm: 1813 tokens in, 46 tokens out, 1.84 seconds, every check passed. single-picture arm misjudged a known-good pose.
 
-| hosting option                  | current fit                                                                                        |
-| ------------------------------- | -------------------------------------------------------------------------------------------------- |
-| bedrock custom model import     | ruled out for the current artifact: 200 gb text limit, mxfp4 is 626 gb                             |
-| bedrock marketplace             | ergo is not in the current compatibility table                                                     |
-| sagemaker ai real-time endpoint | first candidate; `ml.p5en.48xlarge` at $72.795/hr, lmi and vllm, ergo container support unverified |
-| ec2 with vllm or sglang         | fallback; `p5e.48xlarge` at $63.296/hr, sizing unverified                                          |
+december 17 ember workshop stays meta-only for public judging. amazon ergo 1.0 supports workshop prep behind the scenes: lab-pack tests, trace checks, code review, copy review. nova judges workshop pictures. shipped meta cookbooks and buddy evidence govern workshop content.
 
-the weights are available in three formats:
+| workshop job       | worker                                                       |
+| ------------------ | ------------------------------------------------------------ |
+| cookbook mapping   | meta cookbooks and shipped buddy evidence                    |
+| comparison corpus  | nova picture judging, strict pass/fail choices               |
+| lab pack           | amazon ergo 1.0 test drafts, stable-id checks, replay review |
+| specs and art copy | amazon ergo 1.0 copy review                                  |
+| listing review     | amazon ergo 1.0 code and test review                         |
 
-| precision | repository              | download size |
-| --------- | ----------------------- | ------------- |
-| mxfp4     | `Amazon-FMR/Ergo`       | 626 gb        |
-| mxfp8     | `Amazon-FMR/Ergo-mxfp8` | 1.17 tb       |
-| bf16      | `Amazon-FMR/Ergo-bf16`  | 2.22 tb       |
+## rent a big computer for amazon ergo 1.0 weights
 
-the model card documents vllm with `vllm serve "Amazon-FMR/Ergo"` and sglang with `python3 -m sglang.launch_server --model-path "Amazon-FMR/Ergo"`. neither path is tested here, and the card does not state a minimum gpu configuration.
+amazon published amazon ergo 1.0 weights for download. download sizes tower over typical disks. renting time on huge gpu computers runs real money by the hour. teams pay hourly rent plus storage plus data transfer. delete endpoints and terminate instances inside the same run that starts rental. idle rented endpoints bill every hour.
 
-| use                 | ec2 candidate                                          |
-| ------------------- | ------------------------------------------------------ |
-| mxfp4 serving smoke | `p5e.48xlarge`, 8x h200, 1,128 gb                      |
-| mxfp8               | `p6-b200.48xlarge`, 8x blackwell, 1,432 gb             |
-| bf16                | p6e-gb200 ultraserver or a supported multi-node layout |
+| format | repo                    |    size |
+| ------ | ----------------------- | ------: |
+| mxfp4  | `Amazon-FMR/Ergo`       |  626 gb |
+| mxfp8  | `Amazon-FMR/Ergo-mxfp8` | 1.17 tb |
+| bf16   | `Amazon-FMR/Ergo-bf16`  | 2.22 tb |
 
-these are weight-fit candidates, not validated ergo recipes. the local computer is a control plane and is not an ergo host.
+| rental option                                    |            hourly rent, us-west-2 | fit for amazon ergo 1.0                                  |
+| ------------------------------------------------ | --------------------------------: | -------------------------------------------------------- |
+| amazon sagemaker ai endpoint, `ml.p5en.48xlarge` |                           $72.795 | first rental candidate, vllm serving, fit unproven       |
+| amazon ec2 `p5e.48xlarge`, 8x h200 gpus          |                           $63.296 | rental fallback, vllm or sglang serving, sizing unproven |
+| amazon bedrock custom import                     | $0 hourly, per-token after import | blocked today: 200 gb import cap vs 626 gb mxfp4 weights |
+| amazon bedrock marketplace                       |                         $0 hourly | absent from current compatibility table                  |
 
-## customization
+two-hour rental smoke, planning math: $145.59 on sagemaker ai, $126.59 on ec2, plus storage, transfer, token fees. model card documents vllm serving with `vllm serve "Amazon-FMR/Ergo"` and sglang serving with `python3 -m sglang.launch_server --model-path "Amazon-FMR/Ergo"`. our repo carries zero completed self-hosted runs on record. amazon bedrock results above carry our measured record.
 
-aws confirms that ergo can be customized on sagemaker ai and ships an official sft lora recipe. the recipe uses 4 `ml.p6-b200.48xlarge` nodes, 32 b200 gpus, bf16 base weights, a 16,384-token sequence, and 2 epochs. at about $524.09 per hour, a 100-dollar budget is not a useful training run.
+gpu fit candidates from weight sizes:
 
-the serverless sequence-length table does not list ergo, so token-priced serverless customization is unverified. the practical path is prompt optimization and retrieval first, then local recipe and dataset validation. the [100-dollar study](docs/ergo-experiment-plan.md) keeps gpu training out of scope.
+| amazon ergo 1.0 precision | computer candidate                         |
+| ------------------------- | ------------------------------------------ |
+| mxfp4 serving smoke       | ec2 `p5e.48xlarge`, 8x h200, 1,128 gb      |
+| mxfp8 serving             | `p6-b200.48xlarge`, 8x blackwell, 1,432 gb |
+| bf16 serving              | p6e-gb200 ultraserver or multi-node layout |
 
-## evaluation
+## train amazon ergo 1.0, budget reality
 
-`evals/tasks.json` defines three ergo-only tracks:
+amazon sagemaker ai fine-tuning supports amazon ergo 1.0. amazon ships an official sft lora recipe. recipe topology: 4 nodes, 32 b200 gpus, bf16 base weights, 16,384-token sequences, 2 epochs. rent runs about $524.09 per hour. $100 buys about 11 minutes. 11 minutes covers startup plus a fraction of one epoch.
 
-1. the hosted fixture hello world on bedrock.
-2. the open-weight smoke on `Amazon-FMR/Ergo` mxfp4.
-3. the real-task controlled comparison of bedrock and the selected open-weight endpoint with identical context artifacts.
+cheaper gains come first for most teams:
 
-the fixture pipeline comes first. it proves corpus construction, retrieval, context hashes, prompt construction, output parsing, patch application, verification, result rows, and reports. fixture results are plumbing evidence, not model-quality evidence.
+1. sharper prompts naming exact files and exact deliverables.
+2. staged context files handed to amazon ergo 1.0 at job start.
+3. sanely sized output budgets, 1024+ for tools, 16384+ for long code.
+4. chunked jobs, parallel workers, one fleet budget, tests at every save.
+5. dataset and recipe dry runs on local machines, zero gpu rent.
 
-there are no non-ergo model arms. there is no coding-harness integration. other projects own the ec2 harness, lambda harness, and moodle extension. this repository does not change them.
+serverless fine-tuning for amazon ergo 1.0 carries zero confirmation today. serverless sequence table omits amazon ergo 1.0. treat token-priced serverless training as unproven until aws confirms support in console or api.
 
-## ember workshop fit
+## amazon ergo 1.0 test jobs with known right answers
 
-keep the december 17 workshop meta-only. ergo can help behind the scenes with lab-pack tests, trace validation, and code review. it must not judge the comparison images or become a new attendee prerequisite.
+test jobs with known right answers check amazon ergo 1.0 end to end. chain: build folder of files, hand right files to amazon ergo 1.0, hash context, build prompt, run amazon ergo 1.0, parse answer, apply patch, run verifier tests, write result row, build report. test-job results prove the chain runs. fleet logs above prove job quality and cost.
 
-| workshop unit     | ergo role                                                                   |
-| ----------------- | --------------------------------------------------------------------------- |
-| cookbook mapping  | none; the meta cookbooks and shipped buddy evidence are the source of truth |
-| comparison corpus | text-only trace and json checks; no image scoring                           |
-| lab pack          | generate candidate tests, check stable ids, and review replay logic         |
-| specs and art     | copy review only; no art generation or visual claims                        |
-| listing           | code and test review                                                        |
+three tracks run amazon ergo 1.0 only. track one: amazon bedrock hello job with known right answers. track two: rented-computer smoke with mxfp4 weights. track three: real coding jobs, amazon bedrock vs rented computer, identical staged files, identical prompts, verifier decides.
 
-## development
+qualification record: 10 of 12 candidate test jobs passed gates. python jobs 4 of 4 passed. mixed jobs 4 of 4 passed. typescript jobs 2 of 4 passed. two typescript jobs failed base-fail gates. base code passed checks, so pass-after-fix proof failed. study manifest stays unfrozen pending fresh typescript jobs.
+
+full test design: [rag evaluation plan](docs/rag-eval-plan.md), [study protocol](docs/ergo-study-protocol.md), [100-dollar study](docs/ergo-experiment-plan.md).
+
+## checks for amazon ergo 1.0 code
+
+local checks guard amazon ergo 1.0 code offline. zero aws calls live in `bin/check`.
 
 ```bash
 bin/check
 bin/install-hooks
 ```
 
-`bin/check` runs ruff formatting, ruff lint, pytest, shellcheck, and shfmt. `bin/install-hooks` installs the tracked pre-push hook into the repository common git directory. it never follows `core.hooksPath`, so a global hooks path is left alone. there is no hosted ci.
+`bin/check` runs ruff formatting, ruff lint, pytest, shellcheck, shfmt. `bin/install-hooks` installs tracked pre-push hook into repo git directory. installer skips global `core.hooksPath`. hosted ci stays absent. pre-push hooks guard every push.
 
-## status
+## amazon ergo 1.0 plans and logs
 
-see [STATUS.md](STATUS.md) for verified results and open gaps.
+plans and logs below track amazon ergo 1.0 measured runs, costs, studies.
 
-## plans
-
-- [amazon ergo roadmap](docs/agent-toolbox-roadmap.md): the ergo-only scope, hosted and open-weight serving paths, retrieval, runtime, compute profiles, and phase gates.
-- [amazon ergo rag evaluation plan](docs/rag-eval-plan.md): the fixture hello world, open-weight smoke, controlled real-task matrix, data contracts, cost controls, and result schema.
-- [cost and usage projections](docs/cost-and-usage-projections.md): bedrock developer usage, agent-loop examples, hosting and training scenarios, duration expectations, and teardown.
-- [100-dollar ergo study](docs/ergo-experiment-plan.md): the planned bedrock developer-workflow study, free weight metadata, experiment designs, and budget controls.
-- [ergo study protocol](docs/ergo-study-protocol.md): the run-once task qualification gate, paired cost comparison, artifact schemas, visualization pipeline, and blog/video capture plan.
-- [ergo dispatch plan](docs/ergo-dispatch-plan.md): agent ownership, parallel qualification, live-run control, analysis shards, and review gates.
-- [ergo blog plan](docs/ergo-blog-plan.md): the outline, voice rules, code-to-prose balance, and per-header visual todos. no images are created.
-- [bedrock ergo fleet field notes](docs/bedrock-fleet-field-notes.md): measured bedrock behavior, costs, maxTokens floors, sharding rules, and the text plus vision fleet shape.
+- [bedrock fleet field notes](docs/bedrock-fleet-field-notes.md): measured amazon ergo 1.0 behavior, token budgets, chunking wins, fleet costs, hybrid nova split.
+- [cost and usage projections](docs/cost-and-usage-projections.md): per-month company bills, rental math, training math, teardown steps.
+- [100-dollar study](docs/ergo-experiment-plan.md): $32.92 planned spend, $100 hard ceiling, seven experiments, deliverables list.
+- [study protocol](docs/ergo-study-protocol.md): 12 task qualification gates, paired comparisons, artifact schemas, chart pipeline.
+- [dispatch plan](docs/ergo-dispatch-plan.md): agent ownership, parallel qualification, live-run control, review gates.
+- [blog plan](docs/ergo-blog-plan.md): claim-led outline, voice rules, visual todo per header.
+- [rag evaluation plan](docs/rag-eval-plan.md): test-job chain, rented-computer smoke, real-task comparison matrix.
+- [roadmap](docs/agent-toolbox-roadmap.md): amazon ergo 1.0 only scope, rental options, phase gates, cost tables.
+- [status](STATUS.md): verified results, open gaps, next steps.
