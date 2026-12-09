@@ -7,7 +7,7 @@ log, and every source sits in [plans and logs](#amazon-ergo-10-plans-and-logs)._
 
 amazon ergo 1.0 read code, wrote code, ran tests, fixed bugs for us. 13 logged jobs took 187 turns and cost $0.90 in model fees. small jobs finished in 7 to 17 turns for 2 to 9 cents each. big jobs split into small chunks finished in 5 turns each. whole-file jobs stalled for 24 turns and wrote nothing. numbers below come from our run logs. links point at every log.
 
-contents: [what it is](#what-amazon-ergo-10-is) · [three jobs, logged numbers](#three-jobs-logged-numbers) · [what one job costs](#what-one-job-costs-on-amazon-bedrock) · [what a company pays](#what-a-company-pays-per-month) · [kiro cli](#run-amazon-ergo-10-in-kiro-cli) · [bedrock](#run-amazon-ergo-10-on-amazon-bedrock) · [pictures to nova](#pictures-go-to-nova-text-goes-to-amazon-ergo-10) · [rent weights](#rent-a-big-computer-for-amazon-ergo-10-weights) · [train](#train-amazon-ergo-10-budget-math) · [test jobs](#amazon-ergo-10-test-jobs-with-known-right-answers) · [checks](#checks-for-amazon-ergo-10-code) · [plans and logs](#amazon-ergo-10-plans-and-logs)
+contents: [what it is](#what-amazon-ergo-10-is) · [three jobs, logged numbers](#three-jobs-logged-numbers) · [what one job costs](#what-one-job-costs-on-amazon-bedrock) · [what a company pays](#what-a-company-pays-per-month) · [kiro cli](#run-amazon-ergo-10-in-kiro-cli) · [bedrock](#run-amazon-ergo-10-on-amazon-bedrock) · [pictures to nova](#pictures-go-to-nova-text-goes-to-amazon-ergo-10) · [rent weights](#rent-a-big-computer-for-amazon-ergo-10-weights) · [train](#train-amazon-ergo-10-budget-math) · [test jobs](#amazon-ergo-10-test-jobs-with-known-right-answers) · [checks](#checks-for-amazon-ergo-10-code) · [plans and logs](#amazon-ergo-10-plans-and-logs) · [the loop closes](#the-loop-closes)
 
 ## what amazon ergo 1.0 is
 
@@ -27,12 +27,14 @@ amazon ergo 1.0 is a big computer brain for coding. amazon released amazon ergo 
 
 sources: [ergo model card](https://huggingface.co/Amazon-FMR/Ergo), [aws ergo page](https://aws.amazon.com/products/ergo/), [kiro model list](https://kiro.dev/docs/models/).
 
+spec figures in the table come from amazon. sections below carry metered rows from our logs.
+
 amazon reports 74.2% on deepswe, 31.5% on frontierswe v2, 46.2% on terminal-bench 4.0. amazon measured those scores. our scores below come from our own run logs.
 
 ![an empty chart: four context sizes by three evidence positions, no marks yet](assets/ergo/ergo-long-context-empty-chart-1076x743.webp)
 
 _the reading room above is the advertised maximum. how much of it helps
-on a real job is still unmeasured: four sizes, three evidence positions,
+on a logged job is still unmeasured: four sizes, three evidence positions,
 zero plotted points._
 
 ## three jobs, logged numbers
@@ -128,7 +130,7 @@ python3 -m ergo_lab models
 python3 -m ergo_lab smoke
 ```
 
-`models` checks local kiro cli for `amazon-ergo`. `smoke` sends one fixed hello prompt, zero tools granted, prints exit code, elapsed seconds, stdout, stderr as json. hello probe result on record: exit 0, `ergo-ok`, 10.975 seconds.
+probe code lives in [ergo_lab/](ergo_lab/). `models` checks local kiro cli for `amazon-ergo`. `smoke` sends one fixed hello prompt, zero tools granted, prints exit code, elapsed seconds, stdout, stderr as json. hello probe result on record: exit 0, `ergo-ok`, 10.975 seconds.
 
 amazon ergo 1.0 skills with a clear division of labor:
 
@@ -137,7 +139,18 @@ amazon ergo 1.0 skills with a clear division of labor:
 - local tests and checkers pass or fail every code job.
 - humans approve every merge.
 
-hybrid fleet shape from our logs: amazon ergo 1.0 workers take one bounded text job each. nova workers judge picture jobs. one checker confirms every candidate received exactly one verdict. one shared budget caps total fleet spend.
+amazon ergo 1.0 fleets run cookbook shape. lead agent makes once-decisions. workers repeat one bounded job each. pattern adapted from meta cookbook recipe [organize a photo library with parallel subagents](https://dev.meta.ai/docs/cookbook/organize-photos-with-subagents).
+
+| step               | who                                   | measured shape from our logs                                                                                   |
+| ------------------ | ------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| choose the jobs    | lead agent                            | freeze checker, scorecard, contracts before workers start. one bounded task per worker                         |
+| stage the files    | lead agent                            | exact files named in the prompt. staged lines got stalled rounds done                                          |
+| test one small job | lead agent                            | hello job: 68 tokens in, 67 out, 0.84 seconds, $0.0003. small docs job: 6 runs, 6 passes, 2 cents or less each |
+| fan out shards     | lead agent                            | 3 agents in parallel, 8-way parallel shard, three 220-line shards. one shared token budget caps the fleet      |
+| workers run jobs   | amazon ergo 1.0 workers, nova workers | one text job per amazon ergo 1.0 worker. nova workers take picture jobs                                        |
+| sort and check     | deterministic audit, verifier tests   | every candidate judged exactly once, zero missing ids, zero duplicate ids. agent summaries count zero          |
+
+gaps against cookbook shape, stated plainly: widest measured fan-out is 8 workers, zero 16-worker runs on record. zero sample-to-taxonomy runs. zero agreement percent against ground truth. filed counts in experiments below say done and blocked plainly.
 
 ![one cube at center ringed by card stacks, tools, a gate frame, and an empty tray](assets/ergo/ergo-model-loop-stations-1076x743.webp)
 
@@ -181,7 +194,7 @@ instance that bills until terminated._
 | amazon bedrock custom import                     | $0 hourly, per-token after import | blocked today: 200 gb import cap vs 626 gb mxfp4 weights |
 | amazon bedrock marketplace                       |                         $0 hourly | absent from current compatibility table                  |
 
-two-hour rental smoke, planning math: $145.59 on sagemaker ai, $126.59 on ec2, plus storage, transfer, token fees. model card documents vllm serving with `vllm serve "Amazon-FMR/Ergo"` and sglang serving with `python3 -m sglang.launch_server --model-path "Amazon-FMR/Ergo"`. our repo carries zero completed self-hosted runs on record. amazon bedrock results above carry our measured record.
+rental tables above carry planning math from price lists. two-hour rental smoke, planning math: $145.59 on sagemaker ai, $126.59 on ec2, plus storage, transfer, token fees. model card documents vllm serving with `vllm serve "Amazon-FMR/Ergo"` and sglang serving with `python3 -m sglang.launch_server --model-path "Amazon-FMR/Ergo"`. amazon bedrock results above carry our measured record.
 
 gpu fit candidates from weight sizes:
 
@@ -214,9 +227,21 @@ serverless fine-tuning for amazon ergo 1.0 carries zero confirmation today. serv
 
 test jobs with known right answers check amazon ergo 1.0 end to end. chain: build folder of files, hand right files to amazon ergo 1.0, hash context, build prompt, run amazon ergo 1.0, parse answer, apply patch, run verifier tests, write result row, build report. test-job results prove the chain runs. fleet logs above prove job quality and cost.
 
-three tracks run amazon ergo 1.0 only. track one: amazon bedrock hello job with known right answers. track two: rented-computer smoke with mxfp4 weights. track three: coding jobs from run logs, amazon bedrock vs rented computer, identical staged files, identical prompts, verifier decides.
+measured batches, filed counts first:
 
-qualification record: 10 of 12 candidate test jobs passed gates. python jobs 4 of 4 passed. mixed jobs 4 of 4 passed. typescript jobs 2 of 4 passed. two typescript jobs failed base-fail gates. base code passed checks, so pass-after-fix proof failed. study manifest stays unfrozen pending fresh typescript jobs.
+| batch               | jobs              | turns                        | bill                  | landed                                                    |
+| ------------------- | ----------------- | ---------------------------- | --------------------- | --------------------------------------------------------- |
+| hello smoke         | 1 call            | 0.84 seconds                 | $0.0003               | call path and metering proven                             |
+| small docs job      | 6 runs, 2 per arm | 4 to 9                       | $0.0076 to $0.02 each | 6 citation passes                                         |
+| docs fleet shards   | 11 runs           | 5 per shard, one stall at 24 | $1.3567 total         | 3 finished files. whole-file stall wrote nothing          |
+| coding fleets       | 13 jobs           | 187 total                    | $0.9018 total         | 7 done, 6 blocked. blocked delivered zero files           |
+| qualification batch | 12 candidates     | offline gates                | $0                    | 10 passed: python 4 of 4, mixed 4 of 4, typescript 2 of 4 |
+
+worked row, budget settings flip the outcome: 8-way parallel shard at `maxTokens` 256 failed 7 of 8 workers, output capped, zero tool calls. same shape at 1024: one call near $0.0025 reached tool use, 8-way fleet finished in 4.3 seconds wall time.
+
+qualification record: 10 of 12 candidate test jobs passed gates. two typescript jobs failed base-fail gates. base code passed checks, so pass-after-fix proof failed. study manifest stays unfrozen pending fresh typescript jobs.
+
+planned tracks, amazon ergo 1.0 only: track one, amazon bedrock hello job with known right answers. track two, rented-computer smoke with mxfp4 weights. track three, coding jobs from run logs, amazon bedrock vs rented computer, identical staged files, identical prompts, verifier decides.
 
 ![cards ride a conveyor into a gate; one amber-edged card stops at the bar, an empty tray sits below](assets/ergo/ergo-verifier-gate-cards-1076x743.webp)
 
@@ -233,7 +258,7 @@ after the freeze._
 
 ## checks for amazon ergo 1.0 code
 
-local checks guard amazon ergo 1.0 code offline. zero aws calls live in `bin/check`.
+local checks guard amazon ergo 1.0 code offline. zero aws calls live in [`bin/check`](bin/check).
 
 ```bash
 bin/check
@@ -261,6 +286,12 @@ under the $100 ceiling. a plan, not a measured bill._
 - [rag evaluation plan](docs/rag-eval-plan.md): test-job chain, rented-computer smoke, logged-task comparison matrix.
 - [roadmap](docs/agent-toolbox-roadmap.md): amazon ergo 1.0 only scope, rental options, phase gates, cost tables.
 - [status](STATUS.md): verified results, open gaps, next steps.
+
+## the loop closes
+
+opening problem: whole-file jobs stalled 24 turns and wrote nothing. closing state: split into 220-line shards, stage exact lines, five turns per shard, three finished files. blocked jobs still spend more than finished jobs and deliver zero files, so chunking plus verifier tests guard every run. every candidate counts exactly once in the audit. full counts sit in [bedrock fleet field notes](docs/bedrock-fleet-field-notes.md). story from the top: [back to the opening](#amazon-ergo-10-measured-on-code-jobs-from-our-logs).
+
+chunk the file. stage the lines. let tests call pass.
 
 ![an index cabinet of blank cards in four tabbed rows, one card pulled forward with an amber tab](assets/ergo/ergo-source-register-cards-1076x743.webp)
 
