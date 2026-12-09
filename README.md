@@ -1,6 +1,13 @@
 # amazon ergo 1.0, measured on code jobs from our logs
 
+![a model cube waits behind a verifier gate on a workbench, tray empty](assets/ergo/ergo-model-gate-workbench-1076x638.webp)
+
+_the gate first, the bill second. every number below comes from a run
+log, and every source sits in [plans and logs](#amazon-ergo-10-plans-and-logs)._
+
 amazon ergo 1.0 read code, wrote code, ran tests, fixed bugs for us. 13 logged jobs took 187 turns and cost $0.90 in model fees. small jobs finished in 7 to 17 turns for 2 to 9 cents each. big jobs split into small chunks finished in 5 turns each. whole-file jobs stalled for 24 turns and wrote nothing. numbers below come from our run logs. links point at every log.
+
+contents: [what it is](#what-amazon-ergo-10-is) · [three jobs, logged numbers](#three-jobs-logged-numbers) · [what one job costs](#what-one-job-costs-on-amazon-bedrock) · [what a company pays](#what-a-company-pays-per-month) · [kiro cli](#run-amazon-ergo-10-in-kiro-cli) · [bedrock](#run-amazon-ergo-10-on-amazon-bedrock) · [pictures to nova](#pictures-go-to-nova-text-goes-to-amazon-ergo-10) · [rent weights](#rent-a-big-computer-for-amazon-ergo-10-weights) · [train](#train-amazon-ergo-10-budget-math) · [test jobs](#amazon-ergo-10-test-jobs-with-known-right-answers) · [checks](#checks-for-amazon-ergo-10-code) · [plans and logs](#amazon-ergo-10-plans-and-logs)
 
 ## what amazon ergo 1.0 is
 
@@ -21,6 +28,12 @@ amazon ergo 1.0 is a big computer brain for coding. amazon released amazon ergo 
 sources: [ergo model card](https://huggingface.co/Amazon-FMR/Ergo), [aws ergo page](https://aws.amazon.com/products/ergo/), [kiro model list](https://kiro.dev/docs/models/).
 
 amazon reports 74.2% on deepswe, 31.5% on frontierswe v2, 46.2% on terminal-bench 4.0. amazon measured those scores. our scores below come from our own run logs.
+
+![an empty chart: four context sizes by three evidence positions, no marks yet](assets/ergo/ergo-long-context-empty-chart-1076x743.webp)
+
+_the reading room above is the advertised maximum. how much of it helps
+on a real job is still unmeasured: four sizes, three evidence positions,
+zero plotted points._
 
 ## three jobs, logged numbers
 
@@ -49,6 +62,12 @@ worked examples from our logs:
 - stalled coding job: $0.038 to $0.1737, zero files delivered.
 
 recipe per job: name exact files in the prompt. cap turns above expected turns. set output budget high enough for thinking plus final code. run a verifier test after every save. test results decide pass or fail. agent summaries carry zero weight.
+
+![five textured lanes converge on a gate; one arrow returns to a small cube](assets/ergo/ergo-context-lanes-repair-1076x743.webp)
+
+_staged context in, verifier verdict out, failure back in as repair.
+the lanes are policies the test jobs below measure, not gains claimed
+here._
 
 output budgets that worked for amazon ergo 1.0:
 
@@ -120,6 +139,11 @@ amazon ergo 1.0 skills with a clear division of labor:
 
 hybrid fleet shape from our logs: amazon ergo 1.0 workers take one bounded text job each. nova workers judge picture jobs. one checker confirms every candidate received exactly one verdict. one shared budget caps total fleet spend.
 
+![one cube at center ringed by card stacks, tools, a gate frame, and an empty tray](assets/ergo/ergo-model-loop-stations-1076x743.webp)
+
+_one model call inside the loop. task, context, tools, verifier, and
+ledger set the turns and the bill around it._
+
 ## pictures go to nova, text goes to amazon ergo 1.0
 
 amazon ergo 1.0 reads text only. nova pro reads pictures for our pose and layout checks. composite picture sheets plus strict pass/fail choices beat single pictures plus loose choices in our tests. composite arm: 1813 tokens in, 46 tokens out, 1.84 seconds, every check passed. single-picture arm misjudged a known-good pose.
@@ -137,6 +161,12 @@ december 17 ember workshop stays meta-only for public judging. amazon ergo 1.0 s
 ## rent a big computer for amazon ergo 1.0 weights
 
 amazon published amazon ergo 1.0 weights for download. download sizes tower over typical disks. renting time on huge gpu computers bills dollars by the hour. teams pay hourly rent plus storage plus data transfer. delete endpoints and terminate instances inside the same run that starts rental. idle rented endpoints bill every hour.
+
+![one cube branches along three paths to a token tap, a tall tower, and a crate on a pallet jack](assets/ergo/ergo-one-weights-three-paths-1076x743.webp)
+
+_one weight artifact, three operating models below: token-priced managed
+inference, a managed endpoint that bills while idle, and a rented
+instance that bills until terminated._
 
 | format | repo                    |    size |
 | ------ | ----------------------- | ------: |
@@ -165,6 +195,11 @@ gpu fit candidates from weight sizes:
 
 amazon sagemaker ai fine-tuning supports amazon ergo 1.0. amazon ships an official sft lora recipe. recipe topology: 4 nodes, 32 b200 gpus, bf16 base weights, 16,384-token sequences, 2 epochs. rent runs about $524.09 per hour. $100 buys about 11 minutes. 11 minutes covers startup plus a fraction of one epoch.
 
+![four cost bars rising past an amber $100 budget line, logarithmic axis](assets/ergo/ergo-finetune-cost-timeline-1076x743.webp)
+
+_the same math as a picture, drawn in code from the recipe rates in
+this section. the budget line sits below the 30-minute bar._
+
 cheaper gains come first for most teams:
 
 1. sharper prompts naming exact files and exact deliverables.
@@ -183,7 +218,18 @@ three tracks run amazon ergo 1.0 only. track one: amazon bedrock hello job with 
 
 qualification record: 10 of 12 candidate test jobs passed gates. python jobs 4 of 4 passed. mixed jobs 4 of 4 passed. typescript jobs 2 of 4 passed. two typescript jobs failed base-fail gates. base code passed checks, so pass-after-fix proof failed. study manifest stays unfrozen pending fresh typescript jobs.
 
+![cards ride a conveyor into a gate; one amber-edged card stops at the bar, an empty tray sits below](assets/ergo/ergo-verifier-gate-cards-1076x743.webp)
+
+_the two typescript jobs above, as a picture: a verifier that already
+passes at base stops the card before any paid call can prove a fix._
+
 full test design: [rag evaluation plan](docs/rag-eval-plan.md), [study protocol](docs/ergo-study-protocol.md), [100-dollar study](docs/ergo-experiment-plan.md).
+
+![five ascending steps: card stack, tray, sealed glass case, paired slabs, curled receipt](assets/ergo/ergo-qualified-task-steps-1076x743.webp)
+
+_the qualification chain above, as five steps in order: cards, logs,
+frozen manifest, paired rows, teardown receipt. no step is skipped
+after the freeze._
 
 ## checks for amazon ergo 1.0 code
 
@@ -200,6 +246,12 @@ bin/install-hooks
 
 plans and logs below track amazon ergo 1.0 measured runs, costs, studies.
 
+![a horizontal bar split to scale: amber planned segment, reserve segment, outlined unallocated segment](assets/ergo/ergo-budget-bar-plan-1076x743.webp)
+
+_the 100-dollar study plan from the list below, to scale and drawn in
+code: $32.92 planned, $30.00 replication reserve, $37.08 unallocated
+under the $100 ceiling. a plan, not a measured bill._
+
 - [bedrock fleet field notes](docs/bedrock-fleet-field-notes.md): measured amazon ergo 1.0 behavior, token budgets, chunking wins, fleet costs, hybrid nova split.
 - [cost and usage projections](docs/cost-and-usage-projections.md): per-month company bills, rental math, training math, teardown steps.
 - [100-dollar study](docs/ergo-experiment-plan.md): $32.92 planned spend, $100 hard ceiling, seven experiments, deliverables list.
@@ -209,3 +261,11 @@ plans and logs below track amazon ergo 1.0 measured runs, costs, studies.
 - [rag evaluation plan](docs/rag-eval-plan.md): test-job chain, rented-computer smoke, logged-task comparison matrix.
 - [roadmap](docs/agent-toolbox-roadmap.md): amazon ergo 1.0 only scope, rental options, phase gates, cost tables.
 - [status](STATUS.md): verified results, open gaps, next steps.
+
+![an index cabinet of blank cards in four tabbed rows, one card pulled forward with an amber tab](assets/ergo/ergo-source-register-cards-1076x743.webp)
+
+_the register shape behind the list above: every measured claim in this
+readme traces to a log or a plan in it, or stays flagged unverified.
+figures in `assets/ergo/`: wordless plates and code-drawn data charts,
+finished to one card edge so each reads the same on light and dark
+surfaces, charted and scored in the blog-image-pipeline proof folder._
