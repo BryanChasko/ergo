@@ -13,7 +13,7 @@ this repo owns ergo-specific evidence: what the model does, how application-orch
 there is one hosted baseline and two open-weight hosting candidates:
 
 - hosted baseline: amazon bedrock with an inference profile.
-- managed open-weight candidate: a sagemaker ai real-time endpoint with the large model inference container and vllm.
+- managed open-weight candidate: a sagemaker ai live endpoint with the large model inference container and vllm.
 - self-managed open-weight candidate: ec2 with vllm or sglang.
 
 bedrock custom model import is not viable for the 626 gb mxfp4 artifact under the current 200 gb text-model limit. open weights are the priority; self-hosting is one option, not the goal.
@@ -94,13 +94,13 @@ exit gate: the fixture suite produces result rows and a report on bedrock, with 
 
 open weights are the priority. self-hosting is one option, not the goal.
 
-| option                                   | operations model                                            | current fit for ergo                                                                                      | role                                |
-| ---------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| bedrock custom model import              | managed import and inference                                | no. the text-model limit is 200 gb, mxfp4 is 626 gb, and the architecture is not listed                   | ruled out for the current artifacts |
-| bedrock marketplace                      | catalog with deployment to a sagemaker endpoint             | ergo is not in the current compatibility table                                                            | not a current path                  |
-| sagemaker ai real-time endpoint with lmi | managed infrastructure, customer-managed model and endpoint | candidate. us-west-2 lists `ml.p5en.48xlarge` hosting at $72.795/hr; ergo container support is unverified | first open-weight smoke             |
-| ec2 with vllm or sglang                  | self-managed host and endpoint                              | candidate. `p5e.48xlarge` is $63.296/hr in us-west-2; sizing is unverified                                | fallback and control baseline       |
-| lambda or agentcore runtime              | serverless or agent runtime                                 | not a model-weight hosting path for this artifact                                                         | not used for open-weight hosting    |
+| option                              | operations model                                            | current fit for ergo                                                                                      | role                                |
+| ----------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| bedrock custom model import         | managed import and inference                                | no. the text-model limit is 200 gb, mxfp4 is 626 gb, and the architecture is not listed                   | ruled out for the current artifacts |
+| bedrock marketplace                 | catalog with deployment to a sagemaker endpoint             | ergo is not in the current compatibility table                                                            | not a current path                  |
+| sagemaker ai live endpoint with lmi | managed infrastructure, customer-managed model and endpoint | candidate. us-west-2 lists `ml.p5en.48xlarge` hosting at $72.795/hr; ergo container support is unverified | first open-weight smoke             |
+| ec2 with vllm or sglang             | self-managed host and endpoint                              | candidate. `p5e.48xlarge` is $63.296/hr in us-west-2; sizing is unverified                                | fallback and control baseline       |
+| lambda or agentcore runtime         | serverless or agent runtime                                 | not a model-weight hosting path for this artifact                                                         | not used for open-weight hosting    |
 
 the first open-weight milestone is a managed-endpoint smoke, not a hand-built host. preflight sagemaker ai first with `ml.p5en.48xlarge`. the us-west-2 sagemaker offer file lists that hosting product and does not list `ml.p5e.48xlarge` hosting. if quota, container support, or instance fit blocks the managed path, use a bounded ec2 smoke on `p5e.48xlarge`. plan both, execute one at a time behind an explicit budget.
 
@@ -109,7 +109,7 @@ for either path:
 1. use `Amazon-FMR/Ergo` mxfp4.
 2. run the same fixtures with the same context hashes as bedrock.
 3. record hosting option, startup seconds, instance type, gpu count, precision, memory headroom, throughput, concurrency, hourly cost, and verifier output.
-4. delete the sagemaker endpoint and endpoint configuration, or terminate the ec2 instance, in the same run, including on failure. a real-time endpoint bills while `InService` even when idle. do not leave one running between evaluation runs.
+4. delete the sagemaker endpoint and endpoint configuration, or terminate the ec2 instance, in the same run, including on failure. a live endpoint bills while `InService` even when idle. do not leave one running between evaluation runs.
 
 for recurring sporadic runs, preflight asynchronous inference with scale-to-zero. serverless inference is not a candidate: it has a 6 gb memory limit and no gpu support. sources: [asynchronous inference](https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html) and [serverless inference](https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html).
 
@@ -181,7 +181,7 @@ the local computer used for this project has a 12 gb radeon rx 6700 xt, 62 gib r
 
 use private subnets, ssm access, no public ingress, and tag-scoped start and stop. the inference host serves ergo only. orchestration and verification stay elsewhere.
 
-sagemaker ai real-time endpoints use the same gpu instance families. the difference is managed host operations, not gpu fit or model support. they bill while `InService`, so the smoke deletes the endpoint and configuration in the same run.
+sagemaker ai live endpoints use the same gpu instance families. the difference is managed host operations, not gpu fit or model support. they bill while `InService`, so the smoke deletes the endpoint and configuration in the same run.
 
 aws instance memory figures come from the [p5](https://aws.amazon.com/ec2/instance-types/p5/) and [p6](https://aws.amazon.com/ec2/instance-types/p6/) instance pages. they are weight-fit candidates, not validated ergo recipes.
 
@@ -271,11 +271,11 @@ exit gate: the hosted fixture contract completes, result rows reconcile, no prot
 
 ### phase 3: open-weight hosting smoke
 
-- preflight a sagemaker ai real-time endpoint with lmi and vllm on `ml.p5en.48xlarge` first. fall back to ec2 `p5e.48xlarge` with vllm or sglang if quota, container support, or instance fit blocks the managed path.
+- preflight a sagemaker ai live endpoint with lmi and vllm on `ml.p5en.48xlarge` first. fall back to ec2 `p5e.48xlarge` with vllm or sglang if quota, container support, or instance fit blocks the managed path.
 - serve `Amazon-FMR/Ergo` mxfp4.
 - run the same fixtures with the same context hashes as bedrock.
 - record hosting option, startup seconds, instance type, gpu count, precision, memory headroom, throughput, concurrency, hourly cost, and verifier output.
-- delete the sagemaker endpoint and endpoint configuration, or terminate the ec2 instance, in the same run. a real-time endpoint bills while `InService` even when idle.
+- delete the sagemaker endpoint and endpoint configuration, or terminate the ec2 instance, in the same run. a live endpoint bills while `InService` even when idle.
 
 exit gate: one open-weight hosting path completes the fixture contract or is explicitly blocked with the failing command. the report compares serving metrics with bedrock and records why the other path was not run.
 

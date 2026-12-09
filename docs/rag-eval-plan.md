@@ -16,7 +16,7 @@ this is the controlled evaluation sub-plan of [agent-toolbox-roadmap.md](agent-t
 
 1. amazon ergo is the only model under evaluation. the serving paths are bedrock, a sagemaker ai endpoint, and a self-managed ec2 endpoint.
 2. prove the pipeline on fixture tasks before using working repositories.
-3. use bedrock for the hosted hello world. make open weights the first milestone after it: preflight a sagemaker ai real-time endpoint with lmi and vllm, then fall back to a bounded ec2 smoke if the managed path is blocked.
+3. use bedrock for the hosted hello world. make open weights the first milestone after it: preflight a sagemaker ai live endpoint with lmi and vllm, then fall back to a bounded ec2 smoke if the managed path is blocked.
 4. keep retrieval outside the model. the bedrock model card lists knowledge bases as unsupported, so the critical path must not depend on `RetrieveAndGenerate` with ergo.
 5. start with static, deterministic retrieval. retrieve once per task, save the exact context, and give the same bytes to both serving paths. add agentic search only after the static result is understood.
 6. separate controlled generation from agentic tool use. the first matrices measure model plus context with one response per task.
@@ -280,14 +280,14 @@ fixtures prove the pipeline contract, not model quality or retrieval lift.
 
 ### phase 3: open-weight hosting smoke
 
-| factor      | values                                                                                           |
-| ----------- | ------------------------------------------------------------------------------------------------ |
-| tasks       | the same fixtures and context hashes as phase 2                                                  |
-| model       | `Amazon-FMR/Ergo` mxfp4                                                                          |
-| hosting     | sagemaker ai real-time endpoint with lmi and vllm first; ec2 with vllm or sglang as the fallback |
-| instance    | sagemaker `ml.p5en.48xlarge`; ec2 `p5e.48xlarge`; both subject to preflight and quota            |
-| repetitions | 1                                                                                                |
-| rows        | one per fixture and context arm, plus startup and serving metrics                                |
+| factor      | values                                                                                      |
+| ----------- | ------------------------------------------------------------------------------------------- |
+| tasks       | the same fixtures and context hashes as phase 2                                             |
+| model       | `Amazon-FMR/Ergo` mxfp4                                                                     |
+| hosting     | sagemaker ai live endpoint with lmi and vllm first; ec2 with vllm or sglang as the fallback |
+| instance    | sagemaker `ml.p5en.48xlarge`; ec2 `p5e.48xlarge`; both subject to preflight and quota       |
+| repetitions | 1                                                                                           |
+| rows        | one per fixture and context arm, plus startup and serving metrics                           |
 
 preflight the sagemaker path first. if quota, container support, or instance fit blocks it, use the ec2 path through `ops/run-gpu`. plan both, execute one at a time behind an explicit budget. delete the endpoint and endpoint configuration, or terminate the instance, in the same run. a capacity or support failure blocks that path and does not trigger a different model.
 
@@ -362,7 +362,7 @@ reports show paired per-task outcomes and exact counts. small task sets are pilo
 - `bin/check` runs offline with mocked clients only.
 - `rag run` is dry-run by default. `--execute` is required for any model or aws call.
 - the driver stops before a call that would exceed `--max-cost-usd`, default 10 dollars for the hosted pilot.
-- the open-weight smoke has a separate explicit gpu budget. a sagemaker real-time endpoint bills while `InService` even when idle, so the smoke deletes the endpoint and endpoint configuration in the same run. ec2 instances are terminated in the same run. no endpoint is left running between evaluation runs.
+- the open-weight smoke has a separate explicit gpu budget. a sagemaker live endpoint bills while `InService` even when idle, so the smoke deletes the endpoint and endpoint configuration in the same run. ec2 instances are terminated in the same run. no endpoint is left running between evaluation runs.
 - every bedrock call sets `maxTokens=8192`.
 - the bedrock preflight uses the literal profile and region:
 
@@ -467,11 +467,11 @@ exit gate: offline tests pass, the hosted fixture contract completes, result row
 ### phase 3: open-weight hosting smoke
 
 - add the sagemaker and ec2 endpoint configs and serving metrics.
-- preflight a sagemaker ai real-time endpoint with lmi and vllm on `ml.p5en.48xlarge` first. fall back to ec2 `p5e.48xlarge` with vllm or sglang through `ops/run-gpu` if quota, container support, or instance fit blocks the managed path.
+- preflight a sagemaker ai live endpoint with lmi and vllm on `ml.p5en.48xlarge` first. fall back to ec2 `p5e.48xlarge` with vllm or sglang through `ops/run-gpu` if quota, container support, or instance fit blocks the managed path.
 - serve `Amazon-FMR/Ergo` mxfp4.
 - run the same fixtures with the same context hashes as bedrock.
 - record hosting option, startup seconds, instance type, gpu count, precision, memory headroom, throughput, concurrency, hourly cost, and verifier output.
-- delete the sagemaker endpoint and endpoint configuration, or terminate the ec2 instance, in the same run. a real-time endpoint bills while `InService` even when idle.
+- delete the sagemaker endpoint and endpoint configuration, or terminate the ec2 instance, in the same run. a live endpoint bills while `InService` even when idle.
 
 exit gate: one open-weight hosting path completes the fixture contract or is explicitly blocked with the failing command. the report compares serving metrics with bedrock and records why the other path was not run.
 
