@@ -1,5 +1,9 @@
 # status
 
+## 2026-12-09 readme figures
+
+- the readme is illustrated top to bottom with the ten finished ergo figures from the blog-image-pipeline proof set (assets/ergo/): hero gate at the title, long-context chart at the facts, context lanes at the per-job recipe, loop stations at the fleet split, three hosting paths at weights rental, fine-tuning cost timeline at training math, verifier gate and five steps at the qualification record, budget bar and source register at plans and logs. insertion only: every measured line, table, and link from the prior readme stands verbatim. figures follow the pipeline standards (wordless plates, code-drawn data charts, one card edge for light and dark surfaces), charted and scored in blog-image-pipeline proof/ergo/ (pr 76). the ergo-wt-readme worktree was removed and local branch agent/20261209-ergo-readme pruned before merge; the remote branch stays for the owner prune lane.
+
 ## 2026-12-05 bedrock fleet notes
 
 - added [bedrock ergo fleet field notes](docs/bedrock-fleet-field-notes.md) with measured bedrock behavior and costs: text only on `us.amazon.ergo-1.0` and `global.amazon.ergo-1.0`, image blocks rejected, temperature rejected, forced tool use works, tool calls need `maxTokens` at or above 1024, long code needs 16384 to 32768, sharded audits finish in 5 turns where whole file tasks hit the cap with no output.
