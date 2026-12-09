@@ -1,6 +1,6 @@
-# amazon ergo 1.0, measured on real code jobs
+# amazon ergo 1.0, measured on code jobs from our logs
 
-amazon ergo 1.0 read code, wrote code, ran tests, fixed bugs for us. 13 real jobs took 187 turns and cost $0.90 in model fees. small jobs finished in 7 to 17 turns for 2 to 9 cents each. big jobs split into small chunks finished in 5 turns each. whole-file jobs stalled for 24 turns and wrote nothing. numbers below come from our run logs. links point at every log.
+amazon ergo 1.0 read code, wrote code, ran tests, fixed bugs for us. 13 logged jobs took 187 turns and cost $0.90 in model fees. small jobs finished in 7 to 17 turns for 2 to 9 cents each. big jobs split into small chunks finished in 5 turns each. whole-file jobs stalled for 24 turns and wrote nothing. numbers below come from our run logs. links point at every log.
 
 ## what amazon ergo 1.0 is
 
@@ -22,7 +22,7 @@ sources: [ergo model card](https://huggingface.co/Amazon-FMR/Ergo), [aws ergo pa
 
 amazon reports 74.2% on deepswe, 31.5% on frontierswe v2, 46.2% on terminal-bench 4.0. amazon measured those scores. our scores below come from our own run logs.
 
-## three jobs, real numbers
+## three jobs, logged numbers
 
 amazon ergo 1.0 finished small code jobs for pennies. one small docs job took 4 to 5 turns out of the box, cost $0.0076 to $0.0103, passed every check. tailored prompts took 6 to 7 turns, cost $0.0083 to $0.0095, passed every check. six runs, six passes.
 
@@ -48,7 +48,7 @@ worked examples from our logs:
 - finished coding job: $0.0195 to $0.0925.
 - stalled coding job: $0.038 to $0.1737, zero files delivered.
 
-recipe per job: name exact files in the prompt. cap turns above expected turns. set output budget high enough for thinking plus final code. run a real test after every save. test results decide pass or fail. agent summaries carry zero weight.
+recipe per job: name exact files in the prompt. cap turns above expected turns. set output budget high enough for thinking plus final code. run a verifier test after every save. test results decide pass or fail. agent summaries carry zero weight.
 
 output budgets that worked for amazon ergo 1.0:
 
@@ -136,7 +136,7 @@ december 17 ember workshop stays meta-only for public judging. amazon ergo 1.0 s
 
 ## rent a big computer for amazon ergo 1.0 weights
 
-amazon published amazon ergo 1.0 weights for download. download sizes tower over typical disks. renting time on huge gpu computers runs real money by the hour. teams pay hourly rent plus storage plus data transfer. delete endpoints and terminate instances inside the same run that starts rental. idle rented endpoints bill every hour.
+amazon published amazon ergo 1.0 weights for download. download sizes tower over typical disks. renting time on huge gpu computers bills dollars by the hour. teams pay hourly rent plus storage plus data transfer. delete endpoints and terminate instances inside the same run that starts rental. idle rented endpoints bill every hour.
 
 | format | repo                    |    size |
 | ------ | ----------------------- | ------: |
@@ -161,7 +161,7 @@ gpu fit candidates from weight sizes:
 | mxfp8 serving             | `p6-b200.48xlarge`, 8x blackwell, 1,432 gb |
 | bf16 serving              | p6e-gb200 ultraserver or multi-node layout |
 
-## train amazon ergo 1.0, budget reality
+## train amazon ergo 1.0, budget math
 
 amazon sagemaker ai fine-tuning supports amazon ergo 1.0. amazon ships an official sft lora recipe. recipe topology: 4 nodes, 32 b200 gpus, bf16 base weights, 16,384-token sequences, 2 epochs. rent runs about $524.09 per hour. $100 buys about 11 minutes. 11 minutes covers startup plus a fraction of one epoch.
 
@@ -179,7 +179,7 @@ serverless fine-tuning for amazon ergo 1.0 carries zero confirmation today. serv
 
 test jobs with known right answers check amazon ergo 1.0 end to end. chain: build folder of files, hand right files to amazon ergo 1.0, hash context, build prompt, run amazon ergo 1.0, parse answer, apply patch, run verifier tests, write result row, build report. test-job results prove the chain runs. fleet logs above prove job quality and cost.
 
-three tracks run amazon ergo 1.0 only. track one: amazon bedrock hello job with known right answers. track two: rented-computer smoke with mxfp4 weights. track three: real coding jobs, amazon bedrock vs rented computer, identical staged files, identical prompts, verifier decides.
+three tracks run amazon ergo 1.0 only. track one: amazon bedrock hello job with known right answers. track two: rented-computer smoke with mxfp4 weights. track three: coding jobs from run logs, amazon bedrock vs rented computer, identical staged files, identical prompts, verifier decides.
 
 qualification record: 10 of 12 candidate test jobs passed gates. python jobs 4 of 4 passed. mixed jobs 4 of 4 passed. typescript jobs 2 of 4 passed. two typescript jobs failed base-fail gates. base code passed checks, so pass-after-fix proof failed. study manifest stays unfrozen pending fresh typescript jobs.
 
@@ -206,6 +206,6 @@ plans and logs below track amazon ergo 1.0 measured runs, costs, studies.
 - [study protocol](docs/ergo-study-protocol.md): 12 task qualification gates, paired comparisons, artifact schemas, chart pipeline.
 - [dispatch plan](docs/ergo-dispatch-plan.md): agent ownership, parallel qualification, live-run control, review gates.
 - [blog plan](docs/ergo-blog-plan.md): claim-led outline, voice rules, visual todo per header.
-- [rag evaluation plan](docs/rag-eval-plan.md): test-job chain, rented-computer smoke, real-task comparison matrix.
+- [rag evaluation plan](docs/rag-eval-plan.md): test-job chain, rented-computer smoke, logged-task comparison matrix.
 - [roadmap](docs/agent-toolbox-roadmap.md): amazon ergo 1.0 only scope, rental options, phase gates, cost tables.
 - [status](STATUS.md): verified results, open gaps, next steps.

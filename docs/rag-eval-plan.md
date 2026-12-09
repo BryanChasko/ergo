@@ -15,7 +15,7 @@ this is the controlled evaluation sub-plan of [agent-toolbox-roadmap.md](agent-t
 ## decisions
 
 1. amazon ergo is the only model under evaluation. the serving paths are bedrock, a sagemaker ai endpoint, and a self-managed ec2 endpoint.
-2. prove the pipeline on fixture tasks before using real repositories.
+2. prove the pipeline on fixture tasks before using working repositories.
 3. use bedrock for the hosted hello world. make open weights the first milestone after it: preflight a sagemaker ai real-time endpoint with lmi and vllm, then fall back to a bounded ec2 smoke if the managed path is blocked.
 4. keep retrieval outside the model. the bedrock model card lists knowledge bases as unsupported, so the critical path must not depend on `RetrieveAndGenerate` with ergo.
 5. start with static, deterministic retrieval. retrieve once per task, save the exact context, and give the same bytes to both serving paths. add agentic search only after the static result is understood.
@@ -293,11 +293,11 @@ preflight the sagemaker path first. if quota, container support, or instance fit
 
 for recurring sporadic runs, preflight asynchronous inference with scale-to-zero. serverless inference is not a candidate: it has a 6 gb memory limit and no gpu support. sources: [asynchronous inference](https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html) and [serverless inference](https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html).
 
-### phase 4: real-task controlled generation
+### phase 4: logged-task controlled generation
 
 | factor      | values                                                        |
 | ----------- | ------------------------------------------------------------- |
-| tasks       | this repository's pinned real-task set                        |
+| tasks       | this repository's pinned logged-task set                      |
 | context     | none, lexical, vector, random                                 |
 | models      | bedrock ergo and the selected open-weight endpoint            |
 | repetitions | 3 per task, context arm, and serving path                     |
@@ -314,7 +314,7 @@ run only after the controlled result and a separate agent-runtime gate.
 - record tool calls, turns, repair rounds, wall time, and verifier output.
 - do not add provider or context hooks to another project's harness.
 
-this phase measures the real agent loop. phases 2 through 4 do not.
+this phase measures the logged agent loop. phases 2 through 4 do not.
 
 ## scoring
 
@@ -475,9 +475,9 @@ exit gate: offline tests pass, the hosted fixture contract completes, result row
 
 exit gate: one open-weight hosting path completes the fixture contract or is explicitly blocked with the failing command. the report compares serving metrics with bedrock and records why the other path was not run.
 
-### phase 4: real-task controlled matrix
+### phase 4: logged-task controlled matrix
 
-- add real tasks with pinned snapshots and verifiers. do not depend on another project's harness.
+- add logged tasks with pinned snapshots and verifiers. do not depend on another project's harness.
 - run bedrock and the selected open-weight arms on the same context artifacts.
 - write one result row per attempt, including blocked and failed rows.
 - generate a report with paired outcomes and cost per passed task.
