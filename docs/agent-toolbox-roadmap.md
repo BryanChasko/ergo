@@ -64,12 +64,12 @@ the agent surface, model endpoint, retrieval store, and verifier are separate ch
 
 ## path a: fixtures and evidence
 
-prove the pipeline on fixture tasks before using real repositories.
+prove the pipeline on fixture tasks before using working repositories.
 
 - a fixture task is tiny, lives in this repository, and has a seed that fails, a reference that passes, a verifier, and protected paths.
 - fixtures test plumbing: corpus, retrieval, context hashes, prompt construction, output parsing, patch application, verification, result rows, and reports.
 - a fixture result is not evidence of model quality or retrieval lift.
-- after the fixture gate passes, use real tasks with pinned repository snapshots, prompts, verifiers, protected paths, and source references.
+- after the fixture gate passes, use logged tasks with pinned repository snapshots, prompts, verifiers, protected paths, and source references.
 - split development and held-out tasks by pull request and time. never tune on the held-out set.
 - record endpoint, precision, context hash, sampling, tool calls, latency, tokens, cost, and verifier output.
 - keep a no-context arm, a relevant-context arm, and a length-matched random-context control.
@@ -237,7 +237,7 @@ sagemaker training jobs bill until completion or stop. use `StopTrainingJob` on 
 | ----------------------- | ------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
 | hosted fixture baseline | phase 2 | run fixtures on bedrock with `us.amazon.ergo-1.0`                                                        | the pipeline works with ergo               |
 | open-weight smoke       | phase 3 | preflight a sagemaker ai endpoint with lmi and vllm, fall back to ec2, run the same fixtures, and delete | the weights can be served and at what cost |
-| real-task comparison    | phase 4 | run the same tasks and context hashes on bedrock and the selected open-weight endpoint                   | quality, latency, and cost by serving path |
+| logged-task comparison  | phase 4 | run the same tasks and context hashes on bedrock and the selected open-weight endpoint                   | quality, latency, and cost by serving path |
 | sustained hosting       | phase 6 | keep an open-weight endpoint only if residency, sustained economics, or customization justifies it       | a measured reason to operate the endpoint  |
 
 current position: no amazon ergo weights have been downloaded or served. bedrock access and sagemaker instance fit are unverified. phase 2 is the hosted hello world. phase 3 is the first open-weight milestone. self-hosting is a fallback, not the default.
@@ -265,7 +265,7 @@ exit gate: `bin/check` exits 0, every fixture seed fails and every reference pas
 - add the bedrock client, config loader, retry policy, usage accounting, cost guard, and dry run.
 - run the fixture suite on `us.amazon.ergo-1.0` after preflight and an explicit budget.
 - save result rows and a report.
-- keep fixture rows separate from real-task evidence.
+- keep fixture rows separate from logged-task evidence.
 
 exit gate: the hosted fixture contract completes, result rows reconcile, no protected files change, and `bin/check` still makes no live calls.
 
@@ -279,9 +279,9 @@ exit gate: the hosted fixture contract completes, result rows reconcile, no prot
 
 exit gate: one open-weight hosting path completes the fixture contract or is explicitly blocked with the failing command. the report compares serving metrics with bedrock and records why the other path was not run.
 
-### phase 4: real-task controlled evaluation
+### phase 4: logged-task controlled evaluation
 
-- add real tasks with pinned snapshots and verifiers. do not depend on another project's harness.
+- add logged tasks with pinned snapshots and verifiers. do not depend on another project's harness.
 - run no-context, lexical, vector, and random arms on bedrock and the selected open-weight endpoint.
 - use three repetitions after the fixture and smoke gates pass.
 - write one result row per attempt, including blocked and failed rows.

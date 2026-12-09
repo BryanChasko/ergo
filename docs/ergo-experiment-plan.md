@@ -76,7 +76,7 @@ sources: [recipe](https://github.com/aws/sagemaker-hyperpod-recipes/blob/main/hy
 
 the [serverless sequence-length table](https://docs.aws.amazon.com/sagemaker/latest/dg/customizing-models-sequence-lengths.html) does not list ergo. serverless customization is therefore unverified for ergo, even though the product page advertises sagemaker customization. do not assume token-priced serverless training until the console or api confirms it.
 
-### customization budget reality
+### customization budget math
 
 the official topology costs `4 * $131.02272 = $524.09` per hour at the us-west-2 training rate. a 100-dollar budget buys about 11.4 minutes, before storage and data transfer. that is not a useful fine-tune and may not cover startup and one complete step.
 
@@ -149,7 +149,7 @@ question: do the selected context and retry policies generalize?
 - run the selected policy once on 6 held-out tasks with three repetitions.
 - compare against the no-context baseline on the same tasks.
 
-output: a held-out result that separates a real improvement from prompt tuning on the development set.
+output: a held-out result that separates a held-out improvement from prompt tuning on the development set.
 
 ### 6. team policy simulation
 

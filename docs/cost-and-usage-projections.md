@@ -136,7 +136,7 @@ there is no typical ergo training time yet. the 4-hour and 24-hour rows are bill
 | continued pretraining      | broad weights  | days to weeks, plus data preparation | low confidence for ergo                                      |
 | pretraining from scratch   | everything     | weeks to months on a large cluster   | high confidence that this is out of scope                    |
 
-the 626 gb mxfp4 artifact is an inference format. training would need a supported higher-precision path, gradient memory, optimizer state, activations, and checkpoints. the 55b active parameters reduce compute per token compared with a dense 1.1t model, but all experts still need memory and communication. a single-node or 4-hour full fine-tune is not a realistic assumption.
+the 626 gb mxfp4 artifact is an inference format. training would need a supported higher-precision path, gradient memory, optimizer state, activations, and checkpoints. the 55b active parameters reduce compute per token compared with a dense 1.1t model, but all experts still need memory and communication. a single-node or 4-hour full fine-tune is not a sound assumption.
 
 ## procedure
 
