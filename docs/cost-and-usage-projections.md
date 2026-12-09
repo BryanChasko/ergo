@@ -83,7 +83,7 @@ one-time costs are task qualification, prompt work, retrieval setup, and content
 
 ## hosting projection
 
-open-weight hosting is separate from bedrock. the managed-first candidate is a sagemaker ai real-time endpoint with lmi and vllm on `ml.p5en.48xlarge`. the fallback is ec2 `p5e.48xlarge` with vllm or sglang.
+open-weight hosting is separate from bedrock. the managed-first candidate is a sagemaker ai live endpoint with lmi and vllm on `ml.p5en.48xlarge`. the fallback is ec2 `p5e.48xlarge` with vllm or sglang.
 
 | path      | instance           | usd/hour | 1 hour | 2 hours | 4 hours |
 | --------- | ------------------ | -------: | -----: | ------: | ------: |
@@ -93,7 +93,7 @@ open-weight hosting is separate from bedrock. the managed-first candidate is a s
 
 rates come from the public [ec2 price map](https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/US%20West%20%28Oregon%29/Linux/index.json) and [sagemaker us-west-2 offer file](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/current/us-west-2/index.json). the sagemaker offer file lists `ml.p5en.48xlarge` hosting and does not list `ml.p5e.48xlarge` hosting or a p6-b200 hosting rate. confirm the account and region rate in the [aws pricing calculator](https://calculator.aws/) before execution.
 
-a real-time endpoint bills while `InService`, even when idle. the smoke deletes the endpoint and endpoint configuration in the same run. no endpoint is left running between evaluation runs.
+a live endpoint bills while `InService`, even when idle. the smoke deletes the endpoint and endpoint configuration in the same run. no endpoint is left running between evaluation runs.
 
 ## training projection
 
