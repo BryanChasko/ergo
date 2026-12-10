@@ -3,18 +3,22 @@
 .hair{stroke:#3a4656;stroke-width:1}
 .loop{stroke:#e9e6dc;stroke-width:2;fill:none}
 .rig{stroke:#949eaa;stroke-width:2;fill:none}
-@media (prefers-color-scheme:light){.hair{stroke:#3a4656}.loop{stroke:#171d25}.rig{stroke:#3a4656}}
+.joint{fill:#171d25;stroke:#e9e6dc;stroke-width:2}
+.tip{fill:#ff9900}
+.tick3{stroke:#66707e;stroke-width:2}
+.arrow{stroke:#ff9900;stroke-width:2}
+@media (prefers-color-scheme:light){.hair{stroke:#3a4656}.loop{stroke:#171d25}.rig{stroke:#3a4656}.joint{fill:#fff;stroke:#171d25}.tip{fill:#b25e00}.tick3{stroke:#3a4656}.arrow{stroke:#b25e00}}
 </style>
 <line class="hair" x1="0" y1="24" x2="1076" y2="24"/>
 <path class="loop" d="M400 30 A12 12 0 1 1 412 34"/>
-<path d="M412 34 l-2 -8 M412 34 l-8 -1" stroke="#ff9900" stroke-width="2"/>
-<g stroke="#66707e" stroke-width="2">
+<path class="arrow" d="M412 34 l-2 -8 M412 34 l-8 -1"/>
+<g class="tick3">
 <line x1="392" y1="16" x2="396" y2="21"/>
 <line x1="384" y1="26" x2="390" y2="27"/>
 <line x1="388" y1="37" x2="393" y2="34"/>
 </g>
 <polyline class="rig" points="620,32 660,16 700,28 740,12"/>
-<circle cx="660" cy="16" r="4" fill="#171d25" stroke="#e9e6dc" stroke-width="2"/>
-<circle cx="700" cy="28" r="4" fill="#171d25" stroke="#e9e6dc" stroke-width="2"/>
-<circle cx="740" cy="12" r="3" fill="#ff9900"/>
+<circle cx="660" cy="16" r="4" class="joint"/>
+<circle cx="700" cy="28" r="4" class="joint"/>
+<circle cx="740" cy="12" r="3" class="tip"/>
 </svg>
