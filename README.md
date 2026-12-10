@@ -1,5 +1,7 @@
 # amazon ergo 1.0: a trillion-parameter coder on amazon bedrock, cents per job
 
+![13 jobs, 187 turns, $0.90 in model fees; 7 of 13 jobs finished](assets/charts/hero-stats.png)
+
 amazon frontier model research built amazon ergo 1.0 at trillion scale: 1.1 trillion parameters, 55 billion working per word across 256 experts, reading room of 1,048,576 tokens. amazon ergo 1.0 writes features, refactors with tests, fixes bugs, generates tests, reviews code, and reads whole repos, traces, logs, and json as text. nova pro judges pictures. titan embeddings rank retrieval text. amazon ergo 1.0 read code, wrote code, ran tests, fixed bugs for us: 13 logged jobs took 187 turns and cost $0.90 in model fees. small jobs finished in 7 to 17 turns for 2 to 9 cents each. whole-file jobs stalled for 24 turns and wrote nothing, shards finished in 5 turns each. numbers below come from our run logs. links point at every log.
 
 contents: [one-line fit](#amazon-ergo-10-fits-in-one-line-11-trillion-parameters-text-only) · [three logged jobs](#three-logged-jobs-pennies-spent-stalls-counted-zero-files-from-blocked-runs) · [finished job cents](#finished-coding-job-2-to-9-cents-on-amazon-bedrock) · [company bill](#company-bill-532-a-month-light-1052-heavy-zero-idle-fees) · [kiro cli](#run-amazon-ergo-10-in-kiro-cli) · [bedrock](#run-amazon-ergo-10-on-amazon-bedrock) · [pictures to nova](#pictures-go-to-nova-text-goes-to-amazon-ergo-10) · [rent gpus](#renting-8-h200-gpus-bills-6330-an-hour) · [training math](#training-amazon-ergo-10-524-an-hour-100-buys-11-minutes) · [known-answer batches](#known-answer-batches-10-of-12-tasks-passed-gates) · [checks](#bincheck-guards-amazon-ergo-10-code-offline) · [plans and logs](#plans-and-logs-behind-every-number-above) · [the loop closes](#the-loop-closes)
@@ -40,7 +42,7 @@ amazon ergo 1.0 ran 13 coding jobs in fleets. 7 jobs finished. 6 jobs stalled. f
 
 ![turn ranges per job shape: small docs jobs at 4 to 7 turns, finished fleets at 7 to 17, stalled fleets at 14 to 24, one whole readme at 24 with zero words](assets/charts/jobs-turns.png)
 
-_turns and cost per job from the paragraphs above. drawn in code by `scripts/readme_charts.py` from the same log rows. full logs: [bedrock fleet field notes](docs/bedrock-fleet-field-notes.md), [status](STATUS.md). _turns and cost per job shape, from the paragraphs above, drawn in code by `scripts/readme_charts.py`._
+_turns and cost per job shape from the paragraphs above. full logs: [bedrock fleet field notes](docs/bedrock-fleet-field-notes.md), [status](STATUS.md)._
 
 ## finished coding job: 2 to 9 cents on amazon bedrock
 
@@ -79,7 +81,7 @@ amazon ergo 1.0 on amazon bedrock bills per use. idle time bills zero dollars. c
 
 ![monthly bill bars: light $5.32, active $42.11, heavy fleet $268.62, stress fleet $1,052.70](assets/charts/monthly-bill.png)
 
-_monthly bills from the table above: 22 workdays, thinking counted as output, zero idle fees. projections at us prices, not invoices._
+_monthly bills from the table above. projections, not invoices._
 
 global prices run about 9% lower. projections, zero idle fees, zero rented computers. full math: [cost and usage projections](docs/cost-and-usage-projections.md).
 
@@ -131,6 +133,8 @@ amazon ergo 1.0 skills with a clear division of labor:
 - nova models on amazon bedrock judge pictures, poses, layouts, screenshots.
 - local tests and checkers pass or fail every code job.
 - humans approve every merge.
+
+![fleet diagram: amazon ergo 1.0 takes code, tests, docs, and plans; nova takes pictures, poses, and layouts; both feed verifier tests that pass or fail; humans approve every merge; one shared budget caps total fleet spend](assets/charts/fleet-split.png)
 
 amazon ergo 1.0 fleets run cookbook shape. lead agent makes once-decisions. workers repeat one bounded job each. pattern adapted from meta cookbook recipe [organize a photo library with parallel subagents](https://dev.meta.ai/docs/cookbook/organize-photos-with-subagents).
 
@@ -190,7 +194,7 @@ amazon published amazon ergo 1.0 weights for download. download sizes tower over
 
 ![hourly rent bars: sagemaker $72.80 and ec2 $63.30 per hour, two-hour smokes $145.59 and $126.59](assets/charts/rental-hourly.png)
 
-_hourly rent and two-hour smoke totals from the table above, us-west-2 price lists. storage, transfer, and token fees extra._
+_hourly rent and two-hour totals from the table above._
 
 rental tables above carry planning math from price lists. two-hour rental smoke, planning math: $145.59 on sagemaker ai, $126.59 on ec2, plus storage, transfer, token fees. model card documents vllm serving with `vllm serve "Amazon-FMR/Ergo"` and sglang serving with `python3 -m sglang.launch_server --model-path "Amazon-FMR/Ergo"`. amazon bedrock results above carry our measured record.
 
@@ -277,4 +281,4 @@ opening problem: whole-file jobs stalled 24 turns and wrote nothing. closing sta
 
 chunk the file. stage the lines. let tests call pass.
 
-_every chart in this readme is drawn in code from the tables and log rows beside it (`scripts/readme_charts.py`, plus the three study charts in `assets/ergo/` from the blog-image-pipeline proof set). no decorative images._
+_every visual in this readme is drawn in code from the tables and log rows beside it (`scripts/readme_charts.py`, plus the three study charts in `assets/ergo/` from the blog-image-pipeline proof set)._
