@@ -3,7 +3,7 @@
 usage: python3 scripts/export_public.py <output-dir>
 
 the working repo keeps complete local logs. the public copy keeps the call and
-task rows behind published numbers, with prompts, tool transcripts, worktree
+task rows behind published numbers, without task prompts, tool transcripts, worktree
 paths, and project-specific artifacts removed. it has no git history, so old
 private commits cannot leak through a visibility change.
 """
@@ -182,7 +182,7 @@ def main() -> int:
         "# status\n\n## 2026-12-10 public export\n\n"
         "- one-commit public copy of the amazon ergo field guide and the call "
         "and task rows behind its measured figures.\n"
-        "- prompts, tool transcripts, worktree paths, and project-specific artifacts "
+        "- task prompts, tool transcripts, worktree paths, and project-specific artifacts "
         "are omitted. run logs are evidence, not the starting point.\n"
         "- the working repository keeps full private logs. this export is rebuilt "
         "with `python3 scripts/export_public.py <dir>`.\n"

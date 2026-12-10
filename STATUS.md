@@ -3,7 +3,7 @@
 ## 2026-12-10 public-readiness pass
 
 - sanitized run logs and tracked docs: aws account ids, ec2 instance ids, and private host names are replaced; the log check now also rejects profanity. no profanity or live secret was found. the only gitleaks history finding is the fake aws key in an old test fixture, removed from the working tree.
-- public export: `scripts/export_public.py` writes a one-commit copy with call and task rows but no prompts, tool transcripts, worktree paths, or project-specific artifacts. `scripts/check_public.py` and gitleaks both pass on the export, and its ledger matches the working ledger (635 calls, 41 tasks, $5.4313).
+- public export: `scripts/export_public.py` writes a one-commit copy with call and task rows but no task prompts, tool transcripts, worktree paths, or project-specific artifacts. `scripts/check_public.py` and gitleaks both pass on the export, and its ledger matches the working ledger (635 calls, 41 tasks, $5.4313).
 - readme now starts with the hosting bill and agent loop, states the monthly self-host estimate, and points students to the guide before `runs/README.md`. the run guide maps each published figure to its evidence.
 - filler removed: the limits heading and the spending tables drop empty intensifiers, staging prose drops the banned adjective, and the first-person heading is gone.
 - the existing private repo cannot be flipped public: its history still carries raw transcripts and the old test fixture. the public link must use the fresh export.

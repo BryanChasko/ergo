@@ -310,7 +310,7 @@ exit gate: agentic results reproduce the controlled result within run variance, 
 
 exit gate: a measured reason to keep the endpoint or customize the model. otherwise stay on bedrock with context and skills.
 
-## what we are not doing
+## out of scope
 
 - no non-ergo model arms, routing targets, or fine-tuning.
 - no coding-harness integration or edits. the ec2 harness, lambda harness, and moodle extension belong to other projects.

@@ -34,7 +34,7 @@ these follow common practice for agent tracing: the [opentelemetry gen_ai conven
 
 ## public export
 
-`python3 scripts/export_public.py <dir>` writes a one-commit public copy. it keeps the call and task rows behind the published figures and omits prompts, tool transcripts, worktree paths, and project-specific artifacts. summaries are rebuilt from the sanitized rows, so the published totals can still be checked. the export has no git history: changing the working repo from private to public would expose every earlier commit, including raw tool output and a fake aws key in test history.
+`python3 scripts/export_public.py <dir>` writes a one-commit public copy. it keeps the call and task rows behind the published figures and omits task prompts, tool transcripts, worktree paths, and project-specific artifacts. summaries are rebuilt from the sanitized rows, so the published totals can still be checked. the export has no git history: changing the working repo from private to public would expose every earlier commit, including raw tool output and a fake aws key in test history.
 
 run `gitleaks dir <dir>` and `python3 scripts/check_public.py <dir>` against the export before publishing. a finding stops the release.
 
