@@ -134,3 +134,28 @@ read 2026-12-10.
 - differs from README.md:
   - the card says max_completion_tokens should stay at or above 8192. README.md records an 8,192 cap that was cut off mid-task on long code or report jobs, with 32,768 finishing in a retry. this is a guidance conflict, not a price or limit conflict.
 - status: read
+
+### What is Amazon Nova Act? - Amazon Nova Act
+
+- url: https://docs.aws.amazon.com/nova-act/latest/userguide/what-is-nova-act.html
+- type: aws docs
+- summary: the user guide for Nova Act, an AWS service for building and managing fleets of agents that automate browser UI workflows. It is a separate service from Amazon Bedrock and is powered by a custom Nova 2 Lite model.
+- facts:
+  - supported in one region: US East (N. Virginia).
+  - integrates with Amazon Bedrock AgentCore Browser and AgentCore Runtime.
+- differs from README.md: no conflict. README.md lists nova act next to ergo for browser checks, untested here.
+- status: read
+
+### aws/nova-act - GitHub
+
+- url: https://github.com/aws/nova-act
+- type: aws sdk readme
+- summary: the Python SDK for Nova Act. It covers install, authentication, the act() and act_get() calls, and workflow runs.
+- facts:
+  - install with `pip install nova-act`, Python 3.10 or above.
+  - model id `nova-act-latest`, passed as model_id to a workflow.
+  - act() takes a plain-language step and returns an ActResult; act_get() returns a parsed result that matches a pydantic schema.
+  - authentication: an API key from nova.amazon.com/act, or IAM through a boto3 session that defaults to us-east-1.
+  - the client drives a local or remote Chromium browser; workflow and act calls go to the managed service.
+- differs from README.md: no conflict.
+- status: read

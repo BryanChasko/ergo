@@ -46,7 +46,7 @@ measured rows at `us.amazon.ergo-1.0` in us-west-2:
 - tool-use judge call at `maxTokens` 1024: about 195 input tokens, about 775 output tokens, about $0.0025 per call. single call reaches tool use. an 8-way parallel shard at `maxTokens` 256 failed 7 of 8 with output capped and no tool call. wall for the 8-way fleet at the larger budget was 4.3 seconds.
 - vision arm on a composite with a strict enum schema: 1813 input tokens, 46 output tokens, 1.84 seconds, all pass. the same subject as a single view with a loose schema misjudged a known good pose, 1257 input tokens and 85 output tokens of blanket fail. the composite plus strict schema design carries the task.
 - agent runs over 13 tasks: 187 turns total, 7 done and 6 blocked, $0.9018 in direct model cost. done tasks cluster at 7 to 17 turns and $0.0195 to $0.0925. blocked tasks cluster at 14 to 24 turns and $0.038 to $0.1737. a blocked run spends more and delivers nothing.
-- docs fleet over 11 runs: $1.3567 total. one unsharded whole file audit wrote nothing in 24 turns. three fixed 220 line shards finished in 5 turns each.
+- docs fleet over 6 runs and 14 tasks: $2.0389 in logged model calls. one unsharded whole file audit wrote nothing in 24 turns. three fixed 220 line shards finished in 5 turns each.
 
 vendor figures for throughput and benchmark scores exist on the model card. we claim only the metered rows above.
 

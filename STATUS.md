@@ -1,5 +1,11 @@
 # status
 
+## 2026-12-10 nova act and docs cost figure
+
+- added nova act to the readme: a row in the models-next-to-ergo table and an outside bedrock section in the reference tables. it is a separate aws service in us-east-1 with model id `nova-act-latest`, so the bedrock model index never listed it. two sources archived in docs/references/official.md, count now 41. not tested here.
+- corrected the docs fleet figure in README.md and docs/bedrock-fleet-field-notes.md. the old line said 11 runs at $1.3567, but that sum covered only the 9 task rows in runs r1 to r5 and left out the two r1 tasks that have calls and no task row. the ledger gives 6 runs (r1 to r6), 14 tasks, $2.0389 in model calls, and r1 to r5 alone come to 11 tasks at $1.8666. the 2026-12-05 entry below keeps the old figure as written.
+- cleanup: local branches agent/20261210-refs-{official,builder-1,builder-2} were deleted with `git branch -d` from a detached checkout of the pr 48 head, which contains all three tips, so no commit was lost.
+
 ## 2026-12-10 readme figures
 
 - all 8 image requests are filled: r1 hero and r6 token cup as treated plates in assets/ergo/, r2/r3/r4/r5/r7/r8 drawn in code by scripts/ergo_figures.py with tests, rental chart restaged into the same slate language. the 7 orphaned bench-era files are deleted. r1 and r7 reworked after #46 changed their requests (two-path hero, five meters with idle-free zeros).
