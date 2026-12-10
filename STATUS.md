@@ -1,5 +1,9 @@
 # status
 
+## 2026-12-10 review follow-ups closed
+
+- jobs test reads the ledger now: per-row turns, cost, and finished flag match runs/ledger/tasks.jsonl by run and task, no hardcoded totals. dead chalk chart module and its tests deleted (outputs unreferenced since the restage). rental chart gains its fragment caption.
+
 ## 2026-12-10 budget figure replaces token cup
 
 - the last painterly plate is gone: the maxtokens cup is now a code-drawn budget pair (256 chokes 7 of 8 vs 1024 seats the call, containers to scale, fills marked illustrative, outcomes measured). all readme figures are code-drawn, flat, and number-carrying.
