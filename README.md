@@ -1,25 +1,71 @@
 # ergo
 
-field notes and reproducible evaluations for amazon ergo: the hosted bedrock model, the open-weight release, application-orchestrated retrieval, and open-weight hosting.
+field notes and reproducible evaluations for amazon ergo: the hosted bedrock model and the open-weight release. the question this repo answers: call bedrock, or host the weights?
 
-## what it is
+## short answer
 
-amazon ergo is an open-weights, text-only mixture-of-experts model for software engineering and agentic workflows. amazon frontier model research released it on december 1, 2026.
+call bedrock. measured fleet work cost cents per job. one hour of the cheapest self-hosting node costs $63.296, and bedrock custom model import cannot take the weights.
 
-| fact             | value                                                                                 |
-| ---------------- | ------------------------------------------------------------------------------------- |
-| parameters       | 1.1t total, 55b active per token                                                      |
-| architecture     | 256 routed experts, 8 active, plus 1 shared expert                                    |
-| context          | 1,048,576 tokens                                                                      |
-| maximum output   | 128k tokens                                                                           |
-| reasoning        | fixed; ergo always reasons                                                            |
-| input            | text only; no images, screenshots, or diagrams                                        |
-| license          | amazon ergo open-weights license, commercial use subject to the acceptable use policy |
-| knowledge cutoff | june 2026                                                                             |
+|              | bedrock                                                                                             | self-host                                                                                                                             |
+| ------------ | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| price        | $1.00 in / $3.00 out per 1m tokens (`global.amazon.ergo-1.0`); $1.10 / $3.30 (`us.amazon.ergo-1.0`) | ec2 `p5e.48xlarge` (8x h200, 1,128 gb) $63.296/hr; sagemaker `ml.p5en.48xlarge` $72.795/hr (us-west-2 on-demand)                      |
+| 2-hour smoke | metered tokens only                                                                                 | about $126.59 ec2, $145.59 sagemaker, plus storage and transfer                                                                       |
+| fine-tune    | none run here; aws documents sagemaker only                                                         | sft lora on 4 `ml.p6-b200.48xlarge` nodes (32 b200), bf16, 16,384 sequence, 2 epochs: about $524.09/hr, so $100 buys about 11 minutes |
+| status       | measured in this repo                                                                               | not tested here; vllm and sglang commands are from the model card                                                                     |
+
+arithmetic, not a measurement: one ec2 hour at $63.296 equals about 21m output tokens at the global bedrock rate.
+
+## the model
+
+open-weights, text-only mixture-of-experts model for software engineering and agentic work, released by amazon frontier model research on december 1, 2026.
+
+| fact                 | value                                            |
+| -------------------- | ------------------------------------------------ |
+| parameters           | 1.1t total, 55b active per token                 |
+| experts              | 256 routed, 8 active, plus 1 shared              |
+| context / max output | 1,048,576 / 128k tokens                          |
+| reasoning            | fixed, always on; thinking tokens bill as output |
+| input                | text only; an image block is rejected            |
+| knowledge cutoff     | june 2026                                        |
 
 sources: [model card](https://huggingface.co/Amazon-FMR/Ergo), [aws product page](https://aws.amazon.com/products/ergo/), [kiro model table](https://kiro.dev/docs/models/).
 
-## use it for
+## what bedrock cost and where it stalled
+
+13 fleet coding jobs: 187 turns, $0.9018. 7 finished at $0.0195 to $0.0925 each. 6 stalled and wrote no file, at $0.038 to $0.1737 each. a stalled job costs more and delivers nothing.
+
+- whole-file jobs stalled: one wrote nothing in 24 turns. the same work split into three 220-line shards finished in 5 turns each.
+- `maxTokens` 256 failed 7 of 8 parallel tool-call workers (output capped, no tool call). 1024 is the floor for tool calls. long code needs 16,384 to 32,768; 8,192 truncated mid-task.
+- images go to a separate vision model (`us.amazon.nova-pro-v1:0` is the default judge). ergo does not judge pixels.
+- the temperature field is rejected. omit it.
+
+full tables, run folders, and the fleet rules: [bedrock ergo fleet field notes](docs/bedrock-fleet-field-notes.md).
+
+## what self-hosting needs
+
+| precision | repository              | download |
+| --------- | ----------------------- | -------- |
+| mxfp4     | `Amazon-FMR/Ergo`       | 626 gb   |
+| mxfp8     | `Amazon-FMR/Ergo-mxfp8` | 1.17 tb  |
+| bf16      | `Amazon-FMR/Ergo-bf16`  | 2.22 tb  |
+
+| use           | ec2 candidate                                |
+| ------------- | -------------------------------------------- |
+| mxfp4 serving | `p5e.48xlarge`, 8x h200, 1,128 gb            |
+| mxfp8         | `p6-b200.48xlarge`, 8x blackwell, 1,432 gb   |
+| bf16          | p6e-gb200 ultraserver or a multi-node layout |
+
+these are weight-fit candidates, not validated recipes. the model card gives no minimum gpu configuration.
+
+- bedrock custom model import is ruled out: 200 gb text limit against 626 gb of mxfp4 weights.
+- bedrock marketplace does not list ergo.
+- first candidate: a sagemaker ai real-time endpoint (large model inference container, vllm). container support for ergo is unverified. fallback: a bounded ec2 node with vllm or sglang.
+- a real-time endpoint bills while `InService`, idle or not. delete the endpoint and endpoint configuration, or terminate the instance, in the same run. serverless inference is out: 6 gb memory limit, no gpu.
+- customization: prompt optimization and retrieval first. serverless customization is unverified because the sequence-length table omits ergo. the [100-dollar study](docs/ergo-experiment-plan.md) keeps gpu training out of scope.
+
+cost tables and the teardown contract: [roadmap](docs/agent-toolbox-roadmap.md#cost-projections-and-teardown).
+
+## when to use it
 
 - feature work, refactors, and code migrations that have tests.
 - debugging, test generation, and review where the agent can run the check.
@@ -29,7 +75,9 @@ sources: [model card](https://huggingface.co/Amazon-FMR/Ergo), [aws product page
 
 amazon reports 74.2% on deepswe, 31.5% on frontierswe v2, and 46.2% on terminal-bench 4.0. treat these as vendor-reported results until the local evaluation in `evals/tasks.json` produces its own rows.
 
-## do not use it for
+amazon reports 74.2% on deepswe, 31.5% on frontierswe v2, and 46.2% on terminal-bench 4.0. treat these as vendor-reported until `evals/tasks.json` produces local rows.
+
+## when not to
 
 - judging photos, screenshots, or diagrams. this release cannot read them.
 - unreviewed merges. amazon says first-attempt accuracy trails the strongest closed models and recommends self-verification.
@@ -37,7 +85,7 @@ amazon reports 74.2% on deepswe, 31.5% on frontierswe v2, and 46.2% on terminal-
 - general-knowledge or scientific-reasoning work that needs the strongest available model.
 - claims about the ember workshop. the workshop evidence and cookbooks stay meta-only.
 
-## quickstart in kiro cli
+## try it in kiro cli
 
 the local cli reports the exact model id as `amazon-ergo`, with a 1,000,000-token context and a 1.2x credit multiplier.
 
@@ -75,47 +123,6 @@ python3 -m ergo_lab smoke
 
 `models` checks the local kiro inventory for `amazon-ergo`. `smoke` sends one fixed prompt with `--trust-tools=` and prints the exit code, elapsed time, stdout, and stderr as json. a non-zero model command returns exit code 1; a local probe failure returns 2.
 
-## hosted and open-weight paths
-
-amazon bedrock is the first serving path. use `us.amazon.ergo-1.0` or `global.amazon.ergo-1.0`; the base model id is not directly callable. the bedrock model card lists knowledge bases as unsupported, so retrieval stays in this repository.
-
-open weights are the first milestone after the hosted fixture hello world. self-hosting is one option, not the goal. preflight a sagemaker ai real-time endpoint with the large model inference container and vllm first. fall back to a bounded ec2 node with vllm or sglang if quota, container support, or instance fit blocks the managed path. run the same fixtures, record startup, serving metrics, and cost, and delete the endpoint and endpoint configuration or terminate the instance in the same run.
-
-a sagemaker real-time endpoint bills while `InService`, even when idle. no endpoint is left running between evaluation runs. for recurring sporadic runs, preflight asynchronous inference with scale-to-zero. serverless inference is not a candidate: it has a 6 gb memory limit and no gpu support.
-
-planning rates for us-west-2 on-demand: a 2-hour smoke is about $145.59 on sagemaker `ml.p5en.48xlarge` or $126.59 on ec2 `p5e.48xlarge`, plus storage, data transfer, and bedrock token charges. training is a separate job: the official sft lora recipe uses 4 `ml.p6-b200.48xlarge` nodes at about $524.09 per hour, so a 100-dollar budget is not a useful training run. the sagemaker p5en rate is $72.795 per node-hour for sensitivity scenarios. see the [roadmap cost tables](docs/agent-toolbox-roadmap.md#cost-projections-and-teardown) for hosting, training, and the delete-and-verify teardown contract.
-
-| hosting option                  | current fit                                                                                        |
-| ------------------------------- | -------------------------------------------------------------------------------------------------- |
-| bedrock custom model import     | ruled out for the current artifact: 200 gb text limit, mxfp4 is 626 gb                             |
-| bedrock marketplace             | ergo is not in the current compatibility table                                                     |
-| sagemaker ai real-time endpoint | first candidate; `ml.p5en.48xlarge` at $72.795/hr, lmi and vllm, ergo container support unverified |
-| ec2 with vllm or sglang         | fallback; `p5e.48xlarge` at $63.296/hr, sizing unverified                                          |
-
-the weights are available in three formats:
-
-| precision | repository              | download size |
-| --------- | ----------------------- | ------------- |
-| mxfp4     | `Amazon-FMR/Ergo`       | 626 gb        |
-| mxfp8     | `Amazon-FMR/Ergo-mxfp8` | 1.17 tb       |
-| bf16      | `Amazon-FMR/Ergo-bf16`  | 2.22 tb       |
-
-the model card documents vllm with `vllm serve "Amazon-FMR/Ergo"` and sglang with `python3 -m sglang.launch_server --model-path "Amazon-FMR/Ergo"`. neither path is tested here, and the card does not state a minimum gpu configuration.
-
-| use                 | ec2 candidate                                          |
-| ------------------- | ------------------------------------------------------ |
-| mxfp4 serving smoke | `p5e.48xlarge`, 8x h200, 1,128 gb                      |
-| mxfp8               | `p6-b200.48xlarge`, 8x blackwell, 1,432 gb             |
-| bf16                | p6e-gb200 ultraserver or a supported multi-node layout |
-
-these are weight-fit candidates, not validated ergo recipes. the local computer is a control plane and is not an ergo host.
-
-## customization
-
-aws confirms that ergo can be customized on sagemaker ai and ships an official sft lora recipe. the recipe uses 4 `ml.p6-b200.48xlarge` nodes, 32 b200 gpus, bf16 base weights, a 16,384-token sequence, and 2 epochs. at about $524.09 per hour, a 100-dollar budget is not a useful training run.
-
-the serverless sequence-length table does not list ergo, so token-priced serverless customization is unverified. the practical path is prompt optimization and retrieval first, then local recipe and dataset validation. the [100-dollar study](docs/ergo-experiment-plan.md) keeps gpu training out of scope.
-
 ## evaluation
 
 `evals/tasks.json` defines three ergo-only tracks:
@@ -149,9 +156,7 @@ bin/install-hooks
 
 `bin/check` runs ruff formatting, ruff lint, pytest, shellcheck, and shfmt. `bin/install-hooks` installs the tracked pre-push hook into the repository common git directory. it never follows `core.hooksPath`, so a global hooks path is left alone. there is no hosted ci.
 
-## status
-
-see [STATUS.md](STATUS.md) for verified results and open gaps.
+status and open gaps: [STATUS.md](STATUS.md).
 
 ## plans
 

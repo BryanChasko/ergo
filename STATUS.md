@@ -1,5 +1,9 @@
 # status
 
+## 2026-12-05 readme
+
+- reordered the README decision first: bedrock vs self-host table, measured fleet costs and failure modes, then hosting needs. no content dropped; no files created and replaced.
+
 ## 2026-12-05 bedrock fleet notes
 
 - added [bedrock ergo fleet field notes](docs/bedrock-fleet-field-notes.md) with measured bedrock behavior and costs: text only on `us.amazon.ergo-1.0` and `global.amazon.ergo-1.0`, image blocks rejected, temperature rejected, forced tool use works, tool calls need `maxTokens` at or above 1024, long code needs 16384 to 32768, sharded audits finish in 5 turns where whole file tasks hit the cap with no output.
