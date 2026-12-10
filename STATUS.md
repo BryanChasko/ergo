@@ -8,6 +8,10 @@
 - ledger rebuilt: 635 calls, 14 failed, $5.4313 ($5.377 bedrock, $0.0539 nova act).
 - cleanup: the nova act workflow definition ergo-ui-check and the .scratch/novaact-venv virtualenv were deleted after the run.
 
+## 2026-12-10 real-artifact figures
+
+- hero is now a code-drawn split-vs-unsplit panel (3 numbered 220-line shards at 5 turns each vs the whole readme at 24 turns, 0 words) and billing closes with a code-drawn ladder (bedrock cents and kiro credits per use, hourly rent, owned hardware, hyperpod training). both carry real readme numbers in code, flat full-bleed, no painterly plates. the two-paths hero webp is deleted; the token cup stays until its section gets the same treatment.
+
 ## 2026-12-10 strands eval task pack
 
 - landed [strands eval task pack](docs/strands-eval-task-pack.md) from pr 24, opened 2026-12-05: three frozen tasks (audit shard, small code fix with pinned test, forced tool-use judge call) plus shared rules, baselines from the recorded hand-loop runs, and the deliverable back. executor is the ec2 harness team; this repo supplies the pack and records the outcome.

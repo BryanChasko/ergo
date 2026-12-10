@@ -2,8 +2,8 @@
 
 a finished agent job on amazon ergo 1.0 costs 2 to 9 cents on amazon bedrock. the same model, handed an unsplit readme, burned 24 turns and wrote nothing, and self-hosting its public weights starts at 8 h200 gpus for $63.296 an hour. task size, output budget, and billing unit decide which of those outcomes a team gets. measured numbers on this page come from the bedrock and nova act run logs committed in `runs/`; estimates and published prices are labeled as such, and [references](docs/references/README.md) archives 42 published sources with what each adds.
 
-![two paths on one slab: a short shard stack with a green test bar and coins against a looping tangled slab with an empty page, gpu rack, and running meter](assets/ergo/ergo-two-paths-hero-1076x496.webp)
-_chunked pays coins · unsplit loops the meter_
+![split vs unsplit: three numbered 220-line shards finishing in 5 turns each against one whole readme looping for 24 turns with zero words out](assets/charts/ergo-split-1076x496.png)
+_3 shards · 5 turns each · 3 files vs 24 turns · 0 words_
 
 ## The model: 1.1 trillion parameters, 55 billion at work per token
 
@@ -243,6 +243,9 @@ at 141 gb per card (1,128 gb across the 8 h200 cards above), the 626 gb mxfp4 we
 **billing unit:** cluster instance hours. **idle:** cluster instances bill while they run ([sagemaker ai pricing](https://aws.amazon.com/sagemaker/ai/pricing/)). **numbers:** the published aws recipe and price, not a measured run.
 
 aws publishes a lora recipe for fine-tuning ergo on sagemaker hyperpod. lora trains a small add-on layer instead of all 1.1 trillion parameters. the recipe uses 4 `ml.p6-b200.48xlarge` nodes (32 b200 gpus), bf16 base weights, 16,384-token training examples, and 2 passes over the data, at about $524.09 an hour. serverless customization does not list ergo.
+
+![billing ladder: bedrock cents and kiro credits per use above, hourly gpu rent, owned hardware, and hyperpod training per hour below](assets/charts/ergo-billing-ladder-1076x743.png)
+_cents per use · dollars per hour · units labeled_
 
 ## Hard limits and workarounds
 
