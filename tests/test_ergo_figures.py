@@ -16,6 +16,7 @@ SPEC.loader.exec_module(figures)
 SIZES = {
     "ergo-split-1076x496.png": (1076, 496),
     "ergo-billing-ladder-1076x743.png": (1076, 743),
+    "ergo-maxtokens-budget-1076x743.png": (1076, 743),
     "ergo-moe-1076x743.png": (1076, 743),
     "ergo-agent-loop-1076x743.png": (1076, 743),
     "ergo-goodbye-strip-1076x743.png": (1076, 743),
@@ -76,6 +77,10 @@ def test_ladder_rungs_match_readme():
         ("hyperpod lora", "per training hour", "$524.09 · 32 b200"),
     ]
     assert [m for _, _, _, _, m in figures.LADDER] == [True, False, False, False, False]
+
+
+def test_budget_matches_measured_rows():
+    assert figures.BUDGET == {"starve_cap": 256, "floor_cap": 1024, "starved": "7 of 8"}
 
 
 def test_meters_idle_free_two_read_zero():

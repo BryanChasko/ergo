@@ -86,8 +86,8 @@ _task + tools · tool call · tool output · finish or cap_
 
 **let tests decide.** count a job as done only when the target repo's own tests or checks pass.
 
-![maxtokens as a cup: reasoning overflows at 256 before any tool call, a tool call sits on top at 1024](assets/ergo/ergo-maxtokens-cup-1076x743.webp)
-_256 overflows · 1024 seats the call_
+![maxtokens budget at 256 and 1024 to scale: reasoning fills the small cap with no room for a tool call, the tall cap seats one](assets/charts/ergo-maxtokens-budget-1076x743.png)
+_256 chokes 7 of 8 · 1024 seats the call_
 
 ### worked example: a sign animation job finished in 9 turns for $0.022
 
