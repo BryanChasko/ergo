@@ -2,7 +2,8 @@
 
 a finished agent job on amazon ergo 1.0 costs 2 to 9 cents on amazon bedrock. the same model, handed an unsplit readme, burned 24 turns and wrote nothing, and self-hosting its public weights starts at 8 h200 gpus for $63.296 an hour. task size, output budget, and billing unit decide which of those outcomes a team gets. measured numbers on this page come from the bedrock run logs committed in `runs/`; estimates and published prices are labeled as such.
 
-> **image request:** hero. two paths from one workbench: a short chunked job finishing with a green test bar and a few coins, and a long unsplit job looping with an empty page beside a rack of gpus and a running meter. no numbers in the image.
+![two paths on one slab: a short shard stack with a green test bar and coins against a looping tangled slab with an empty page, gpu rack, and running meter](assets/ergo/ergo-two-paths-hero-1076x496.webp)
+_chunked pays coins · unsplit loops the meter_
 
 ## The model: 1.1 trillion parameters, 55 billion at work per token
 

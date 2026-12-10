@@ -320,7 +320,9 @@ def five_meters(out):
     for i, (setup, unit, note, reads_zero) in enumerate(METERS):
         x = X0 + i * (dw + gap)
         cx = x + dw // 2
-        d.rounded_rectangle([x, 200, x + dw, 600], radius=8, fill=PANEL, outline=PANEL_LINE, width=2)
+        d.rounded_rectangle(
+            [x, 200, x + dw, 600], radius=8, fill=PANEL, outline=PANEL_LINE, width=2
+        )
         for j, line in enumerate(setup):
             d.text((cx, 214 + j * 24), line, font=bold(18), fill=BONE, anchor="ma")
         d.text((cx, 214 + len(setup) * 24), unit, font=mreg(15), fill=DIM, anchor="ma")
