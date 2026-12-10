@@ -24,21 +24,19 @@ one request can hold 1,048,576 tokens of input, enough for a large repository. o
 
 the aws model card gives a knowledge cutoff of may 2026, and the hugging face card says june 2026. ergo ships under the amazon ergo open-weights license, which allows commercial use under amazon's acceptable use policy. sources: [hugging face model card](https://huggingface.co/Amazon-FMR/Ergo), [aws bedrock model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html), [aws product page](https://aws.amazon.com/products/ergo/).
 
-amazon's own benchmark results are 74.2% on deepswe, 31.5% on frontierswe v2, and 46.2% on terminal-bench 4.0. this repo does not rerun benchmarks. it measures cost, turns, and finish rate on our own tasks, below.
-
 > **image request:** mixture of experts diagram. one token entering a router, 8 of 256 expert blocks lit plus 1 always-on block, the other blocks dark but still present in memory.
 
 ### companion amazon models
 
 ergo does the text work. pictures and search vectors go to other amazon models on bedrock.
 
-| model                      | model id                                   | what the model does                                                                 | role here                                                                                                                                                                                 |
-| -------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| nova pro                   | `us.amazon.nova-pro-v1:0`                  | reads text, images, and video; writes text                                          | judges rendered pose images with a strict pass or fail answer. a composite view with a strict answer passed where a single view with a loose answer misjudged a known good pose           |
-| nova lite, nova 2 lite     | see model cards                            | same inputs as nova pro, cheaper and less capable                                   | planned pre-screen for large image batches, never the final pass. no logged run yet                                                                                                       |
-| nova micro                 | `us.amazon.nova-micro-v1:0`                | text in, text out; the fastest and cheapest nova                                    | short text sorting. on 2026-12-09 nova micro labeled a readme-typo ticket as docs: 25 tokens in, 2 out, 1.4 seconds. the base id `amazon.nova-micro-v1:0` is rejected for on-demand calls |
-| titan text embeddings v2   | `amazon.titan-embed-text-v2:0`             | turns text into a vector, a list of numbers where similar text gets similar numbers | picks which files go into a prompt. on 2026-12-09 titan returned a 1024-number vector for one sentence in 1.9 seconds                                                                     |
-| nova multimodal embeddings | `amazon.nova-2-multimodal-embeddings-v1:0` | turns text, images, audio, or video into vectors                                    | not used. missing from the us-west-2 model list on 2026-12-09                                                                                                                             |
+| model                      | model id                                   | what the model does                                                                 | role here                                                                                                                                                                                                                    |
+| -------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| nova pro                   | `us.amazon.nova-pro-v1:0`                  | reads text, images, and video; writes text                                          | judges rendered pose images with a strict pass or fail answer. a composite view with a strict answer passed where a single view with a loose answer misjudged a known good pose                                              |
+| nova lite, nova 2 lite     | see model cards                            | same inputs as nova pro, cheaper and less capable                                   | planned pre-screen for large image batches, never the final pass. no logged run yet                                                                                                                                          |
+| nova micro                 | `us.amazon.nova-micro-v1:0`                | text in, text out; the fastest and cheapest nova                                    | short text sorting. on 2026-12-09 nova micro labeled a readme-typo ticket as docs: 25 tokens in, 2 out, 1.4 seconds. on-demand calls go through the us inference profile; the plain id `amazon.nova-micro-v1:0` was rejected |
+| titan text embeddings v2   | `amazon.titan-embed-text-v2:0`             | turns text into a vector, a list of numbers where similar text gets similar numbers | picks which files go into a prompt. on 2026-12-09 titan returned a 1024-number vector for one sentence in 1.9 seconds                                                                                                        |
+| nova multimodal embeddings | `amazon.nova-2-multimodal-embeddings-v1:0` | turns text, images, audio, or video into vectors                                    | not used. the model card lists us-east-1 and us-gov-west-1, not us-west-2 where our runs live                                                                                                                                |
 
 none of these models draws or edits pictures. the [amazon model reference](#reference-amazon-models-on-bedrock) at the end lists every amazon model on bedrock.
 
@@ -246,7 +244,7 @@ custom model import uploads model weights to bedrock, which then serves them wit
 | storage   | $1.95 per cmu per month     | while the imported model exists                                                                                 |
 | import    | $0                          |                                                                                                                 |
 
-prices are from the aws price list api (service `AmazonBedrock`, region us-west-2, checked 2026-12-10) and the [bedrock pricing page](https://aws.amazon.com/bedrock/pricing/). for scale, aws says a llama 3.1 70b model with 128k context needs 8 cmus, which is $0.457 a minute, about $27.45 an hour while active. ergo's cmu count is unknown, because only an import job reports it.
+prices are from the aws price list api (service `AmazonBedrock`, region us-west-2, checked 2026-12-10) and the [bedrock pricing page](https://aws.amazon.com/bedrock/pricing/). for scale, aws says a llama 3.1 70b model with 128k context needs 8 cmus, which is $0.457 a minute, about $27.45 an hour while active.
 
 ergo fails three [import limits](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html):
 
@@ -311,7 +309,7 @@ python3 -m ergo_lab smoke
 
 ### evaluation tracks
 
-`evals/tasks.json` defines three tracks: a small fixture test on bedrock, the aws self-hosted smoke test on mxfp4 weights, and a task comparison of the two. the fixture test checks the pipeline end to end: retrieval, prompt building, patch application, verification, and result rows. the fixture test does not measure model quality. no non-ergo model is compared here.
+`evals/tasks.json` defines three tracks: a small fixture test on bedrock, the aws self-hosted smoke test on mxfp4 weights, and a task comparison of the two. the fixture test checks the pipeline end to end: retrieval, prompt building, patch application, verification, and result rows.
 
 ### ember workshop
 
@@ -334,20 +332,20 @@ _every first-party model, checked 2026-12-05 against the aws [models at a glance
 
 ### active
 
-| model                          | model id                                                     | does                                                                               | launched   |
-| ------------------------------ | ------------------------------------------------------------ | ---------------------------------------------------------------------------------- | ---------- |
-| ergo 1.0                       | profiles `us.amazon.ergo-1.0`, `global.amazon.ergo-1.0`      | text to text, agentic coding                                                       | 2026-12-01 |
-| nova pro                       | `amazon.nova-pro-v1:0`; us profile `us.amazon.nova-pro-v1:0` | text, image, video to text; 300k context                                           | 2024-12-05 |
-| nova lite                      | see model card                                               | text, image, video to text; 300k context                                           | 2024-12-05 |
-| nova micro                     | `amazon.nova-micro-v1:0`                                     | text to text; 128k context                                                         | 2024-12-05 |
-| nova 2 lite                    | see model card                                               | text, image, video to text; 1m context; optional reasoning                         | 2025-12-02 |
-| nova multimodal embeddings     | `amazon.nova-2-multimodal-embeddings-v1:0`                   | text, image, audio, video to vector; missing from the us-west-2 list on 2026-12-09 | 2025-10-28 |
-| nova 2 sonic                   | see model card                                               | speech to speech                                                                   | 2025-12-02 |
-| nova 2.5 sonic                 | see model card                                               | speech to speech, with tool calling                                                | 2026-10-05 |
-| titan text embeddings v2       | `amazon.titan-embed-text-v2:0`                               | text to vector; 8k context                                                         | 2024-04-30 |
-| titan embeddings g1 - text     | `amazon.titan-embed-text-v1`                                 | text to vector; 8k context                                                         | 2023-09-28 |
-| titan embeddings g1 - text v2  | `amazon.titan-embed-g1-text-02`                              | text to vector; 8k context                                                         |            |
-| titan multimodal embeddings g1 | `amazon.titan-embed-image-v1`                                | text and image to vector                                                           | 2023-11-29 |
+| model                          | model id                                                     | does                                                             | launched   |
+| ------------------------------ | ------------------------------------------------------------ | ---------------------------------------------------------------- | ---------- |
+| ergo 1.0                       | profiles `us.amazon.ergo-1.0`, `global.amazon.ergo-1.0`      | text to text, agentic coding                                     | 2026-12-01 |
+| nova pro                       | `amazon.nova-pro-v1:0`; us profile `us.amazon.nova-pro-v1:0` | text, image, video to text; 300k context                         | 2024-12-05 |
+| nova lite                      | see model card                                               | text, image, video to text; 300k context                         | 2024-12-05 |
+| nova micro                     | `amazon.nova-micro-v1:0`                                     | text to text; 128k context                                       | 2024-12-05 |
+| nova 2 lite                    | see model card                                               | text, image, video to text; 1m context; optional reasoning       | 2025-12-02 |
+| nova multimodal embeddings     | `amazon.nova-2-multimodal-embeddings-v1:0`                   | text, image, audio, video to vector; us-east-1 and us-gov-west-1 | 2025-10-28 |
+| nova 2 sonic                   | see model card                                               | speech to speech                                                 | 2025-12-02 |
+| nova 2.5 sonic                 | see model card                                               | speech to speech, with tool calling                              | 2026-10-05 |
+| titan text embeddings v2       | `amazon.titan-embed-text-v2:0`                               | text to vector; 8k context                                       | 2024-04-30 |
+| titan embeddings g1 - text     | `amazon.titan-embed-text-v1`                                 | text to vector; 8k context                                       | 2023-09-28 |
+| titan embeddings g1 - text v2  | `amazon.titan-embed-g1-text-02`                              | text to vector; 8k context                                       |            |
+| titan multimodal embeddings g1 | `amazon.titan-embed-image-v1`                                | text and image to vector                                         | 2023-11-29 |
 
 ### retired
 
