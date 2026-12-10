@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1076 48" fill="none" role="img" aria-label="model divider">
+<style>
+.hair{stroke:#3a4656;stroke-width:1}
+.fan{stroke:#66707e;stroke-width:1;opacity:.7}
+.tick{stroke:#e9e6dc;stroke-width:2}
+@media (prefers-color-scheme:light){.hair{stroke:#3a4656}.tick{stroke:#171d25}.fan{stroke:#3a4656}}
+</style>
+<line class="hair" x1="0" y1="24" x2="1076" y2="24"/>
+<g stroke="#66707e" stroke-width="1" opacity=".45">
+<line x1="470" y1="8" x2="470" y2="40"/>
+<line x1="500" y1="8" x2="500" y2="40"/>
+<line x1="530" y1="8" x2="530" y2="40"/>
+<line x1="560" y1="8" x2="560" y2="40"/>
+<line x1="450" y1="24" x2="580" y2="24"/>
+</g>
+<g class="fan">
+<line x1="430" y1="24" x2="470" y2="12"/>
+<line x1="430" y1="24" x2="470" y2="36"/>
+<line x1="560" y1="24" x2="600" y2="24"/>
+</g>
+<line class="tick" x1="430" y1="16" x2="430" y2="32"/>
+<line class="tick" x1="600" y1="16" x2="600" y2="32"/>
+<g fill="#e9e6dc">
+<circle cx="474" cy="12" r="3.2"/><circle cx="498" cy="12" r="3.2"/>
+<circle cx="522" cy="12" r="3.2"/><circle cx="546" cy="12" r="3.2"/>
+<circle cx="474" cy="36" r="3.2"/><circle cx="498" cy="36" r="3.2"/>
+<circle cx="522" cy="36" r="3.2"/><circle cx="546" cy="36" r="3.2"/>
+</g>
+<circle cx="510" cy="24" r="5" fill="#171d25" stroke="#ff9900" stroke-width="2"/>
+</svg>

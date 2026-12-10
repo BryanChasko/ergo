@@ -1,6 +1,8 @@
 # Getting to Know the Amazon Ergo Open-Weight Coding Model
 
-a finished agent job on amazon ergo 1.0 costs 2 to 9 cents on amazon bedrock. the same model, handed an unsplit readme, burned 24 turns and wrote nothing, and self-hosting its public weights on eight h200 gpus costs about $45,600 if left running for 30 days. task size, output budget, and billing unit decide which of those outcomes a team gets. measured numbers on this page come from the bedrock and nova act run logs committed in `runs/`; estimates name their source in the text, and [references](docs/references/README.md) archives 42 published sources with what each adds.
+a finished agent job on amazon ergo 1.0 costs 2 to 9 cents on amazon bedrock. the same model, handed an unsplit readme, burned 24 turns and wrote nothing, and self-hosting its public weights on eight h200 gpus costs about $45,600 if left running for 30 days. task size, output budget, and billing unit decide which of those outcomes a team gets. measured numbers on this page come from the bedrock and nova act run logs committed in [runs/](runs/README.md); estimates name their source in the text, and [references](docs/references/README.md) archives 42 published sources with what each adds.
+
+![flair: path with three milestone dots](assets/flair/flair-start.svg)
 
 ## start with the hosting bill, then the agent loop
 
@@ -8,7 +10,9 @@ a finished agent job on amazon ergo 1.0 costs 2 to 9 cents on amazon bedrock. th
 2. [one agent turn](#agent-jobs-small-tasks-finish-in-cents-unsplit-tasks-stall): the model asks for a tool, the harness runs it, and the test result decides whether the job is done.
 3. [limits and workarounds](#limits-and-workarounds): context, output, image input, and service limits with the fix for each.
 
-the files in `runs/` are evidence for the measured figures, not the tutorial. start with [the run guide](runs/README.md) if you want to check a number.
+the files in [runs/](runs/README.md) are evidence for the measured figures, not the tutorial. start with [the run guide](runs/README.md) if you want to check a number.
+
+![flair: router fan of nine dots over a grid](assets/flair/flair-model.svg)
 
 ## The model: 1.1 trillion parameters, 55 billion at work per token
 
@@ -46,16 +50,18 @@ weak fits are merges without review (amazon says first-try accuracy trails the s
 
 pictures, cheap text sorting, and search vectors go to other amazon models on bedrock. browser steps go to nova act, a separate aws service.
 
-| model                      | model id                                                     | what the model does                                                                                                     | typical role next to ergo                                                                                                                                                                                                                                                                                                                             |
-| -------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| nova pro                   | `us.amazon.nova-pro-v1:0`                                    | reads text, images, and video; writes text                                                                              | judges images. for rendered poses, a composite view with a strict pass or fail answer passed where a single view with a loose answer misjudged a known good pose                                                                                                                                                                                      |
-| nova lite, nova 2 lite     | see model cards                                              | same inputs as nova pro, cheaper and less capable                                                                       | pre-screens large image batches before a stronger judge; never gives the final pass                                                                                                                                                                                                                                                                   |
-| nova micro                 | `us.amazon.nova-micro-v1:0`                                  | text in, text out; the fastest and cheapest nova                                                                        | sorts and labels short text. on 2026-12-09 one call labeled a readme-typo ticket as docs: 25 tokens in, 2 out, 1.4 seconds. an on-demand call to the plain model id `amazon.nova-micro-v1:0` is rejected because it names no inference profile; the same call through `us.amazon.nova-micro-v1:0` works                                               |
-| titan text embeddings v2   | `amazon.titan-embed-text-v2:0`                               | turns text into a vector, a list of numbers where similar text gets similar numbers                                     | picks which files go into a prompt. on 2026-12-09 one sentence returned a 1024-number vector in 1.9 seconds                                                                                                                                                                                                                                           |
-| nova multimodal embeddings | `amazon.nova-2-multimodal-embeddings-v1:0`                   | turns text, images, audio, or video into vectors                                                                        | search across mixed media. the [model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html) lists us-east-1 and us-gov-west-1, not us-west-2                                                                                                                                           |
-| nova act                   | `nova-act-latest`, through the nova act service, not bedrock | drives a chromium browser from plain-language steps and returns structured results; built on a custom nova 2 lite model | checks a web ui that ergo built, since ergo cannot read screenshots. on 2026-12-10 it filled a local form and read the result back in 2 of 2 tasks, verified against the page, for about $0.05 ([run](runs/nova-act-20261210-r1/)). us-east-1 only, see the [user guide](https://docs.aws.amazon.com/nova-act/latest/userguide/what-is-nova-act.html) |
+| model                      | model id                                                                                    | what the model does                                                                                                     | typical role next to ergo                                                                                                                                                                                                                                                                                                                             |
+| -------------------------- | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| nova pro                   | `us.amazon.nova-pro-v1:0`                                                                   | reads text, images, and video; writes text                                                                              | judges images. for rendered poses, a composite view with a strict pass or fail answer passed where a single view with a loose answer misjudged a known good pose                                                                                                                                                                                      |
+| nova lite, nova 2 lite     | [models at a glance](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html) | same inputs as nova pro, cheaper and less capable                                                                       | pre-screens large image batches before a stronger judge; never gives the final pass                                                                                                                                                                                                                                                                   |
+| nova micro                 | `us.amazon.nova-micro-v1:0`                                                                 | text in, text out; the fastest and cheapest nova                                                                        | sorts and labels short text. on 2026-12-09 one call labeled a readme-typo ticket as docs: 25 tokens in, 2 out, 1.4 seconds. an on-demand call to the plain model id `amazon.nova-micro-v1:0` is rejected because it names no inference profile; the same call through `us.amazon.nova-micro-v1:0` works                                               |
+| titan text embeddings v2   | `amazon.titan-embed-text-v2:0`                                                              | turns text into a vector, a list of numbers where similar text gets similar numbers                                     | picks which files go into a prompt. on 2026-12-09 one sentence returned a 1024-number vector in 1.9 seconds                                                                                                                                                                                                                                           |
+| nova multimodal embeddings | `amazon.nova-2-multimodal-embeddings-v1:0`                                                  | turns text, images, audio, or video into vectors                                                                        | search across mixed media. the [model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html) lists us-east-1 and us-gov-west-1, not us-west-2                                                                                                                                           |
+| nova act                   | `nova-act-latest`, through the nova act service, not bedrock                                | drives a chromium browser from plain-language steps and returns structured results; built on a custom nova 2 lite model | checks a web ui that ergo built, since ergo cannot read screenshots. on 2026-12-10 it filled a local form and read the result back in 2 of 2 tasks, verified against the page, for about $0.05 ([run](runs/nova-act-20261210-r1/)). us-east-1 only, see the [user guide](https://docs.aws.amazon.com/nova-act/latest/userguide/what-is-nova-act.html) |
 
 none of these models draws or edits pictures. every amazon model on bedrock is in the [reference tables](#reference-amazon-models-on-bedrock) at the end.
+
+![flair: tool-call loop with jointed rig lines](assets/flair/flair-jobs.svg)
 
 ## Agent jobs: small tasks finish in cents, unsplit tasks stall
 
@@ -63,7 +69,7 @@ _in the logged runs, splitting the task and raising `maxTokens` turned stalls in
 
 ### each turn is one tool call and one tool result
 
-a coding agent is a loop around the model. `ergo_lab/agent.py`, the harness in this repo, gives each job its own git worktree (a second checkout of the target repo) and repeats three steps:
+a coding agent is a loop around the model. [`ergo_lab/agent.py`](ergo_lab/agent.py), the harness in this repo, gives each job its own git worktree (a second checkout of the target repo) and repeats three steps:
 
 1. send the task, the conversation so far, and a tool list through the bedrock converse api (`aws bedrock-runtime converse`).
 2. receive a tool call back: a tool name and its arguments, such as `read_file` with a path, or `run_tests`.
@@ -103,11 +109,11 @@ _256 chokes · 1024 clears · one measured example each_
 
 ### worked example: a sign animation job finished in 9 turns for $0.022
 
-blender-asl-cheremes animates american sign language signs on 3d characters for a website (public mirror: `BryanChasko/blender-asl-cheremes-public`). each sign needs keyframe timing, a hand path that clears the body, and an exported animation clip. reference timing comes from a research dataset of recorded signs.
+blender-asl-cheremes animates american sign language signs on 3d characters for a website (public mirror: [BryanChasko/blender-asl-cheremes-public](https://github.com/BryanChasko/blender-asl-cheremes-public)). each sign needs keyframe timing, a hand path that clears the body, and an exported animation clip. reference timing comes from a research dataset of recorded signs.
 
 seventeen tools are available to the model on these jobs: file tools (`list_files`, `read_file`, `search_text`, `write_file`, `edit_file`), project tools (`set_layout`, `run_fit`, `apply_fit`, `run_tests`, `run_checks`, `run_gate`, `export_clip`, `verify_clip`, and three more), and `finish`.
 
-a finished `goodbye` job, from `runs/ergo-agent-20261204-r5/goodbye/`:
+a finished `goodbye` job, from [`runs/ergo-agent-20261204-r5/goodbye/`](runs/ergo-agent-20261204-r5/goodbye/):
 
 | turn   | model called                                                      | harness returned                                                            |
 | ------ | ----------------------------------------------------------------- | --------------------------------------------------------------------------- |
@@ -137,17 +143,19 @@ of 13 agent jobs, from the 8 agent runs that wrote task reports, 7 finished at $
 ![chart of the 13 jobs: one bar per job in turns, finished and blocked in two colors, cost at each bar end](assets/charts/ergo-jobs-1076x743.png)
 _7 finished · 6 blocked · $0.9018 over 187 turns_
 
+![flair: five billing meters on a baseline](assets/flair/flair-billing.svg)
+
 ## Billing: cents per token, credits per task, dollars per gpu hour
 
 _five setups with five billing units, all prices in us dollars; idle time is free on two and billed on the rest._
 
-| setup                                | billing unit                   | when idle                             | numbers in this section               |
-| ------------------------------------ | ------------------------------ | ------------------------------------- | ------------------------------------- |
-| aws serverless: amazon bedrock       | per input and output token     | no charge                             | measured (`runs/`) and aws price list |
-| subscription: kiro cli               | kiro credits, plan then add-on | no charge beyond the plan fee         | kiro price list                       |
-| aws self-hosted: ec2 or sagemaker ai | per instance hour              | billed until deleted                  | aws price list and memory math        |
-| local self-hosted                    | owned hardware and power       | hardware already paid                 | memory math                           |
-| trainable: sagemaker hyperpod lora   | per cluster instance hour      | cluster instances bill while they run | sagemaker docs and price list         |
+| setup                                | billing unit                   | when idle                             | numbers in this section                               |
+| ------------------------------------ | ------------------------------ | ------------------------------------- | ----------------------------------------------------- |
+| aws serverless: amazon bedrock       | per input and output token     | no charge                             | measured ([runs/](runs/README.md)) and aws price list |
+| subscription: kiro cli               | kiro credits, plan then add-on | no charge beyond the plan fee         | kiro price list                                       |
+| aws self-hosted: ec2 or sagemaker ai | per instance hour              | billed until deleted                  | aws price list and memory math                        |
+| local self-hosted                    | owned hardware and power       | hardware already paid                 | memory math                                           |
+| trainable: sagemaker hyperpod lora   | per cluster instance hour      | cluster instances bill while they run | sagemaker docs and price list                         |
 
 a per-hour machine costs the same whether it serves one request or a thousand, so per-token and per-hour prices do not compare directly.
 
@@ -165,7 +173,7 @@ _five meters · two idle at $0 · every rate shown_
 
 prices are per million tokens, from the [aws model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html). standard, flex, and batch tiers cost the same. published posts that quote "$1 and $3" are quoting the global profile. bedrock serves ergo through four apis: converse, invokemodel, responses, and openai-compatible chat completions.
 
-measured, from `runs/`:
+measured, from [runs/](runs/README.md):
 
 - one hello message: 68 tokens in, 67 out, 841 ms, about $0.0003.
 - one tool call at `maxTokens` 1024: about $0.0025.
@@ -212,11 +220,11 @@ headless syntax: [kiro headless documentation](https://kiro.dev/docs/cli/headles
 
 precision decides the hardware. mxfp4 and mxfp8 store each parameter in 4 or 8 bits, in blocks that share a scale factor; bf16 uses 16 bits. fewer bits mean a smaller download and less gpu memory, at some cost to accuracy.
 
-| precision | repository              | download size |
-| --------- | ----------------------- | ------------- |
-| mxfp4     | `Amazon-FMR/Ergo`       | 626 gb        |
-| mxfp8     | `Amazon-FMR/Ergo-mxfp8` | 1.17 tb       |
-| bf16      | `Amazon-FMR/Ergo-bf16`  | 2.22 tb       |
+| precision | repository                                                              | download size |
+| --------- | ----------------------------------------------------------------------- | ------------- |
+| mxfp4     | [`Amazon-FMR/Ergo`](https://huggingface.co/Amazon-FMR/Ergo)             | 626 gb        |
+| mxfp8     | [`Amazon-FMR/Ergo-mxfp8`](https://huggingface.co/Amazon-FMR/Ergo-mxfp8) | 1.17 tb       |
+| bf16      | [`Amazon-FMR/Ergo-bf16`](https://huggingface.co/Amazon-FMR/Ergo-bf16)   | 2.22 tb       |
 
 the full weights must fit in gpu memory with room left for the kv cache (working memory for the current context), activations, and the serving program. headroom is gpu memory minus weight size:
 
@@ -262,6 +270,8 @@ aws publishes a lora recipe for fine-tuning ergo on sagemaker hyperpod. lora tra
 ![billing ladder: bedrock cents and kiro credits per use above, hourly gpu, owned hardware, and hyperpod training per hour below, all in us dollars](assets/charts/ergo-billing-ladder-1076x743.png)
 _cents per use · us dollars per hour · every source labeled_
 
+![flair: path detouring around a block](assets/flair/flair-limits.svg)
+
 ## Limits and workarounds
 
 _every block rule in one place._
@@ -279,13 +289,15 @@ _every block rule in one place._
 
 custom model import would bill per custom model unit (cmu), a slice of serving capacity; bedrock sets the cmu count at import time from the model's architecture, size, and context length. in us-west-2, inference is $0.05718 per cmu per minute, metered in 5-minute windows from the first call and scaling to zero after 5 idle minutes, with a cold start of tens of seconds; storage is $1.95 per cmu per month; importing is free. aws sizes a llama 3.1 70b model with 128k context at 8 cmus: $0.457 a minute, about $27.45 an hour while active. prices: aws price list api (service `AmazonBedrock`, us-west-2, checked 2026-12-10) and the [bedrock pricing page](https://aws.amazon.com/bedrock/pricing/).
 
+![flair: ledger ticks passing a gate](assets/flair/flair-contributors.svg)
+
 ## For contributors: measured numbers trace to committed logs
 
 _how runs are recorded, checked, and compared._
 
 ### runs are logged, redacted, and rolled into a ledger
 
-every run writes text logs under `runs/`, committed with the code. writers redact local paths and account ids, `bin/check` blocks secrets, and `python3 -m ergo_lab.runlog ledger runs` rolls every call and task into `runs/ledger/`. [run logs](docs/run-logs.md) covers the fields, the rules, and the loop for comparing one change at a time.
+every run writes text logs under [runs/](runs/README.md), committed with the code. writers redact local paths and account ids, [`bin/check`](bin/check) blocks secrets, and `python3 -m ergo_lab.runlog ledger runs` rolls every call and task into [`runs/ledger/`](runs/ledger/). [run logs](docs/run-logs.md) covers the fields, the rules, and the loop for comparing one change at a time.
 
 ### bin/check gates every push
 
@@ -294,7 +306,7 @@ bin/check
 bin/install-hooks
 ```
 
-`bin/check` runs ruff formatting, ruff lint, pytest, the run log check, shellcheck, and shfmt. `bin/install-hooks` installs the tracked pre-push hook into this repository's git directory only and leaves any global hooks path alone. there is no hosted ci.
+[`bin/check`](bin/check) runs ruff formatting, ruff lint, pytest, the run log check, shellcheck, and shfmt. [`bin/install-hooks`](bin/install-hooks) installs the tracked pre-push hook into this repository's git directory only and leaves any global hooks path alone. there is no hosted ci.
 
 a standard-library probe checks that kiro lists ergo and sends one fixed prompt with no tools. the probe makes no aws call and reads no credentials.
 
@@ -307,7 +319,7 @@ python3 -m ergo_lab smoke
 
 ### three evaluation tracks share one fixture pipeline
 
-`evals/tasks.json` defines three tracks: a small fixture test on bedrock, the aws self-hosted smoke test on mxfp4 weights, and a task comparison of the two. the fixture test checks the pipeline end to end: retrieval, prompt building, patch application, verification, and result rows.
+[`evals/tasks.json`](evals/tasks.json) defines three tracks: a small fixture test on bedrock, the aws self-hosted smoke test on mxfp4 weights, and a task comparison of the two. the fixture test checks the pipeline end to end: retrieval, prompt building, patch application, verification, and result rows.
 
 ### the ember workshop uses ergo only behind the scenes
 
@@ -325,26 +337,28 @@ the december 17 ember workshop stays meta-only. behind the scenes, lab-pack test
 - [dispatch plan](docs/ergo-dispatch-plan.md) and [blog plan](docs/ergo-blog-plan.md): roles and the write-up outline.
 - [STATUS.md](STATUS.md): dated results and open gaps.
 
+![flair: model index grid with retired rows](assets/flair/flair-reference.svg)
+
 ## Reference: amazon models on bedrock
 
 _every first-party model, checked 2026-12-05 against the aws [models at a glance](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html) index, each model card, and the [model lifecycle (legacy)](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html) page._
 
 ### active
 
-| model                          | model id                                                     | does                                                             | launched   |
-| ------------------------------ | ------------------------------------------------------------ | ---------------------------------------------------------------- | ---------- |
-| ergo 1.0                       | profiles `us.amazon.ergo-1.0`, `global.amazon.ergo-1.0`      | text to text, agentic coding                                     | 2026-12-01 |
-| nova pro                       | `amazon.nova-pro-v1:0`; us profile `us.amazon.nova-pro-v1:0` | text, image, video to text; 300k context                         | 2024-12-05 |
-| nova lite                      | see model card                                               | text, image, video to text; 300k context                         | 2024-12-05 |
-| nova micro                     | `amazon.nova-micro-v1:0`                                     | text to text; 128k context                                       | 2024-12-05 |
-| nova 2 lite                    | see model card                                               | text, image, video to text; 1m context; optional reasoning       | 2025-12-02 |
-| nova multimodal embeddings     | `amazon.nova-2-multimodal-embeddings-v1:0`                   | text, image, audio, video to vector; us-east-1 and us-gov-west-1 | 2025-10-28 |
-| nova 2 sonic                   | see model card                                               | speech to speech                                                 | 2025-12-02 |
-| nova 2.5 sonic                 | see model card                                               | speech to speech, with tool calling                              | 2026-10-05 |
-| titan text embeddings v2       | `amazon.titan-embed-text-v2:0`                               | text to vector; 8k context                                       | 2024-04-30 |
-| titan embeddings g1 - text     | `amazon.titan-embed-text-v1`                                 | text to vector; 8k context                                       | 2023-09-28 |
-| titan embeddings g1 - text v2  | `amazon.titan-embed-g1-text-02`                              | text to vector; 8k context                                       |            |
-| titan multimodal embeddings g1 | `amazon.titan-embed-image-v1`                                | text and image to vector                                         | 2023-11-29 |
+| model                          | model id                                                                                    | does                                                             | launched   |
+| ------------------------------ | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ---------- |
+| ergo 1.0                       | profiles `us.amazon.ergo-1.0`, `global.amazon.ergo-1.0`                                     | text to text, agentic coding                                     | 2026-12-01 |
+| nova pro                       | `amazon.nova-pro-v1:0`; us profile `us.amazon.nova-pro-v1:0`                                | text, image, video to text; 300k context                         | 2024-12-05 |
+| nova lite                      | [models at a glance](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html) | text, image, video to text; 300k context                         | 2024-12-05 |
+| nova micro                     | `amazon.nova-micro-v1:0`                                                                    | text to text; 128k context                                       | 2024-12-05 |
+| nova 2 lite                    | [models at a glance](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html) | text, image, video to text; 1m context; optional reasoning       | 2025-12-02 |
+| nova multimodal embeddings     | `amazon.nova-2-multimodal-embeddings-v1:0`                                                  | text, image, audio, video to vector; us-east-1 and us-gov-west-1 | 2025-10-28 |
+| nova 2 sonic                   | [models at a glance](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html) | speech to speech                                                 | 2025-12-02 |
+| nova 2.5 sonic                 | [models at a glance](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html) | speech to speech, with tool calling                              | 2026-10-05 |
+| titan text embeddings v2       | `amazon.titan-embed-text-v2:0`                                                              | text to vector; 8k context                                       | 2024-04-30 |
+| titan embeddings g1 - text     | `amazon.titan-embed-text-v1`                                                                | text to vector; 8k context                                       | 2023-09-28 |
+| titan embeddings g1 - text v2  | `amazon.titan-embed-g1-text-02`                                                             | text to vector; 8k context                                       |            |
+| titan multimodal embeddings g1 | `amazon.titan-embed-image-v1`                                                               | text and image to vector                                         | 2023-11-29 |
 
 ### outside bedrock
 

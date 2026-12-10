@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1076 48" fill="none" role="img" aria-hidden="true">
+<style>
+.h{stroke:#949eaa;stroke-width:1.5}
+.f{fill:#e9e6dc}
+.o{fill:none;stroke:#949eaa;stroke-width:1.5}
+@media (prefers-color-scheme:light){.h{stroke:#3a4656}.f{fill:#171d25}.o{stroke:#3a4656}}
+</style>
+<line class="h" x1="8" y1="44" x2="1068" y2="44"/>
+<rect class="f" x="514" y="6" width="8" height="8"/>
+<rect class="f" x="527" y="6" width="8" height="8"/>
+<rect class="f" x="540" y="6" width="8" height="8"/>
+<rect class="f" x="553" y="6" width="8" height="8"/>
+<rect class="f" x="514" y="19" width="8" height="8"/>
+<rect class="f" x="527" y="19" width="8" height="8"/>
+<rect class="f" x="540" y="19" width="8" height="8"/>
+<rect class="f" x="553" y="19" width="8" height="8"/>
+<rect class="o" x="514" y="32" width="8" height="8"/>
+<rect class="o" x="527" y="32" width="8" height="8"/>
+<rect class="o" x="540" y="32" width="8" height="8"/>
+<rect class="o" x="553" y="32" width="8" height="8"/>
+</svg>
