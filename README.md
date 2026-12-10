@@ -24,7 +24,8 @@ one request can hold 1,048,576 tokens of input, enough for a large repository. o
 
 the aws model card gives a knowledge cutoff of may 2026, and the hugging face card says june 2026. ergo ships under the amazon ergo open-weights license, which allows commercial use under amazon's acceptable use policy. sources: [hugging face model card](https://huggingface.co/Amazon-FMR/Ergo), [aws bedrock model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html), [aws product page](https://aws.amazon.com/products/ergo/).
 
-> **image request:** mixture of experts diagram. one token entering a router, 8 of 256 expert blocks lit plus 1 always-on block, the other blocks dark but still present in memory.
+![mixture of experts: one token through a router, 8 of 256 blocks lit plus 1 always-on](assets/charts/ergo-moe-1076x743.png)
+_one token in · 8 of 256 lit · 1 shared always on · 247 dark in memory_
 
 ### companion amazon models
 
@@ -70,7 +71,8 @@ an agent harness turns ergo into a coding agent. the harness in this repo, `ergo
 
 one round of this loop is a turn. a job ends when ergo calls `finish`, or blocks when it hits its turn limit. the harness records whether the tests, checks, and gate passed; ergo's own summary of its work does not count as a pass.
 
-> **image request:** the agent loop. harness and ergo passing three things in a circle: task plus tools, a tool call, the tool output. a turn counter beside the loop.
+![agent loop: harness and ergo passing task plus tools, a tool call, and the tool output, with a turn counter beside](assets/charts/ergo-agent-loop-1076x743.png)
+_task + tools · tool call · tool output · finish or cap_
 
 ### settings that decide whether a job finishes
 
@@ -113,7 +115,8 @@ a finished `goodbye` job, from `runs/ergo-agent-20261204-r5/goodbye/`:
 
 9 turns, 10 tool calls, $0.022 in model fees.
 
-> **image request:** the goodbye job as a strip of 9 frames, one per turn, each showing the tool name and a one-word result. last frame: the exported character mid-wave.
+![goodbye job as a strip of 9 frames, one per turn, each with the tool name and a one-word result](assets/charts/ergo-goodbye-strip-1076x743.png)
+_9 turns · 10 tool calls · $0.022 on bedrock_
 
 ### other logged job types
 
@@ -125,7 +128,8 @@ a finished `goodbye` job, from `runs/ergo-agent-20261204-r5/goodbye/`:
 
 all logged runs used amazon bedrock in us-west-2 through `us.amazon.ergo-1.0`. 13 agent jobs, from the 8 agent runs that wrote task reports, cost $0.9018 in model fees over 187 turns ([field notes](docs/bedrock-fleet-field-notes.md)). 7 finished, at $0.0195 to $0.0925 each. 6 ended blocked: each hit its turn limit and wrote nothing, at $0.038 to $0.1737 each. blocked jobs tended to cost more than finished ones. every logged bedrock call, across 33 run folders, totals $5.377 ([run logs](docs/run-logs.md)).
 
-> **image request:** chart of the 13 jobs. one bar per job, length in turns, finished jobs and blocked jobs in two colors, cost printed at the end of each bar.
+![chart of the 13 jobs: one bar per job in turns, finished and blocked in two colors, cost at each bar end](assets/charts/ergo-jobs-1076x743.png)
+_7 finished · 6 blocked · $0.9018 over 187 turns_
 
 ## Running ergo: five setups and their bills
 
@@ -141,7 +145,8 @@ _per-token, per-credit, and per-hour options, from a few cents to a gpu cluster.
 
 per-token and per-hour prices do not compare directly. a per-hour machine costs the same whether ergo handles one request or a thousand.
 
-> **image request:** the five setups as five doors in a row, each labeled with its billing unit: per token, per credit, per hour, owned hardware, per training hour.
+![the five setups as five doors in a row: per token, per credit, per hour, owned hardware, per training hour](assets/charts/ergo-five-doors-1076x743.png)
+_five doors · five bills · same weights_
 
 ### aws serverless: amazon bedrock
 
@@ -211,7 +216,8 @@ the full weights must fit in gpu memory, with room left for the kv cache (the mo
 
 bf16 needs a p6e-gb200 ultraserver or a multi-node layout. these fits are memory math, not tested serving setups; the model card names no minimum gpu setup. the card documents two serving programs, `vllm serve "Amazon-FMR/Ergo"` and `python3 -m sglang.launch_server --model-path "Amazon-FMR/Ergo"`.
 
-> **image request:** three weight blocks (626 gb, 1,170 gb, 2,220 gb) set into two gpu trays (1,128 gb and 1,432 gb), showing which fit and the headroom left in each.
+![three weight blocks set into two gpu trays, showing which fit and the headroom left in each](assets/charts/ergo-weight-trays-1076x743.png)
+_626 / 1170 / 2220 gb · trays 1128 / 1432 gb · math, not serving_
 
 on-demand prices in us-west-2, for the mxfp4 node:
 
