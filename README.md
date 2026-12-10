@@ -85,6 +85,7 @@ _task + tools · tool call · tool output · finish or cap_
 at 256 the hidden reasoning spends the whole reply budget, so the tool call never arrives and 7 of 8 parallel workers return nothing. at 1024 the same reasoning leaves room, so the tool call ships: 1024 is the floor for any tool use.
 
 ![two maxtokens caps to scale: 256 filled by reasoning with no tool call, 1024 with room to ship one, each with a measured example](assets/charts/ergo-maxtokens-budget-1076x743.png)
+_256 chokes · 1024 clears · one measured example each_
 
 ### worked example: a sign animation job finished in 9 turns for $0.022
 
