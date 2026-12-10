@@ -1,6 +1,6 @@
 # Getting to Know the Amazon Ergo Open-Weight Coding Model
 
-a finished agent job on amazon ergo 1.0 costs 2 to 9 cents on amazon bedrock. the same model, handed an unsplit readme, burned 24 turns and wrote nothing, and self-hosting its public weights starts at 8 h200 gpus for $63.296 an hour. task size, output budget, and billing unit decide which of those outcomes a team gets. measured numbers on this page come from the bedrock run logs committed in `runs/`; estimates and published prices are labeled as such, and [references](docs/references/README.md) archives 39 published sources with what each adds.
+a finished agent job on amazon ergo 1.0 costs 2 to 9 cents on amazon bedrock. the same model, handed an unsplit readme, burned 24 turns and wrote nothing, and self-hosting its public weights starts at 8 h200 gpus for $63.296 an hour. task size, output budget, and billing unit decide which of those outcomes a team gets. measured numbers on this page come from the bedrock run logs committed in `runs/`; estimates and published prices are labeled as such, and [references](docs/references/README.md) archives 41 published sources with what each adds.
 
 > **image request:** hero. two paths from one workbench: a short chunked job finishing with a green test bar and a few coins, and a long unsplit job looping with an empty page beside a rack of gpus and a running meter. no numbers in the image.
 
@@ -33,17 +33,18 @@ strong fits are code work that a test can check: feature work, refactors, migrat
 
 weak fits are merges without review (amazon says first-try accuracy trails the strongest closed models and recommends verifying output; palo alto networks measured credential leaks in 7.9% and installs of packages that do not exist in 9.5% of its security tests), simple high-volume calls where fixed reasoning adds cost and no value, and general-knowledge or scientific questions that need the strongest available model.
 
-### pictures, short-text sorting, and vectors go to other amazon models
+### pictures, short-text sorting, vectors, and browser steps go to other amazon models
 
-pictures, cheap text sorting, and search vectors go to other amazon models on bedrock.
+pictures, cheap text sorting, and search vectors go to other amazon models on bedrock. browser steps go to nova act, a separate aws service.
 
-| model                      | model id                                   | what the model does                                                                 | typical role next to ergo                                                                                                                                                                                                                                                                               |
-| -------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| nova pro                   | `us.amazon.nova-pro-v1:0`                  | reads text, images, and video; writes text                                          | judges images. for rendered poses, a composite view with a strict pass or fail answer passed where a single view with a loose answer misjudged a known good pose                                                                                                                                        |
-| nova lite, nova 2 lite     | see model cards                            | same inputs as nova pro, cheaper and less capable                                   | pre-screens large image batches before a stronger judge; never gives the final pass                                                                                                                                                                                                                     |
-| nova micro                 | `us.amazon.nova-micro-v1:0`                | text in, text out; the fastest and cheapest nova                                    | sorts and labels short text. on 2026-12-09 one call labeled a readme-typo ticket as docs: 25 tokens in, 2 out, 1.4 seconds. an on-demand call to the plain model id `amazon.nova-micro-v1:0` is rejected because it names no inference profile; the same call through `us.amazon.nova-micro-v1:0` works |
-| titan text embeddings v2   | `amazon.titan-embed-text-v2:0`             | turns text into a vector, a list of numbers where similar text gets similar numbers | picks which files go into a prompt. on 2026-12-09 one sentence returned a 1024-number vector in 1.9 seconds                                                                                                                                                                                             |
-| nova multimodal embeddings | `amazon.nova-2-multimodal-embeddings-v1:0` | turns text, images, audio, or video into vectors                                    | search across mixed media. the [model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html) lists us-east-1 and us-gov-west-1, not us-west-2                                                                                             |
+| model                      | model id                                                     | what the model does                                                                                                     | typical role next to ergo                                                                                                                                                                                                                                                                               |
+| -------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| nova pro                   | `us.amazon.nova-pro-v1:0`                                    | reads text, images, and video; writes text                                                                              | judges images. for rendered poses, a composite view with a strict pass or fail answer passed where a single view with a loose answer misjudged a known good pose                                                                                                                                        |
+| nova lite, nova 2 lite     | see model cards                                              | same inputs as nova pro, cheaper and less capable                                                                       | pre-screens large image batches before a stronger judge; never gives the final pass                                                                                                                                                                                                                     |
+| nova micro                 | `us.amazon.nova-micro-v1:0`                                  | text in, text out; the fastest and cheapest nova                                                                        | sorts and labels short text. on 2026-12-09 one call labeled a readme-typo ticket as docs: 25 tokens in, 2 out, 1.4 seconds. an on-demand call to the plain model id `amazon.nova-micro-v1:0` is rejected because it names no inference profile; the same call through `us.amazon.nova-micro-v1:0` works |
+| titan text embeddings v2   | `amazon.titan-embed-text-v2:0`                               | turns text into a vector, a list of numbers where similar text gets similar numbers                                     | picks which files go into a prompt. on 2026-12-09 one sentence returned a 1024-number vector in 1.9 seconds                                                                                                                                                                                             |
+| nova multimodal embeddings | `amazon.nova-2-multimodal-embeddings-v1:0`                   | turns text, images, audio, or video into vectors                                                                        | search across mixed media. the [model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html) lists us-east-1 and us-gov-west-1, not us-west-2                                                                                             |
+| nova act                   | `nova-act-latest`, through the nova act service, not bedrock | drives a chromium browser from plain-language steps and returns structured results; built on a custom nova 2 lite model | clicks through a web ui that ergo built and reports what it found, since ergo cannot read screenshots. not tested here. us-east-1 only, see the [user guide](https://docs.aws.amazon.com/nova-act/latest/userguide/what-is-nova-act.html)                                                               |
 
 none of these models draws or edits pictures. every amazon model on bedrock is in the [reference tables](#reference-amazon-models-on-bedrock) at the end.
 
@@ -108,7 +109,7 @@ total: 9 turns, 10 tool calls, $0.022 in model fees.
 
 ### docs and pipeline jobs, and a context test that found no gain
 
-- **docs.** audit and rewrite a repo readme, then write an agent guide for it, with writes limited to named files. 11 runs cost $1.3567.
+- **docs.** audit and rewrite a repo readme, then write an agent guide for it, with writes limited to named files. 6 runs and 14 tasks logged $2.0389 in model calls.
 - **pipeline.** parallel agents write scoring heuristics, a context builder, and a joint-range checking script, then generate candidate hand poses for one sign.
 - **one small edit, with and without extra context.** six runs, 2 per setup, all passed the citation check. without extra context: 4 to 5 turns, $0.0076 to $0.0103 each. with extra context: 9 turns at about $0.02 each, then 6 to 7 turns at $0.0083 to $0.0095 after a prompt fix. at this size, extra context gave no gain.
 
@@ -288,7 +289,7 @@ the december 17 ember workshop stays meta-only. behind the scenes, lab-pack test
 
 ### deeper docs by topic
 
-- [references](docs/references/README.md): 39 published sources on ergo, summarized, with findings across them and open conflicts.
+- [references](docs/references/README.md): 41 published sources on ergo and the models around it, summarized, with findings across them and open conflicts.
 - [bedrock fleet field notes](docs/bedrock-fleet-field-notes.md): every measured bedrock number.
 - [run logs](docs/run-logs.md): what each run records, the ledger, and the improvement loop.
 - [cost and usage projections](docs/cost-and-usage-projections.md): monthly bedrock estimates, hosting and training scenarios, teardown.
@@ -318,6 +319,10 @@ _every first-party model, checked 2026-12-05 against the aws [models at a glance
 | titan embeddings g1 - text     | `amazon.titan-embed-text-v1`                                 | text to vector; 8k context                                       | 2023-09-28 |
 | titan embeddings g1 - text v2  | `amazon.titan-embed-g1-text-02`                              | text to vector; 8k context                                       |            |
 | titan multimodal embeddings g1 | `amazon.titan-embed-image-v1`                                | text and image to vector                                         | 2023-11-29 |
+
+### outside bedrock
+
+nova act is an aws service for browser agents, separate from bedrock, so it is missing from the bedrock model index. the python sdk installs with `pip install nova-act` (python 3.10 or later) and passes `nova-act-latest` as the model id. calls authenticate with an api key from [nova.amazon.com/act](https://nova.amazon.com/act) or with iam. the browser runs on your machine or in amazon bedrock agentcore browser, and each step goes to the managed service in us-east-1. aws documents nova act only as a managed service, with no self-hosted option. sources: the [user guide](https://docs.aws.amazon.com/nova-act/latest/userguide/what-is-nova-act.html) and the [sdk readme](https://github.com/aws/nova-act).
 
 ### retired
 

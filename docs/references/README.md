@@ -2,7 +2,7 @@
 
 an archive of published sources on amazon ergo, read 2026-12-10, with what they add to the [readme](../../README.md). each source has its own entry (url, summary, facts with numbers, conflicts with the readme) in one of three files:
 
-- [official sources](official.md): aws documentation, the aws product page, the amazon launch post, the aws news blog, and partner posts from nvidia and palo alto networks. 8 sources.
+- [official sources](official.md): aws documentation, the aws product page, the amazon launch post, the aws news blog, partner posts from nvidia and palo alto networks, and the nova act user guide and sdk. 10 sources.
 - [aws builder center posts, part 1](builder-center-1.md): 16 community posts.
 - [aws builder center posts, part 2](builder-center-2.md): 15 community posts.
 
