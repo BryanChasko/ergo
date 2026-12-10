@@ -2,13 +2,13 @@
 
 ## 2026-12-10 backlog closeout
 
-- public guide: https://github.com/BryanChasko/ergo-guide is public with no private history. its check passes 74 tests, `scripts/check_public.py` reports 0 findings, and gitleaks finds no leaks. dependabot pr 1 and sync prs 2 and 3 are merged.
+- guide: all work stays in https://github.com/BryanChasko/ergo. the separate public mirror created during this session was deleted; no second repo is used.
 - blog: chasko-labs/writing-private#237 is merged at d016e65. the draft keeps the blocked qualification study separate from later agent runs. its three image urls and two public guide links return 200.
 - branches: 25 merged agent branches are pruned. probe branches `agent/20261210-nova-act-measured` and `agent/20261210-probe-docs` remain because they have no merged pr; their content is already in main. a closed figure-pr branch from another session and open prs 67 and 69 are left for their authors.
 
 ## 2026-12-10 public guide link
 
-- public copy is live at https://github.com/BryanChasko/ergo-guide with no private history. the readme and 74 tests pass there; the public scan reports 0 findings and gitleaks reports no leaks. the working repo stays private. poll links use the public guide, not the private `runs/` tree.
+- repo link: https://github.com/BryanChasko/ergo. the repo remains private. making it public exposes every earlier commit, including raw transcripts and the old test fixture, so visibility needs bryan's explicit approval.
 
 ## 2026-12-10 public-readiness pass
 
