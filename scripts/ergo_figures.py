@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """ergo_figures.py - code-drawn figures for the ergo README.
 
-Flat-slate figure set: deep slate ground, bone shapes, amber #ff9900
-only for the measured signal. Fragments only, no sentences. Every cost
-states its hosting path. Numbers come from the committed ledger rows
-under runs/ledger/ and the README fit table; nothing is invented.
+Scene-backed figure set: every number, bar, and label draws here in
+code over a veiled scene plate from assets/scenes/. The plate paints
+only unmeasured atmosphere (no text, digits, dials, or data shapes);
+each foot names what is painted versus measured. Fragments only, no
+sentences. Every cost states its hosting path. Numbers come from the
+committed ledger rows under runs/ledger/ and the README fit table;
+nothing is invented.
 
   python3 scripts/ergo_figures.py [OUT_DIR]
 
@@ -64,6 +67,36 @@ def mreg(size):
 def canvas(w, h):
     img = Image.new("RGB", (w, h), GROUND)
     return img, ImageDraw.Draw(img)
+
+
+SCENES = pathlib.Path(__file__).resolve().parent.parent / "assets" / "scenes"
+
+
+def scene_base(name, w, h, veil):
+    """Cover-fit a committed scene plate, then veil it toward GROUND.
+
+    The plate paints only unmeasured atmosphere; all data draws on top
+    in code. Treatments per plate (veil factor, scrims) were set by the
+    scene fleet and are recorded at each call site.
+    """
+    scene = Image.open(SCENES / name).convert("RGB")
+    sw, sh = scene.size
+    scale = max(w / sw, h / sh)
+    scene = scene.resize((round(sw * scale), round(sh * scale)), Image.LANCZOS)
+    left = (scene.width - w) // 2
+    top = (scene.height - h) // 2
+    scene = scene.crop((left, top, left + w, top + h))
+    return Image.blend(scene, Image.new("RGB", (w, h), GROUND), veil)
+
+
+def scrims(img, rects):
+    """Lay translucent GROUND scrims under a later data layer."""
+    ov = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    od = ImageDraw.Draw(ov)
+    for rect, alpha in rects:
+        od.rectangle(rect, fill=GROUND + (alpha,))
+    img.paste(Image.alpha_composite(img.convert("RGBA"), ov).convert("RGB"))
+    return ImageDraw.Draw(img)
 
 
 def header(d, headline, sub, x0=X0):
@@ -188,7 +221,8 @@ def moe(out):
 
 
 def agent_loop(out):
-    img, d = canvas(W6, H6)
+    img = scene_base("agent-loop.png", W6, H6, 0.30)
+    d = ImageDraw.Draw(img)
     _ov = Image.new("RGBA", img.size, (0, 0, 0, 0))
     _od = ImageDraw.Draw(_ov)
     for _yy in range(160, 310, 20):
@@ -204,7 +238,7 @@ def agent_loop(out):
     d.text((X0, 34), "three passes per turn", font=bold(38), fill=BONE, anchor="la")
     d.text((X0, 90), "agent loop · one worktree per job", font=reg(23), fill=DIM, anchor="la")
     d.line([(X0, 134), (X1, 134)], fill=PANEL_LINE, width=2)
-    foot(d, "turn ends at finish or cap", 696)
+    foot(d, "turn ends at finish or cap · backdrop painted", 696)
     box(
         d,
         [X0, 330, 264, 470],
@@ -260,7 +294,8 @@ GOODBYE_TURNS = [
 
 
 def goodbye_strip(out):
-    img, d = canvas(W6, H6)
+    img = scene_base("goodbye.jpg", W6, H6, 0.62)
+    d = ImageDraw.Draw(img)
     header(d, "goodbye sign clip in 9 turns", "one row per tool call")
     foot(
         d,
@@ -269,7 +304,7 @@ def goodbye_strip(out):
         amber_span=(
             "hosted on bedrock · ",
             "$0.022",
-            " model fees · runs/ergo-agent-20261204-r5/goodbye",
+            " · runs/ergo-agent-20261204-r5/goodbye · backdrop painted",
         ),
     )
     for i, (turn, tool, result) in enumerate(GOODBYE_TURNS):
@@ -316,9 +351,18 @@ SPLIT = {"shards": 3, "lines_each": 220, "turns_each": 5, "whole_turns": 24, "wh
 
 
 def split_unsplit(out):
-    img, d = canvas(W_HERO, H_HERO)
+    img = scene_base("split.jpg", W_HERO, H_HERO, 0.52)
+    d = scrims(
+        img,
+        [
+            ([0, 0, W_HERO, 150], 228),
+            ([0, 440, W_HERO, H_HERO], 228),
+            ([0, 150, W_HERO, 440], 110),
+            ([600, 150, W_HERO, 440], 130),
+        ],
+    )
     header(d, "split finishes · unsplit stalls", "one readme audit")
-    foot(d, "hosted on bedrock · field notes · 6 runs", 448)
+    foot(d, "hosted on bedrock · field notes · 6 runs · backdrop painted", 448)
     d.line([(538, 160), (538, 424)], fill=PANEL_LINE, width=2)
     for ty in (210, 300, 352, 400):
         d.line([(533, ty), (543, ty)], fill=FAINT, width=2)
@@ -366,9 +410,15 @@ LADDER = [
 
 
 def billing_ladder(out):
-    img, d = canvas(W6, H6)
+    img = scene_base("ladder.png", W6, H6, 0.55)
+    d = ImageDraw.Draw(img)
     header(d, "cents per use · us dollars per hour", "five setups · two billing units")
-    foot(d, "no shared axis · sources: runs, aws and kiro price lists, sagemaker docs", 698)
+    foot(
+        d,
+        "no shared axis · sources: runs, aws and kiro price lists,"
+        " sagemaker docs · backdrop painted",
+        698,
+    )
     rows = [180, 268, 404, 506, 598]
     steps = [0, 36, 90, 126, 162]
     for (setup, unit, price, note, measured), y, step in zip(LADDER, rows, steps, strict=True):
@@ -407,9 +457,19 @@ BUDGET = {
 
 
 def maxtokens_budget(out):
-    img, d = canvas(W6, H6)
+    # budget.jpg ships pre-darkened (edge props shrunk, opening crushed,
+    # veiled 0.70); scrims below leave the tiny edge props visible.
+    img = scene_base("budget.jpg", W6, H6, 0.0)
+    d = scrims(
+        img,
+        [
+            ([0, 0, W6, 150], 235),
+            ([0, 150, W6, 628], 130),
+            ([58, 628, 1012, H6], 235),
+        ],
+    )
     header(d, "256 chokes · 1024 clears", "reasoning counts against the cap")
-    foot(d, "caps exact to scale · fills illustrative · outcomes measured", 688)
+    foot(d, "caps exact to scale · fills illustrative · outcomes measured · backdrop painted", 688)
     d.text((460, 380), "1 to 4", font=mreg(20), fill=FAINT, anchor="ma")
     d.rectangle([180, 510, 300, 630], outline=BONE, width=3)
     d.rectangle([183, 513, 297, 627], fill=DARK_BLOCK)
@@ -443,7 +503,8 @@ def maxtokens_budget(out):
 
 
 def jobs(out):
-    img, d = canvas(W6, H6)
+    img = scene_base("jobs.jpg", W6, H6, 200 / 255)
+    d = ImageDraw.Draw(img)
     _ov = Image.new("RGBA", img.size, (0, 0, 0, 0))
     _od = ImageDraw.Draw(_ov)
     for _yy in range(648, 690, 20):
@@ -462,7 +523,12 @@ def jobs(out):
         anchor="la",
     )
     d.line([(X0, 134), (X1, 134)], fill=PANEL_LINE, width=2)
-    foot(d, "8 agent runs · ledger tasks + calls · blocked spent more · delivered nothing", 702)
+    foot(
+        d,
+        "8 agent runs · ledger tasks + calls · blocked spent more"
+        " · delivered nothing · backdrop painted",
+        702,
+    )
     bx0, bx1, tmax = 300, 800, 24.0
     top, rowh = 168, 38
     for tm in (0, 6, 12, 18, 24):
@@ -537,7 +603,8 @@ def meter_dial(d, cx, cy, reads_zero):
 
 
 def five_meters(out):
-    img, d = canvas(W6, H6)
+    img = scene_base("meters.jpg", W6, H6, 0.55)
+    d = scrims(img, [([0, 0, W6, 162], 218)])
     _ov = Image.new("RGBA", img.size, (0, 0, 0, 0))
     _od = ImageDraw.Draw(_ov)
     for _yy in range(148, 192, 20):
@@ -568,6 +635,7 @@ def five_meters(out):
         else:
             d.text((cx, 528), idle, font=reg(18), fill=FAINT, anchor="ma")
             d.text((cx, 560), cost, font=mreg(16), fill=BONE, anchor="ma")
+    foot(d, "idle $0 measured · backdrop painted", 660)
     img.save(out)
     return img
 
@@ -584,9 +652,10 @@ WEIGHTS = [
 
 
 def weight_trays(out):
-    img, d = canvas(W6, H6)
+    img = scene_base("trays.jpg", W6, H6, 0.22)
+    d = ImageDraw.Draw(img)
     header(d, "three weights · two 8-gpu nodes", "memory math · zero self-hosted runs")
-    foot(d, "fit = weights in gpu memory · plus room for cache", 694)
+    foot(d, "fit = weights in gpu memory · plus room for cache · backdrop painted", 694)
     base, col_h = 600, 380
     scale = col_h / 2220.0
     groups = [(84, TRAYS[0]), (576, TRAYS[1])]
