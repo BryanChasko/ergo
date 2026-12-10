@@ -132,11 +132,22 @@ def box(d, rect, title, lines, title_font=None, line_font=None, title_fill=BONE)
 def moe(out):
     img, d = canvas(W6, H6)
     header(d, "8 of 256 fire per token", "mixture of experts · all 1.1t params in memory")
-    foot(d, "55b active per token · 1.1t resident · no per-expert charge", 686)
-    box(d, [X0, 210, 300, 330], "one token", ["word piece in"], title_font=bold(26))
+    foot(
+        d,
+        "",
+        682,
+        amber_span=(
+            "",
+            "55b active",
+            " per token · no per-expert charge",
+        ),
+    )
+    box(d, [X0, 210, 300, 330], "one token", ["word piece"], title_font=bold(28), line_font=reg(22))
     arrow(d, (312, 270), (372, 270))
-    box(d, [384, 210, 540, 330], "router", ["picks 8"], title_font=bold(26))
+    d.ellipse([308, 266, 316, 274], fill=BONE)
+    box(d, [384, 210, 540, 330], "router", ["picks 8"], title_font=bold(28), line_font=reg(22))
     arrow(d, (546, 270), (596, 270))
+    d.ellipse([542, 266, 550, 274], fill=BONE)
     gx, gy, step, cell = 620, 168, 24, 20
     lit = {(1, 3), (2, 11), (4, 6), (6, 13), (9, 2), (10, 9), (12, 5), (14, 14)}
     shared = (7, 7)
@@ -150,54 +161,87 @@ def moe(out):
                 d.rectangle([x, y, x + cell, y + cell], fill=BONE)
             else:
                 d.rectangle([x, y, x + cell, y + cell], fill=DARK_BLOCK, outline=PANEL_LINE)
-    d.text((gx, gy + 16 * step + 14), "256 blocks · 16 x 16", font=reg(20), fill=DIM, anchor="la")
+                d.line([(x + 1, y + 1), (x + cell - 1, y + 1)], fill=PANEL_LINE)
+    d.text((gx, gy + 16 * step + 14), "256 blocks · 16 x 16", font=reg(22), fill=DIM, anchor="la")
     legend = [
-        ("8 lit · routed per token", BONE, False),
+        ("8 lit · routed", BONE, False),
         ("1 ringed · shared · always on", BONE, True),
-        ("247 dark · resident in memory", DARK_BLOCK, False),
+        ("247 dark · resident", DARK_BLOCK, False),
     ]
     for i, (text, fill, ring) in enumerate(legend):
         y = 420 + i * 60
         d.rectangle([X0, y, X0 + 28, y + 28], fill=fill, outline=PANEL_LINE)
+        d.rectangle(
+            [X0 + 2, y + 17, X0 + 26, y + 26], fill=PANEL if fill != BONE else (205, 202, 192)
+        )
         if ring:
             d.rectangle([X0 + 9, y + 9, X0 + 19, y + 19], fill=GROUND)
-        d.text((X0 + 44, y - 2), text, font=reg(22), fill=BONE, anchor="la")
-    d.text((X0, 620), "each token · far less compute", font=reg(20), fill=FAINT, anchor="la")
+        d.text((X0 + 44, y - 2), text, font=reg(23), fill=BONE, anchor="la")
+    d.line([(X0, 600), (560, 600)], fill=PANEL_LINE, width=1)
+    d.text((X0, 620), "less compute", font=reg(22), fill=FAINT, anchor="la")
+    for hx in range(640, 1000, 26):
+        for hy in range(610, 672, 26):
+            if (hx // 26 + hy // 26) % 2 == 0:
+                d.ellipse([hx, hy, hx + 3, hy + 3], fill=PANEL_LINE)
     img.save(out)
     return img
 
 
 def agent_loop(out):
     img, d = canvas(W6, H6)
-    header(d, "three passes per turn", "agent loop · one worktree per job")
-    foot(d, "a turn ends at finish · or the turn cap", 686)
+    _ov = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    _od = ImageDraw.Draw(_ov)
+    for _yy in range(160, 310, 20):
+        for _xx in range(70, 260, 20):
+            _od.ellipse([_xx, _yy, _xx + 3, _yy + 3], fill=(102, 112, 126, 26))
+    for _yy in range(614, 670, 20):
+        for _xx in range(70, 760, 20):
+            _od.ellipse([_xx, _yy, _xx + 3, _yy + 3], fill=(102, 112, 126, 26))
+    for _yy in range(580, 670, 20):
+        for _xx in range(840, 1000, 20):
+            _od.ellipse([_xx, _yy, _xx + 3, _yy + 3], fill=(102, 112, 126, 26))
+    img.paste(Image.alpha_composite(img.convert("RGBA"), _ov).convert("RGB"))
+    d.text((X0, 34), "three passes per turn", font=bold(38), fill=BONE, anchor="la")
+    d.text((X0, 90), "agent loop · one worktree per job", font=reg(23), fill=DIM, anchor="la")
+    d.line([(X0, 134), (X1, 134)], fill=PANEL_LINE, width=2)
+    foot(d, "turn ends at finish or cap", 696)
     box(
         d,
         [X0, 330, 264, 470],
         "harness",
-        ["runs tools", "in worktree"],
-        title_font=bold(26),
+        ["runs tools"],
+        title_font=bold(28),
+        line_font=reg(21),
     )
+    d.rounded_rectangle([X0 + 6, 442, 258, 464], radius=6, fill=DARK_BLOCK)
     box(
         d,
         [560, 330, 760, 470],
         "model",
         ["replies with", "tool calls"],
-        title_font=bold(26),
+        title_font=bold(28),
+        line_font=reg(21),
     )
+    d.rounded_rectangle([566, 442, 754, 464], radius=6, fill=DARK_BLOCK)
     path_arrow(d, [(276, 348), (412, 236), (548, 348)])
-    d.text((412, 206), "task + tools", font=mbold(21), fill=BONE, anchor="ma")
+    d.ellipse([273, 345, 279, 351], fill=BONE)
+    d.text((412, 206), "task + tools", font=mbold(23), fill=BONE, anchor="ma")
     arrow(d, (548, 400), (276, 400))
-    d.text((412, 414), "tool call", font=mbold(21), fill=BONE, anchor="ma")
+    d.ellipse([545, 397, 551, 403], fill=BONE)
+    d.text((412, 414), "tool call", font=mbold(23), fill=BONE, anchor="ma")
     path_arrow(d, [(276, 452), (412, 564), (548, 452)])
-    d.text((412, 576), "tool output", font=mbold(21), fill=BONE, anchor="ma")
+    d.ellipse([273, 449, 279, 455], fill=BONE)
+    d.text((412, 576), "tool output", font=mbold(23), fill=BONE, anchor="ma")
     d.rounded_rectangle([830, 230, X1, 560], radius=10, fill=PANEL, outline=PANEL_LINE, width=2)
-    d.text((921, 242), "turn", font=bold(26), fill=BONE, anchor="ma")
+    d.rounded_rectangle([836, 236, X1 - 6, 284], radius=6, fill=DARK_BLOCK)
+    d.text((921, 242), "turn", font=bold(28), fill=BONE, anchor="ma")
     d.text((921, 292), "n + 1", font=mbold(40), fill=BONE, anchor="ma")
-    d.text((921, 362), "each round", font=reg(20), fill=DIM, anchor="ma")
+    d.text((921, 362), "each turn", font=reg(21), fill=DIM, anchor="ma")
     d.line([(862, 408), (980, 408)], fill=PANEL_LINE, width=2)
-    d.text((921, 424), "finish", font=reg(20), fill=DIM, anchor="ma")
-    d.text((921, 452), "or cap", font=reg(20), fill=DIM, anchor="ma")
+    d.line([(862, 402), (862, 414)], fill=PANEL_LINE, width=2)
+    d.line([(980, 402), (980, 414)], fill=PANEL_LINE, width=2)
+    d.text((921, 424), "finish", font=reg(21), fill=DIM, anchor="ma")
+    d.text((921, 452), "or cap", font=reg(21), fill=DIM, anchor="ma")
     img.save(out)
     return img
 
@@ -209,19 +253,19 @@ GOODBYE_TURNS = [
     ("t4", "apply_fit", "keys written"),
     ("t5", "run_tests + run_gate", "171 passed · gate PASS"),
     ("t6", "run_checks", "pytest + lexicon pass"),
-    ("t7", "export_clip", "clip exported · CLIP_OK"),
-    ("t8", "verify_clip", "bake verified · BAKE_OK"),
-    ("t9", "finish", "all artifacts passed"),
+    ("t7", "export_clip", "CLIP_OK"),
+    ("t8", "verify_clip", "BAKE_OK"),
+    ("t9", "finish", "artifacts passed"),
 ]
 
 
 def goodbye_strip(out):
     img, d = canvas(W6, H6)
-    header(d, "goodbye sign clip in 9 turns", "every tool call · one row each")
+    header(d, "goodbye sign clip in 9 turns", "one row per tool call")
     foot(
         d,
         "",
-        686,
+        696,
         amber_span=(
             "hosted on bedrock · ",
             "$0.022",
@@ -230,12 +274,23 @@ def goodbye_strip(out):
     )
     for i, (turn, tool, result) in enumerate(GOODBYE_TURNS):
         y = 184 + i * 52
-        d.text((X0, y), turn, font=mbold(22), fill=FAINT, anchor="la")
-        d.text((X0 + 64, y - 2), tool, font=mbold(24), fill=BONE, anchor="la")
-        d.text((X1, y - 2), result, font=mreg(21), fill=DIM, anchor="ra")
+        d.text((X0, y), turn, font=mbold(24), fill=FAINT, anchor="la")
+        d.text((X0 + 64, y - 2), tool, font=mbold(26), fill=BONE, anchor="la")
+        d.text((X1, y - 2), result, font=mreg(22), fill=DIM, anchor="ra")
+        if i < len(GOODBYE_TURNS) - 1:
+            for sx in range(X0, X1, 12):
+                d.line([(sx, y + 42), (sx + 5, y + 42)], fill=PANEL_LINE, width=1)
         if turn == "t9":
             pts = [(X0 + 280 + x, y + 8 + 10 * math.sin(x / 14)) for x in range(0, 140)]
             d.line(pts, fill=AMBER, width=3, joint="curve")
+            for ex, ey in (pts[0], pts[-1]):
+                d.ellipse([ex - 2, ey - 2, ex + 2, ey + 2], fill=AMBER)
+    for py in (154, 172):
+        for px in range(X0, X1, 18):
+            d.ellipse([px, py, px + 3, py + 3], fill=(40, 47, 60))
+    for py in range(640, 681, 18):
+        for px in range(X0, X1, 18):
+            d.ellipse([px, py, px + 3, py + 3], fill=(40, 47, 60))
     img.save(out)
     return img
 
@@ -262,26 +317,41 @@ SPLIT = {"shards": 3, "lines_each": 220, "turns_each": 5, "whole_turns": 24, "wh
 
 def split_unsplit(out):
     img, d = canvas(W_HERO, H_HERO)
-    header(d, "split finishes · unsplit stalls", "one readme audit · split vs whole")
-    foot(d, "hosted on bedrock · field notes · 6 runs", 452)
+    header(d, "split finishes · unsplit stalls", "one readme audit")
+    foot(d, "hosted on bedrock · field notes · 6 runs", 448)
     d.line([(538, 160), (538, 424)], fill=PANEL_LINE, width=2)
-    d.text((292, 168), "3 shards · 220 lines each", font=bold(22), fill=BONE, anchor="ma")
+    for ty in (210, 300, 352, 400):
+        d.line([(533, ty), (543, ty)], fill=FAINT, width=2)
+    d.text((292, 168), "3 shards · 220 lines each", font=bold(24), fill=BONE, anchor="ma")
     for i in range(3):
         x = 70 + i * 148
         d.rounded_rectangle([x, 210, x + 128, 300], radius=8, fill=BONE)
+        d.rounded_rectangle([x + 10, 280, x + 118, 292], radius=5, fill=(205, 202, 192))
         d.text((x + 64, 226), str(i + 1), font=bold(44), fill=GROUND, anchor="ma")
-        d.text((x + 64, 306), "5 turns", font=mreg(18), fill=DIM, anchor="ma")
+        d.text((x + 64, 306), "5 turns", font=mreg(19), fill=DIM, anchor="ma")
     d.rounded_rectangle([150, 352, 434, 400], radius=8, outline=BONE, width=3)
-    d.text((292, 360), "3 finished files", font=bold(22), fill=BONE, anchor="ma")
-    d.text((784, 168), "1 whole readme", font=bold(22), fill=BONE, anchor="ma")
-    d.rounded_rectangle([640, 210, 928, 300], radius=8, fill=DARK_BLOCK, outline=AMBER, width=3)
-    d.text((784, 240), "readme", font=mbold(24), fill=DIM, anchor="ma")
-    path_arrow(
-        d, [(928, 255), (962, 255), (962, 330), (648, 330), (648, 300)], color=AMBER, width=5
+    d.text((292, 360), "3 finished files", font=bold(24), fill=BONE, anchor="ma")
+    d.text((784, 168), "1 whole readme", font=bold(24), fill=BONE, anchor="ma")
+    d.rounded_rectangle(
+        [640, 210, 928, 300], radius=8, fill=DARK_BLOCK, outline=PANEL_LINE, width=3
     )
+    d.rounded_rectangle([650, 278, 918, 292], radius=5, fill=PANEL)
+    d.text((784, 240), "whole", font=mbold(26), fill=DIM, anchor="ma")
+    path_arrow(
+        d, [(928, 255), (962, 255), (962, 330), (648, 330), (648, 300)], color=AMBER, width=4
+    )
+    d.ellipse([924, 251, 932, 259], fill=AMBER)
     d.text((784, 340), "24 turns", font=mbold(30), fill=AMBER, anchor="ma")
     d.rounded_rectangle([700, 382, 868, 414], radius=6, outline=PANEL_LINE, width=2)
-    d.text((784, 386), "0 words out", font=reg(17), fill=FAINT, anchor="ma")
+    d.text((784, 386), "0 words out", font=reg(18), fill=FAINT, anchor="ma")
+    for hx in range(70, 141, 24):
+        for hy in range(418, 439, 12):
+            if (hx // 24 + hy // 12) % 2 == 0:
+                d.ellipse([hx, hy, hx + 3, hy + 3], fill=PANEL_LINE)
+    for hx in range(930, 1001, 24):
+        for hy in range(418, 439, 12):
+            if (hx // 24 + hy // 12) % 2 == 0:
+                d.ellipse([hx, hy, hx + 3, hy + 3], fill=PANEL_LINE)
     img.save(out)
     return img
 
@@ -297,26 +367,32 @@ LADDER = [
 
 def billing_ladder(out):
     img, d = canvas(W6, H6)
-    header(d, "cents per use · us dollars per hour", "five setups · two billing worlds")
-    foot(d, "no shared axis · sources: runs, aws and kiro price lists, sagemaker docs", 692)
+    header(d, "cents per use · us dollars per hour", "five setups · two billing units")
+    foot(d, "no shared axis · sources: runs, aws and kiro price lists, sagemaker docs", 698)
     rows = [180, 268, 404, 506, 598]
     steps = [0, 36, 90, 126, 162]
     for (setup, unit, price, note, measured), y, step in zip(LADDER, rows, steps, strict=True):
         x = X0 + step
         color = AMBER if measured else BONE
         d.rounded_rectangle([x, y, X1, y + 64], radius=8, fill=PANEL, outline=PANEL_LINE, width=2)
+        d.rectangle([x + 10, y + 36, X1 - 10, y + 58], fill=(41, 51, 66))
+        if step:
+            d.line([(x - 14, y + 30), (x - 4, y + 30)], fill=FAINT, width=2)
         d.text((x + 16, y + 8), setup, font=bold(22), fill=BONE, anchor="la")
         d.text((X1 - 16, y + 8), price, font=mbold(21), fill=color, anchor="ra")
-        d.text((x + 16, y + 38), f"{unit} · {note}", font=reg(17), fill=DIM, anchor="la")
+        d.text((x + 16, y + 38), f"{unit} · {note}", font=reg(19), fill=DIM, anchor="la")
     d.line([(X0, 368), (X1, 368)], fill=PANEL_LINE, width=2)
     d.text((X1, 342), "per use above · per hour below", font=reg(17), fill=FAINT, anchor="ra")
     d.text(
         (X0 + 90, 474),
         "weights 626 gb to 2.22 tb",
-        font=mreg(16),
+        font=mreg(18),
         fill=FAINT,
         anchor="la",
     )
+    for py in range(502, 639, 16):
+        for px in range(76, 184, 16):
+            d.ellipse([px, py, px + 3, py + 3], fill=(40, 47, 60))
     img.save(out)
     return img
 
@@ -333,47 +409,93 @@ BUDGET = {
 def maxtokens_budget(out):
     img, d = canvas(W6, H6)
     header(d, "256 chokes · 1024 clears", "reasoning counts against the cap")
-    foot(d, "caps exact to scale · fills illustrative · outcomes measured", 692)
-    d.text((460, 380), "caps to scale 1 to 4", font=mreg(18), fill=FAINT, anchor="ma")
+    foot(d, "caps exact to scale · fills illustrative · outcomes measured", 688)
+    d.text((460, 380), "1 to 4", font=mreg(20), fill=FAINT, anchor="ma")
     d.rectangle([180, 510, 300, 630], outline=BONE, width=3)
     d.rectangle([183, 513, 297, 627], fill=DARK_BLOCK)
-    d.text((240, 520), "maxTokens", font=mreg(15), fill=FAINT, anchor="ma")
-    d.text((240, 536), "256", font=mbold(26), fill=BONE, anchor="ma")
+    d.rectangle([183, 598, 297, 627], fill=(36, 45, 58))
+    d.text((240, 520), "maxTokens", font=mreg(17), fill=FAINT, anchor="ma")
+    d.text((240, 536), "256", font=mbold(28), fill=BONE, anchor="ma")
     for tx in (210, 240, 270):
         d.line([(tx, 496), (tx, 508)], fill=AMBER, width=4)
-    d.text((240, 644), "reasoning fills it · no room left", font=mbold(17), fill=AMBER, anchor="ma")
+        d.ellipse([tx - 2, 494, tx + 2, 498], fill=AMBER)
+    d.text(
+        (240, 644), "reasoning fills cap · no room left", font=mbold(17), fill=AMBER, anchor="ma"
+    )
     d.text((240, 666), "eg 8-way shard · 7 of 8 capped", font=mreg(15), fill=DIM, anchor="ma")
     d.rectangle([620, 150, 740, 630], outline=BONE, width=3)
     d.rectangle([623, 320, 737, 627], fill=DARK_BLOCK)
-    d.text((680, 268), "maxTokens", font=mreg(15), fill=FAINT, anchor="ma")
-    d.text((680, 284), "1024", font=mbold(26), fill=BONE, anchor="ma")
+    d.rectangle([623, 570, 737, 627], fill=(36, 45, 58))
+    for ty in (270, 390, 510):
+        d.line([(611, ty), (619, ty)], fill=PANEL_LINE, width=2)
+    d.text((680, 268), "maxTokens", font=mreg(17), fill=FAINT, anchor="ma")
+    d.text((680, 284), "1024", font=mbold(28), fill=BONE, anchor="ma")
     d.rounded_rectangle([630, 176, 730, 238], radius=6, fill=BONE)
     d.text((680, 194), "tool call", font=mreg(17), fill=GROUND, anchor="ma")
     d.text((680, 644), "room left · tool call ships", font=bold(17), fill=BONE, anchor="ma")
     d.text((680, 666), "eg 8-way fleet · 4.3s wall", font=mreg(15), fill=DIM, anchor="ma")
+    for hx in range(800, 1001, 26):
+        for hy in range(180, 301, 26):
+            if (hx // 26 + hy // 26) % 2 == 0:
+                d.ellipse([hx, hy, hx + 3, hy + 3], fill=PANEL_LINE)
     img.save(out)
     return img
 
 
 def jobs(out):
     img, d = canvas(W6, H6)
-    header(d, "13 jobs · 187 turns · $0.90", "finished bone · blocked amber · hosted on bedrock")
-    foot(d, "8 agent runs · ledger tasks + calls · blocked spent more · delivered nothing", 692)
+    _ov = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    _od = ImageDraw.Draw(_ov)
+    for _yy in range(648, 690, 20):
+        for _xx in range(64, 1012, 20):
+            _od.ellipse([_xx, _yy, _xx + 3, _yy + 3], fill=(102, 112, 126, 26))
+    for _yy in range(170, 630, 20):
+        for _xx in range(972, 1008, 20):
+            _od.ellipse([_xx, _yy, _xx + 3, _yy + 3], fill=(102, 112, 126, 26))
+    img.paste(Image.alpha_composite(img.convert("RGBA"), _ov).convert("RGB"))
+    d.text((X0, 34), "13 jobs · 187 turns · $0.90", font=bold(38), fill=BONE, anchor="la")
+    d.text(
+        (X0, 90),
+        "finished bone · blocked amber · hosted on bedrock",
+        font=reg(23),
+        fill=DIM,
+        anchor="la",
+    )
+    d.line([(X0, 134), (X1, 134)], fill=PANEL_LINE, width=2)
+    foot(d, "8 agent runs · ledger tasks + calls · blocked spent more · delivered nothing", 702)
     bx0, bx1, tmax = 300, 800, 24.0
     top, rowh = 168, 38
+    for tm in (0, 6, 12, 18, 24):
+        tx = bx0 + (bx1 - bx0) * tm / tmax
+        d.line([(tx, 144), (tx, 153)], fill=PANEL_LINE, width=2)
     for i, (name, turns, cost, done) in enumerate(JOBS):
         cy = top + i * rowh
-        color = BONE if done else AMBER
-        d.text((X0, cy - 13), name, font=mreg(18), fill=color, anchor="la")
         w = (bx1 - bx0) * turns / tmax
-        d.rounded_rectangle([bx0, cy - 9, bx0 + w, cy + 9], radius=8, fill=color)
-        d.text(
-            (bx0 + w + 12, cy - 13),
-            f"{turns}t · ${cost:.4f}",
-            font=mreg(18),
-            fill=color,
-            anchor="la",
-        )
+        if done:
+            d.text((X0, cy - 13), name, font=mreg(19), fill=BONE, anchor="la")
+            d.rounded_rectangle([bx0, cy - 9, bx0 + w, cy + 9], radius=8, fill=BONE)
+            d.rectangle([bx0 + 9, cy + 2, bx0 + w - 9, cy + 7], fill=DIM)
+            d.text(
+                (bx0 + w + 12, cy - 13),
+                f"{turns}t · ${cost:.4f}",
+                font=mreg(19),
+                fill=BONE,
+                anchor="la",
+            )
+        else:
+            d.text((X0, cy - 13), name, font=mreg(19), fill=DIM, anchor="la")
+            d.rounded_rectangle(
+                [bx0, cy - 9, bx0 + w, cy + 9], radius=8, fill=DARK_BLOCK, outline=PANEL_LINE
+            )
+            d.rectangle([bx0 + 9, cy + 2, bx0 + w - 20, cy + 7], fill=PANEL_LINE)
+            d.rounded_rectangle([bx0 + w - 12, cy - 9, bx0 + w, cy + 9], radius=5, fill=AMBER)
+            d.text(
+                (bx0 + w + 12, cy - 13),
+                f"{turns}t · ${cost:.4f}",
+                font=mreg(19),
+                fill=DIM,
+                anchor="la",
+            )
     div = top + 7 * rowh - rowh // 2
     d.line([(X0, div), (X1, div)], fill=PANEL_LINE, width=2)
     img.save(out)
@@ -399,10 +521,15 @@ def meter_dial(d, cx, cy, reads_zero):
         d.line([(x0t, y0t), (x1t, y1t)], fill=DIM, width=3)
     needle = 180 if reads_zero else 45
     rad = math.radians(needle)
+    _tip = (cx + 48 * math.cos(rad), cy - 48 * math.sin(rad))
     d.line(
-        [(cx, cy), (cx + 48 * math.cos(rad), cy - 48 * math.sin(rad))],
+        [(cx, cy), _tip],
         fill=AMBER if reads_zero else BONE,
         width=5,
+    )
+    d.ellipse(
+        [_tip[0] - 2, _tip[1] - 2, _tip[0] + 3, _tip[1] + 3],
+        fill=AMBER if reads_zero else BONE,
     )
     d.ellipse([cx - 7, cy - 7, cx + 7, cy + 7], fill=BONE)
     if reads_zero:
@@ -411,7 +538,18 @@ def meter_dial(d, cx, cy, reads_zero):
 
 def five_meters(out):
     img, d = canvas(W6, H6)
-    header(d, "five meters · two idle at $0", "same weights · every rate shown")
+    _ov = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    _od = ImageDraw.Draw(_ov)
+    for _yy in range(148, 192, 20):
+        for _xx in range(64, 1012, 20):
+            _od.ellipse([_xx, _yy, _xx + 3, _yy + 3], fill=(102, 112, 126, 26))
+    for _yy in range(640, 700, 20):
+        for _xx in range(64, 1012, 20):
+            _od.ellipse([_xx, _yy, _xx + 3, _yy + 3], fill=(102, 112, 126, 26))
+    img.paste(Image.alpha_composite(img.convert("RGBA"), _ov).convert("RGB"))
+    d.text((X0, 34), "five meters · two idle at $0", font=bold(38), fill=BONE, anchor="la")
+    d.text((X0, 90), "same weights · every rate shown", font=reg(23), fill=DIM, anchor="la")
+    d.line([(X0, 134), (X1, 134)], fill=PANEL_LINE, width=2)
     dw, gap = 176, 17
     for i, (setup, unit, idle, cost, idle_free) in enumerate(METERS):
         x = X0 + i * (dw + gap)
@@ -419,15 +557,16 @@ def five_meters(out):
         d.rounded_rectangle(
             [x, 200, x + dw, 600], radius=8, fill=PANEL, outline=PANEL_LINE, width=2
         )
+        d.rounded_rectangle([x + 5, 205, x + dw - 5, 282], radius=6, fill=DARK_BLOCK)
         for j, line in enumerate(setup):
-            d.text((cx, 214 + j * 24), line, font=bold(18), fill=BONE, anchor="ma")
-        d.text((cx, 214 + len(setup) * 24), unit, font=mreg(15), fill=DIM, anchor="ma")
+            d.text((cx, 214 + j * 24), line, font=bold(20), fill=BONE, anchor="ma")
+        d.text((cx, 214 + len(setup) * 24), unit, font=mreg(16), fill=DIM, anchor="ma")
         meter_dial(d, cx, 422, idle_free)
         if idle_free:
-            d.text((cx, 528), idle, font=bold(22), fill=AMBER, anchor="ma")
-            d.text((cx, 560), cost, font=mbold(16), fill=AMBER, anchor="ma")
+            d.text((cx, 528), idle, font=bold(24), fill=AMBER, anchor="ma")
+            d.text((cx, 560), cost, font=mbold(16), fill=BONE, anchor="ma")
         else:
-            d.text((cx, 528), idle, font=reg(17), fill=FAINT, anchor="ma")
+            d.text((cx, 528), idle, font=reg(18), fill=FAINT, anchor="ma")
             d.text((cx, 560), cost, font=mreg(16), fill=BONE, anchor="ma")
     img.save(out)
     return img
@@ -447,12 +586,12 @@ WEIGHTS = [
 def weight_trays(out):
     img, d = canvas(W6, H6)
     header(d, "three weights · two 8-gpu nodes", "memory math · zero self-hosted runs")
-    foot(d, "fit = weights in gpu memory · plus room for cache", 686)
+    foot(d, "fit = weights in gpu memory · plus room for cache", 694)
     base, col_h = 600, 380
     scale = col_h / 2220.0
     groups = [(84, TRAYS[0]), (576, TRAYS[1])]
     for gx, (title, cap) in groups:
-        d.text((gx + 185, 168), title, font=bold(22), fill=BONE, anchor="ma")
+        d.text((gx + 185, 168), title, font=bold(24), fill=BONE, anchor="ma")
         for wi, (wname, wgb) in enumerate(WEIGHTS):
             cx = gx + wi * 130
             top = base - wgb * scale
@@ -460,16 +599,26 @@ def weight_trays(out):
             gap = cap - wgb
             outcome = f"{gap} free" if fits else f"{-gap} short"
             d.rectangle([cx, top, cx + 110, base], fill=BONE if fits else DARK_BLOCK)
+            d.rectangle(
+                [cx + 72, top, cx + 110, base], fill=(212, 208, 196) if fits else (55, 66, 82)
+            )
             d.rectangle([cx, base - 2, cx + 110, base], fill=BONE)
             d.text((cx + 55, base + 8), wname, font=mbold(19), fill=BONE, anchor="ma")
             d.text((cx + 55, base + 32), str(wgb), font=mreg(18), fill=DIM, anchor="ma")
             d.text(
                 (cx + 55, base + 56),
                 outcome,
-                font=mbold(16),
+                font=mbold(18),
                 fill=AMBER if fits else BONE,
                 anchor="ma",
             )
+    for gx, (_title, cap) in groups:
+        capy = base - cap * scale
+        for tx in (gx - 12, gx + 114, gx + 244, gx + 374):
+            d.line([(tx, capy), (tx + 12, capy)], fill=FAINT, width=2)
+    for py in range(200, 585, 18):
+        for px in range(466, 557, 18):
+            d.ellipse([px, py, px + 3, py + 3], fill=(40, 47, 60))
     img.save(out)
     return img
 
@@ -491,14 +640,20 @@ def rental_hourly(out):
         "self-hosted path · us-west-2 on-demand",
         x0=rx0,
     )
-    foot(d, "aws price list · zero self-hosted runs on record", 644, x0=rx0)
+    foot(d, "aws price list · zero self-hosted runs", 654, x0=rx0)
     top, rowh, vmax = 210, 104, 145.59
     for i, (name, val, label) in enumerate(RENTAL_ROWS):
         cy = top + i * rowh
-        d.text((rx0, cy - 44), name, font=reg(23), fill=BONE, anchor="la")
-        d.text((rx1, cy - 44), label, font=mbold(24), fill=AMBER, anchor="ra")
+        d.text((rx0, cy - 44), name, font=reg(25), fill=BONE, anchor="la")
+        sig = AMBER if val == vmax else BONE
+        d.text((rx1, cy - 44), label, font=mbold(26), fill=sig, anchor="ra")
         w = (rx1 - rx0) * val / vmax
+        d.line([(rx0, cy), (rx1, cy)], fill=PANEL_LINE, width=2)
         d.rounded_rectangle([rx0, cy - 11, rx0 + w, cy + 11], radius=10, fill=BONE)
+        d.rounded_rectangle([rx0 + 8, cy - 6, rx0 + w - 8, cy], radius=5, fill=(240, 238, 230))
+    for py in range(552, 617, 20):
+        for px in range(rx0, rx1, 20):
+            d.ellipse([px, py, px + 3, py + 3], fill=(40, 47, 60))
     img.save(out)
     return img
 
