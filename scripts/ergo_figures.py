@@ -456,30 +456,25 @@ def weight_trays(out):
     base, col_h = 600, 380
     scale = col_h / 2220.0
     groups = [(84, TRAYS[0]), (576, TRAYS[1])]
-    headroom = {(0, 0): "502 free", (1, 0): "806 free", (1, 1): "262 free"}
-    short = {(0, 1): "42 short", (0, 2): "1092 short", (1, 2): "788 short"}
-    for gi, (gx, (title, cap)) in enumerate(groups):
+    for gx, (title, cap) in groups:
         d.text((gx + 185, 168), title, font=bold(22), fill=BONE, anchor="ma")
         for wi, (wname, wgb) in enumerate(WEIGHTS):
             cx = gx + wi * 130
             top = base - wgb * scale
             fits = wgb <= cap
+            gap = cap - wgb
+            outcome = f"{gap} free" if fits else f"{-gap} short"
             d.rectangle([cx, top, cx + 110, base], fill=BONE if fits else DARK_BLOCK)
             d.rectangle([cx, base - 2, cx + 110, base], fill=BONE)
             d.text((cx + 55, base + 8), wname, font=mbold(19), fill=BONE, anchor="ma")
             d.text((cx + 55, base + 32), str(wgb), font=mreg(18), fill=DIM, anchor="ma")
-            if (gi, wi) in headroom:
-                d.text(
-                    (cx + 55, base + 56),
-                    headroom[(gi, wi)],
-                    font=mbold(16),
-                    fill=AMBER,
-                    anchor="ma",
-                )
-            else:
-                d.text(
-                    (cx + 55, base + 56), short[(gi, wi)], font=mbold(16), fill=BONE, anchor="ma"
-                )
+            d.text(
+                (cx + 55, base + 56),
+                outcome,
+                font=mbold(16),
+                fill=AMBER if fits else BONE,
+                anchor="ma",
+            )
     img.save(out)
     return img
 

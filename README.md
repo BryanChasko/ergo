@@ -211,11 +211,11 @@ precision decides the hardware. mxfp4 and mxfp8 store each parameter in 4 or 8 b
 
 the full weights must fit in gpu memory with room left for the kv cache (working memory for the current context), activations, and the serving program. headroom is gpu memory minus weight size:
 
-| precision       | 8x h200 node, 1,128 gb (ec2 `p5e.48xlarge`) | 8x b200 node, 1,432 gb (ec2 `p6-b200.48xlarge`) |
-| --------------- | ------------------------------------------- | ----------------------------------------------- |
-| mxfp4, 626 gb   | fits, 502 gb headroom                       | fits, 806 gb headroom                           |
-| mxfp8, 1,170 gb | does not fit, 42 gb short                   | fits, 262 gb headroom                           |
-| bf16, 2,220 gb  | does not fit, 1,092 gb short                | does not fit, 788 gb short                      |
+| precision       | 8-gpu h200 node, 1,128 gb (ec2 `p5e.48xlarge`) | 8-gpu b200 node, 1,432 gb (ec2 `p6-b200.48xlarge`) |
+| --------------- | ---------------------------------------------- | -------------------------------------------------- |
+| mxfp4, 626 gb   | fits, 502 gb headroom                          | fits, 806 gb headroom                              |
+| mxfp8, 1,170 gb | does not fit, 42 gb short                      | fits, 262 gb headroom                              |
+| bf16, 2,220 gb  | does not fit, 1,092 gb short                   | does not fit, 788 gb short                         |
 
 bf16 needs a p6e-gb200 ultraserver or a multi-node layout. these fits are memory math, not tested serving setups, and the model card names no minimum gpu setup. serving programs documented on the card: `vllm serve "Amazon-FMR/Ergo"` and `python3 -m sglang.launch_server --model-path "Amazon-FMR/Ergo"`.
 
