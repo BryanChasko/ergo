@@ -1,5 +1,9 @@
 # status
 
+## 2026-12-10 readme guide voice
+
+- README reads as a general guide: the jobs section is now using ergo as a coding agent (agent loop, settings that decide whether a job finishes, a worked sign animation example, other job types, cost and finish rate). removed first-person and team-status wording from tables and prose.
+
 ## 2026-12-10 readme for outside readers
 
 - README sections are named for what they hold (meet ergo, what ergo did for us, running ergo, plans and limits, for contributors, reference) instead of part numbers, each with a one-line tagline and image requests for the image team.
