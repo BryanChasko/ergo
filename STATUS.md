@@ -2,6 +2,7 @@
 
 ## 2026-12-05 readme
 
+- rewrote the README for a first-time reader: open-weight framing first, then what ergo is and the companion models, what we tried and what made jobs finish, ways to run it with measured and estimated costs kept apart, plans, and checks. defined mixture of experts, maxTokens, and the weight precisions where they first appear. dropped the bedrock marketplace line (ergo is not listed there; the roadmap keeps it).
 - added a section on the other amazon models (nova pro, lite, micro, titan and nova embeddings), a footnote of every first-party bedrock model with launch and end-of-life dates (checked against aws docs 2026-12-05), and a footnote on promotional credits. no official credit-eligible model list exists; the note says so. nova premier does not appear in the current aws index, so the field notes tie-break model is unconfirmed.
 - rewrote the README as a living record (know, tried, want to try, wish we could try) and reordered it decision first: bedrock vs self-host table, measured fleet costs and failure modes, then hosting needs. content kept after review-diff found drops, which were restored. no files created and replaced.
 
