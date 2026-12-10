@@ -106,6 +106,14 @@ def test_rental_matches_readme_table():
     ]
 
 
+def test_trays_match_memory_math():
+    assert figures.TRAYS == [
+        ("8-gpu h200 node · 1128 gb", 1128),
+        ("8-gpu b200 node · 1432 gb", 1432),
+    ]
+    assert figures.WEIGHTS == [("mxfp4", 626), ("mxfp8", 1170), ("bf16", 2220)]
+
+
 def test_meters_idle_free_two_read_zero():
     assert len(figures.METERS) == 5
     units = [unit for _, unit, _, _, _ in figures.METERS]

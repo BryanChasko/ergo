@@ -219,6 +219,9 @@ the full weights must fit in gpu memory with room left for the kv cache (working
 
 bf16 needs a p6e-gb200 ultraserver or a multi-node layout. these fits are memory math, not tested serving setups, and the model card names no minimum gpu setup. serving programs documented on the card: `vllm serve "Amazon-FMR/Ergo"` and `python3 -m sglang.launch_server --model-path "Amazon-FMR/Ergo"`.
 
+![three weight downloads against two rentable 8-gpu nodes, showing which fit and the headroom or shortfall on each](assets/charts/ergo-weight-trays-1076x743.png)
+_626 fits both · 2220 fits neither · zero runs yet_
+
 on-demand prices in us-west-2 for the mxfp4 node:
 
 | machine                                            | per hour | 2-hour smoke test | minutes per $100 |
