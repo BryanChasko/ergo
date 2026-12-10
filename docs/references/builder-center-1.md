@@ -211,12 +211,12 @@ Read on 2026-12-10. These are community posts by individual builders, not aws do
 - url: https://builder.aws.com/content/3N86ftmnu4rNvqRbD7LHR2VDO1k/amazon-ergo-en-mi-n1-de-guardia-lo-medido-contra-claude
 - type: aws builder center community post
 - author and date: Julian Castaño
-- summary: The author (in spanish) swapped claude sonnet 4.6 for ergo-1.0 in an on-call diagnosis lambda that reads cloudwatch alarm context and proposes a rollback. Ergo found the right rollback in every real failure and flagged both simulated false alarms without inventing a cause. The main cost was a token cap that was too low, since ergo always reasons.
+- summary: The author (in spanish) swapped claude sonnet 4.6 for ergo-1.0 in an on-call diagnosis lambda that reads cloudwatch alarm context and proposes a rollback. Ergo found the right rollback in every production failure and flagged both simulated false alarms without inventing a cause. The main cost was a token cap that was too low, since ergo always reasons.
 - ergo facts:
   - 16 measured model calls across three runs cost $0.28 on amazon bedrock, plus cents of lambda and cloudwatch.
   - a 2,000 token output cap returned empty text; the model spent the budget on reasoning. raising the cap to 16,000 fixed it.
   - ergo ignored the `thinking: disabled` field and kept reasoning.
-  - 11 of 11 rollback decisions right across 12 real failures; 2 of 2 false alarms reported as SEV4 with no command.
+  - 11 of 11 rollback decisions right across 12 production failures; 2 of 2 false alarms reported as SEV4 with no command.
   - latency up to 20 seconds per call.
   - implicit prompt caching applies: input showed 4 tokens plus 2,500 to 3,500 cache-write tokens; cache writes priced at $1.375 per million on the us profile, as the post states; cache reads were 0.
   - only the us and global inference profiles exist; there is no single-region inference.
