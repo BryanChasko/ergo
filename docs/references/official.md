@@ -128,7 +128,8 @@ read 2026-12-10.
   - APIs: Responses, Chat Completions, Converse, InvokeModel.
   - reasoning_effort accepts low, medium, high, xhigh, max. the value "none" returns HTTP 400.
   - the card's example sets max_completion_tokens to 8192 and says reasoning uses part of that budget, so the value should stay at or above 8192.
-  - server-side web search tool, structured outputs, system prompts, invocation logs, Bedrock Guardrails, batch inference, Knowledge Bases, and count tokens are listed as supported.
+  - supported: response streaming, implicit and explicit prompt caching, client-side tool use, server-side web search, structured outputs, system prompts, invocation logs, Bedrock Guardrails, summarized reasoning, batch inference, and application inference profiles.
+  - not supported: Knowledge Bases, intelligent prompt routing, count tokens, and watermarking.
   - zero data retention on Bedrock.
 - differs from README.md:
   - the card says max_completion_tokens should stay at or above 8192. README.md records an 8,192 cap that was cut off mid-task on long code or report jobs, with 32,768 finishing in a retry. this is a guidance conflict, not a price or limit conflict.
