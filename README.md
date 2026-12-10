@@ -1,6 +1,6 @@
 # amazon ergo 1.0, measured on code jobs from our logs
 
-![a model cube waits behind a verifier gate on a workbench, tray empty](assets/ergo/ergo-model-gate-workbench-1076x638.webp)
+![a lidded stone cube waits beside a timber gate frame, one blank card stopped at the bar](assets/ergo/ergo-model-gate-workbench-1076x496.webp)
 
 _the gate first, the bill second. every number below comes from a run
 log, and every source sits in [plans and logs](#plans-and-logs-behind-every-number-above)._
