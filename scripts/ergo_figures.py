@@ -10,11 +10,11 @@ under runs/ledger/ and the README fit table; nothing is invented.
 
 Outputs (1076x743 unless noted):
   ergo-moe-1076x743.png          one token, router, 8 of 256 lit + 1 shared
-  ergo-agent-loop-1076x743.png   harness and ergo, three passes, turn counter
+  ergo-agent-loop-1076x743.png   harness and model, three passes, turn counter
   ergo-goodbye-strip-1076x743.png
                                  goodbye job, 9 frames, typed tools, wave glyph
   ergo-jobs-1076x743.png         13 jobs, turns per bar, cost at each bar end
-  ergo-five-doors-1076x743.png   five setups, five billing units
+  ergo-five-meters-1076x743.png  five billing meters, idle-free two read zero
   ergo-weight-trays-1076x743.png three weight blocks, two gpu trays, fit
   rental-hourly.png (1200x700)   restaged self-hosted rental rates and smokes
 """
@@ -283,30 +283,49 @@ def jobs(out):
     return img
 
 
-DOORS = [
-    (("bedrock",), "per token", "idle bills $0"),
-    (("kiro cli",), "per credit", "$20+ / month"),
-    (("ec2 or", "sagemaker"), "per hour", "idle billed"),
-    (("local gpus",), "owned hardware", "power + cards"),
-    (("sagemaker", "lora"), "per training hour", "$524 / hour"),
+METERS = [
+    (("bedrock",), "per token", "idle $0", True),
+    (("kiro cli",), "per credit", "plan fee only", True),
+    (("ec2 or", "sagemaker"), "per hour", "idle billed", False),
+    (("local gpus",), "owned hardware", "sunk cost", False),
+    (("hyperpod", "lora"), "per training hour", "bills running", False),
 ]
 
 
-def five_doors(out):
+def meter_dial(d, cx, cy, reads_zero):
+    r = 62
+    d.arc([cx - r, cy - r, cx + r, cy + r], start=180, end=360, fill=BONE, width=4)
+    for deg in (180, 135, 90, 45, 0):
+        rad = math.radians(deg)
+        x0t, y0t = cx + (r - 10) * math.cos(rad), cy - (r - 10) * math.sin(rad)
+        x1t, y1t = cx + r * math.cos(rad), cy - r * math.sin(rad)
+        d.line([(x0t, y0t), (x1t, y1t)], fill=DIM, width=3)
+    needle = 180 if reads_zero else 45
+    rad = math.radians(needle)
+    d.line(
+        [(cx, cy), (cx + 48 * math.cos(rad), cy - 48 * math.sin(rad))],
+        fill=AMBER if reads_zero else BONE,
+        width=5,
+    )
+    d.ellipse([cx - 7, cy - 7, cx + 7, cy + 7], fill=BONE)
+    if reads_zero:
+        d.text((cx, cy + 16), "0", font=mbold(34), fill=AMBER, anchor="ma")
+
+
+def five_meters(out):
     img, d = canvas(W6, H6)
-    header(d, "five doors · five bills", "same weights · different meter")
-    foot(d, "per-token and per-hour do not compare directly", 686)
+    header(d, "five meters · five bills", "same weights · two read zero at idle")
+    foot(d, "idle free on two · billed on the rest", 686)
     dw, gap = 176, 17
-    for i, (setup, unit, note) in enumerate(DOORS):
+    for i, (setup, unit, note, reads_zero) in enumerate(METERS):
         x = X0 + i * (dw + gap)
-        d.rounded_rectangle([x, 200, x + dw, 600], radius=8, fill=PANEL, outline=BONE, width=3)
-        d.rounded_rectangle([x + 14, 300, x + dw - 14, 586], radius=4, outline=PANEL_LINE, width=2)
-        d.ellipse([x + dw - 32, 318, x + dw - 22, 328], fill=DIM)
+        cx = x + dw // 2
+        d.rounded_rectangle([x, 200, x + dw, 600], radius=8, fill=PANEL, outline=PANEL_LINE, width=2)
         for j, line in enumerate(setup):
-            d.text((x + dw // 2, 214 + j * 24), line, font=bold(18), fill=BONE, anchor="ma")
-        d.text((x + dw // 2, 214 + len(setup) * 24), unit, font=mreg(15), fill=DIM, anchor="ma")
-        d.text((x + dw // 2, 360), f"0{i + 1}", font=mbold(44), fill=FAINT, anchor="ma")
-        d.text((x + dw // 2, 440), note, font=reg(17), fill=FAINT, anchor="ma")
+            d.text((cx, 214 + j * 24), line, font=bold(18), fill=BONE, anchor="ma")
+        d.text((cx, 214 + len(setup) * 24), unit, font=mreg(15), fill=DIM, anchor="ma")
+        meter_dial(d, cx, 430, reads_zero)
+        d.text((cx, 540), note, font=reg(17), fill=FAINT, anchor="ma")
     img.save(out)
     return img
 
@@ -391,7 +410,7 @@ FIGURES = {
     "ergo-agent-loop-1076x743.png": agent_loop,
     "ergo-goodbye-strip-1076x743.png": goodbye_strip,
     "ergo-jobs-1076x743.png": jobs,
-    "ergo-five-doors-1076x743.png": five_doors,
+    "ergo-five-meters-1076x743.png": five_meters,
     "ergo-weight-trays-1076x743.png": weight_trays,
     "rental-hourly.png": rental_hourly,
 }

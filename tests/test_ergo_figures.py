@@ -18,7 +18,7 @@ SIZES = {
     "ergo-agent-loop-1076x743.png": (1076, 743),
     "ergo-goodbye-strip-1076x743.png": (1076, 743),
     "ergo-jobs-1076x743.png": (1076, 743),
-    "ergo-five-doors-1076x743.png": (1076, 743),
+    "ergo-five-meters-1076x743.png": (1076, 743),
     "ergo-weight-trays-1076x743.png": (1076, 743),
     "rental-hourly.png": (1200, 700),
 }
@@ -52,6 +52,14 @@ def test_jobs_blocked_bar_is_amber(tmp_path):
         assert blocked == (255, 153, 0)
         finished = img.getpixel((350, 168))
         assert finished == (233, 230, 220)
+
+
+def test_meters_idle_free_two_read_zero():
+    assert len(figures.METERS) == 5
+    units = [unit for _, unit, _, _ in figures.METERS]
+    assert units == ["per token", "per credit", "per hour", "owned hardware", "per training hour"]
+    zeros = [setup for setup, _, _, reads_zero in figures.METERS if reads_zero]
+    assert zeros == [(("bedrock",)), (("kiro cli",))]
 
 
 def test_jobs_totals_match_ledger():
