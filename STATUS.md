@@ -1,5 +1,11 @@
 # status
 
+## 2026-12-10 readme lead and limits
+
+- README opens on the cost and stall contrast instead of the release date. headings state the takeaway (model size vs active size, small tasks finish while unsplit tasks stall, billing units). model facts are one table of decision numbers; general definitions cut.
+- every billing section states its unit, idle behavior, and whether its numbers are measured, estimated, or published. the lora recipe is labeled sagemaker hyperpod, which bills while the cluster exists.
+- block rules (images, temperature, fixed reasoning, inference profiles, knowledge bases, serverless inference, custom model import, fine-tune cost) live once, in the hard limits table.
+
 ## 2026-12-10 readme limits
 
 - replaced the readme plans list with a limits section that gives a workaround per limit. the planned study, self-hosted smoke, and comparison runs stay in docs/ergo-experiment-plan.md, docs/ergo-study-protocol.md, and docs/agent-toolbox-roadmap.md.
