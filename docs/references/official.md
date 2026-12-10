@@ -164,7 +164,7 @@ read 2026-12-10.
 
 - url: https://aws.amazon.com/about-aws/whats-new/2025/12/build-automate-production-ui-workflows-nova-act/
 - type: aws what's new
-- summary: the general availability notice for Nova Act, dated 2025-12-02. It describes Nova Act as a new AWS service for building and managing fleets of agents that automate production UI workflows, with a playground at nova.amazon.com/act, an IDE extension, and deployment on AWS.
+- summary: the general availability notice for Nova Act, dated 2025-12-02. it describes Nova Act as a new AWS service for building and managing fleets of agents that automate production UI workflows, with a playground at nova.amazon.com/act, an IDE extension, and deployment on AWS.
 - facts:
   - general availability: 2025-12-02. the research preview came first, on 2025-03-31.
   - the aws price list api lists the service as `NovaAct`: USD 4.75 per hour of agent time in us-east-1, billed per second, effective 2025-12-01.
