@@ -1,5 +1,9 @@
 # status
 
+## 2026-12-10 budget figure replaces token cup
+
+- the last painterly plate is gone: the maxtokens cup is now a code-drawn budget pair (256 chokes 7 of 8 vs 1024 seats the call, containers to scale, fills marked illustrative, outcomes measured). all readme figures are code-drawn, flat, and number-carrying.
+
 ## 2026-12-10 nova act run and temperature test
 
 - nova act measured: `runs/nova-act-20261210-r1/` drove a local form through the nova act service with iam auth in us-east-1. 2 of 2 tasks verified from the page text, 40.9 seconds of agent work, about $0.054 at $4.75 per agent hour (aws price list api, service NovaAct). two setup attempts failed before any act call: the sdk https precheck on a local http page, and a missing playwright browser. both are in summary.json.

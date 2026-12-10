@@ -11,6 +11,7 @@ under runs/ledger/ and the README fit table; nothing is invented.
 Outputs (1076x743 unless noted):
   ergo-split-1076x496.png        3 shards at 5 turns vs whole readme at 24
   ergo-billing-ladder-1076x743.png cents per use to dollars per hour
+  ergo-maxtokens-budget-1076x743.png 256 chokes, 1024 clears, to scale
   ergo-moe-1076x743.png          one token, router, 8 of 256 lit + 1 shared
   ergo-agent-loop-1076x743.png   harness and model, three passes, turn counter
   ergo-goodbye-strip-1076x743.png
@@ -325,6 +326,32 @@ def billing_ladder(out):
     return img
 
 
+BUDGET = {"starve_cap": 256, "floor_cap": 1024, "starved": "7 of 8"}
+
+
+def maxtokens_budget(out):
+    img, d = canvas(W6, H6)
+    header(d, "256 chokes · 1024 clears", "reasoning counts against the cap")
+    foot(d, "caps exact to scale · fills illustrative · outcomes measured", 692)
+    d.text((460, 400), "caps to scale 1 to 4", font=mreg(18), fill=FAINT, anchor="ma")
+    d.rectangle([180, 530, 300, 650], outline=BONE, width=3)
+    d.rectangle([183, 533, 297, 647], fill=DARK_BLOCK)
+    d.text((240, 540), "maxTokens", font=mreg(15), fill=FAINT, anchor="ma")
+    d.text((240, 556), "256", font=mbold(26), fill=BONE, anchor="ma")
+    for tx in (210, 240, 270):
+        d.line([(tx, 516), (tx, 528)], fill=AMBER, width=4)
+    d.text((240, 662), "7 of 8 · no tool call", font=mbold(20), fill=AMBER, anchor="ma")
+    d.rectangle([620, 170, 740, 650], outline=BONE, width=3)
+    d.rectangle([623, 340, 737, 647], fill=DARK_BLOCK)
+    d.text((680, 288), "maxTokens", font=mreg(15), fill=FAINT, anchor="ma")
+    d.text((680, 304), "1024", font=mbold(26), fill=BONE, anchor="ma")
+    d.rounded_rectangle([630, 196, 730, 258], radius=6, fill=BONE)
+    d.text((680, 214), "tool call", font=mreg(17), fill=GROUND, anchor="ma")
+    d.text((680, 662), "tool call fits · the floor", font=bold(20), fill=BONE, anchor="ma")
+    img.save(out)
+    return img
+
+
 def jobs(out):
     img, d = canvas(W6, H6)
     header(d, "13 jobs · 187 turns · $0.90", "finished bone · blocked amber · hosted on bedrock")
@@ -477,6 +504,7 @@ def rental_hourly(out):
 FIGURES = {
     "ergo-split-1076x496.png": split_unsplit,
     "ergo-billing-ladder-1076x743.png": billing_ladder,
+    "ergo-maxtokens-budget-1076x743.png": maxtokens_budget,
     "ergo-moe-1076x743.png": moe,
     "ergo-agent-loop-1076x743.png": agent_loop,
     "ergo-goodbye-strip-1076x743.png": goodbye_strip,
