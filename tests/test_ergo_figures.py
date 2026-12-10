@@ -86,10 +86,18 @@ def test_budget_matches_measured_rows():
 
 def test_meters_idle_free_two_read_zero():
     assert len(figures.METERS) == 5
-    units = [unit for _, unit, _, _ in figures.METERS]
+    units = [unit for _, unit, _, _, _ in figures.METERS]
     assert units == ["per token", "per credit", "per hour", "owned hardware", "per training hour"]
-    zeros = [setup for setup, _, _, reads_zero in figures.METERS if reads_zero]
+    zeros = [setup for setup, _, _, _, idle_free in figures.METERS if idle_free]
     assert zeros == [(("bedrock",)), (("kiro cli",))]
+    costs = [cost for _, _, _, cost, _ in figures.METERS]
+    assert costs == [
+        "$0.02-$0.09 a job",
+        "$0.02 a credit",
+        "$63.30-$72.80/hr",
+        "sunk cost",
+        "$524.09 an hour",
+    ]
 
 
 LEDGER_RUN = "ergo-agent-20261204"

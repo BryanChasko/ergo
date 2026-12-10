@@ -8,6 +8,10 @@
 - filler removed: "hard limits" is "limits", staging prose drops the banned adjective, and the old "what ergo did for us" heading is gone.
 - the existing private repo cannot be flipped public: its history still carries raw transcripts and the old test fixture. the public link must use the fresh export.
 
+## 2026-12-10 meters go loud on idle
+
+- five meters now shouts idle: amber "$0 at idle" on bedrock and kiro, dim notes on the billed three, foot chatter deleted, every meter carries its rate (bedrock cents a job, kiro dollars a credit, hourly rent, sunk hardware, training hourly).
+
 ## 2026-12-10 jargon sweep, figures down to 3
 
 - pulled split, moe, budget, rental, and ladder off the main readme into the staging doc with working-on lists: riddle panel, confusing foot, unexplained chokes, cute rent, missing us dollars. plain sentences keep the moe, budget, and rental-honesty claims on the page. main readme holds agent-loop, jobs, and meters only.

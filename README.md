@@ -140,7 +140,7 @@ _five setups with five billing units, all prices in us dollars; idle time is fre
 a per-hour machine costs the same whether it serves one request or a thousand, so per-token and per-hour prices do not compare directly.
 
 ![five billing meters in a row: per token, per credit, per hour, owned hardware, per training hour, the idle-free two reading zero](assets/charts/ergo-five-meters-1076x743.png)
-_five meters · two idle-free · zero at rest_
+_five meters · two idle at $0 · every rate shown_
 
 ### aws serverless: amazon bedrock
 
