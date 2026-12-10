@@ -378,11 +378,11 @@ def jobs(out):
 
 
 METERS = [
-    (("bedrock",), "per token", "idle $0", True),
-    (("kiro cli",), "per credit", "plan fee only", True),
-    (("ec2 or", "sagemaker"), "per hour", "idle billed", False),
-    (("local gpus",), "owned hardware", "sunk cost", False),
-    (("hyperpod", "lora"), "per training hour", "bills running", False),
+    (("bedrock",), "per token", "$0 at idle", "$0.02-$0.09 a job", True),
+    (("kiro cli",), "per credit", "$0 at idle", "$0.02 a credit", True),
+    (("ec2 or", "sagemaker"), "per hour", "idle billed", "$63.30-$72.80/hr", False),
+    (("local gpus",), "owned hardware", "power only", "sunk cost", False),
+    (("hyperpod", "lora"), "per training hour", "bills running", "$524.09 an hour", False),
 ]
 
 
@@ -408,10 +408,9 @@ def meter_dial(d, cx, cy, reads_zero):
 
 def five_meters(out):
     img, d = canvas(W6, H6)
-    header(d, "five meters · five bills", "same weights · two read zero at idle")
-    foot(d, "idle free on two · billed on the rest", 686)
+    header(d, "five meters · two idle at $0", "same weights · every rate shown")
     dw, gap = 176, 17
-    for i, (setup, unit, note, reads_zero) in enumerate(METERS):
+    for i, (setup, unit, idle, cost, idle_free) in enumerate(METERS):
         x = X0 + i * (dw + gap)
         cx = x + dw // 2
         d.rounded_rectangle(
@@ -420,8 +419,13 @@ def five_meters(out):
         for j, line in enumerate(setup):
             d.text((cx, 214 + j * 24), line, font=bold(18), fill=BONE, anchor="ma")
         d.text((cx, 214 + len(setup) * 24), unit, font=mreg(15), fill=DIM, anchor="ma")
-        meter_dial(d, cx, 430, reads_zero)
-        d.text((cx, 540), note, font=reg(17), fill=FAINT, anchor="ma")
+        meter_dial(d, cx, 422, idle_free)
+        if idle_free:
+            d.text((cx, 528), idle, font=bold(22), fill=AMBER, anchor="ma")
+            d.text((cx, 560), cost, font=mbold(16), fill=AMBER, anchor="ma")
+        else:
+            d.text((cx, 528), idle, font=reg(17), fill=FAINT, anchor="ma")
+            d.text((cx, 560), cost, font=mreg(16), fill=BONE, anchor="ma")
     img.save(out)
     return img
 
