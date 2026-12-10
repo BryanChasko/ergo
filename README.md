@@ -115,6 +115,22 @@ the model card documents `vllm serve "Amazon-FMR/Ergo"` and `python3 -m sglang.l
 
 cost tables and the teardown contract: [roadmap](docs/agent-toolbox-roadmap.md#cost-projections-and-teardown).
 
+## the other amazon models in this stack
+
+ergo reads and writes text. everything else goes to a different amazon model on bedrock. the names matter, because each does a different job.
+
+| job                                         | model                      | model id                                                 | takes in                  | gives back | in our logs                                                                                       |
+| ------------------------------------------- | -------------------------- | -------------------------------------------------------- | ------------------------- | ---------- | ------------------------------------------------------------------------------------------------- |
+| judge pictures (default)                    | nova pro                   | `us.amazon.nova-pro-v1:0`                                | text, image, video        | text       | yes: default pose judge ([field notes](docs/bedrock-fleet-field-notes.md#first-party-judge-pick)) |
+| pre-screen pictures in bulk                 | nova lite, nova 2 lite     | `us.amazon.nova-lite-v1:0`, `us.amazon.nova-2-lite-v1:0` | text, image, video        | text       | named in the field notes; filters only, never clears a sign                                       |
+| cheap text triage                           | nova micro                 | `amazon.nova-micro-v1:0`                                 | text only                 | text       | no logged run in this repo yet                                                                    |
+| embeddings for retrieval text               | titan text embeddings v2   | `amazon.titan-embed-text-v2:0`                           | text                      | vector     | no logged run in this repo yet                                                                    |
+| embeddings across text, image, audio, video | nova multimodal embeddings | see the model card                                       | text, image, audio, video | vector     | not used                                                                                          |
+
+nova micro cannot see images. send it text only. nova pro, nova lite, and nova 2 lite take images and video but return only text, so none of them draws or edits pictures.
+
+the full list of amazon models, with launch and end-of-life dates, is in the [first footnote](#footnote-1-amazon-models-on-bedrock-and-their-end-of-life-dates).
+
 ## when to use it
 
 - feature work, refactors, and code migrations that have tests.
@@ -216,3 +232,51 @@ status and open gaps: [STATUS.md](STATUS.md).
 - [ergo dispatch plan](docs/ergo-dispatch-plan.md): agent ownership, parallel qualification, live-run control, analysis shards, and review gates.
 - [ergo blog plan](docs/ergo-blog-plan.md): the outline, voice rules, code-to-prose balance, and per-header visual todos. no images are created.
 - [bedrock ergo fleet field notes](docs/bedrock-fleet-field-notes.md): measured bedrock behavior, costs, maxTokens floors, sharding rules, and the text plus vision fleet shape.
+
+## footnote 1: amazon models on bedrock and their end-of-life dates
+
+checked 2026-12-05 against the aws [models at a glance](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html) index, each model card, and the [model lifecycle (legacy)](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html) page. every model has one state: active, legacy (scheduled for retirement, at least 6 months of notice for models launched before september 7, 2026), or end-of-life (removed, requests fail). "no sooner than" is a floor, not a schedule. on the checked date, no active amazon model had an announced end-of-life date.
+
+**active**
+
+| model                          | model id                                        | does                                                       | launched   | end-of-life                                      |
+| ------------------------------ | ----------------------------------------------- | ---------------------------------------------------------- | ---------- | ------------------------------------------------ |
+| ergo-1.0                       | `amazon.ergo-1.0`; profiles `us.` and `global.` | text to text, agentic coding                               | 2026-12-01 | none announced; at least 45 days notice promised |
+| nova pro                       | `amazon.nova-pro-v1:0`                          | text, image, video to text; 300k context                   | 2024-12-05 | none announced; floor 2025-12-05 passed          |
+| nova lite                      | `amazon.nova-lite-v1:0`                         | text, image, video to text; 300k context                   | 2024-12-05 | none announced; floor 2025-12-05 passed          |
+| nova micro                     | `amazon.nova-micro-v1:0`                        | text to text; 128k context                                 | 2024-12-05 | none announced; floor 2025-12-05 passed          |
+| nova 2 lite                    | `amazon.nova-2-lite-v1:0` (id not re-checked)   | text, image, video to text; 1m context; optional reasoning | 2025-12-02 | none announced; no sooner than 2026-12-02        |
+| nova multimodal embeddings     | see model card                                  | text, image, audio, video to vector                        | 2025-10-28 | none announced; no sooner than 2026-10-28        |
+| nova 2 sonic                   | see model card                                  | speech to speech                                           | 2025-12-02 | none announced; no sooner than 2026-12-02        |
+| nova 2.5 sonic                 | see model card                                  | speech to speech, tool calling                             | 2026-10-05 | none announced; no sooner than 2027-10-05        |
+| titan text embeddings v2       | `amazon.titan-embed-text-v2:0`                  | text to vector; 8k context                                 | 2024-04-30 | none announced; floor 2025-04-30 passed          |
+| titan embeddings g1 text       | `amazon.titan-embed-text-v1`                    | text to vector; 8k context                                 | 2023-09-28 | none announced; floor 2024-09-28 passed          |
+| titan multimodal embeddings g1 | `amazon.titan-embed-image-v1`                   | text, image to vector                                      | 2023-11-29 | none announced; floor 2024-11-29 passed          |
+
+the index also lists "titan embeddings g1 - text v2". its card returned no readable lifecycle text, so its dates are unverified.
+
+**reached end-of-life** (removed from the listed regions; requests fail)
+
+| model       | model id                  | legacy from | end-of-life | regions                               |
+| ----------- | ------------------------- | ----------- | ----------- | ------------------------------------- |
+| nova sonic  | `amazon.nova-sonic-v1:0`  | 2026-03-13  | 2026-09-14  | ap-northeast-1, eu-north-1, us-east-1 |
+| nova canvas | `amazon.nova-canvas-v1:0` | 2026-03-30  | 2026-09-30  | ap-northeast-1, eu-west-1, us-east-1  |
+| nova reel   | `amazon.nova-reel-v1:0`   | 2026-03-30  | 2026-09-30  | ap-northeast-1, eu-west-1, us-east-1  |
+| nova reel   | `amazon.nova-reel-v1:1`   | 2026-03-30  | 2026-09-30  | us-east-1                             |
+
+lifecycle state differs by region. nova canvas and nova reel still have cards in the index, so they may remain active outside the listed regions. call `ListFoundationModels` in your region and read `modelLifecycle`.
+
+**retiring soon:** no amazon model is in the legacy state with a scheduled date. models from other providers are, for example claude 3.5 sonnet on 2026-11-13 and claude opus 4.1 on 2027-01-08; see the legacy page for the full list.
+
+**not confirmed either way.** nova premier (named as a tie-break judge in our [field notes](docs/bedrock-fleet-field-notes.md#first-party-judge-pick)), titan text express, titan text lite, titan text premier, and titan image generator do not appear in the current index or on the legacy page. we do not know if they were retired, renamed, or removed from the listing. treat nova premier in our notes as unavailable until a model card says otherwise.
+
+## footnote 2: promotional credits and bedrock models
+
+this is separate from aws activate credits. we found no official list of which bedrock models promotional credits cover. here is what the sources say.
+
+- promotional credits offset eligible aws service fees under the [aws promotional credit terms](https://aws.amazon.com/awscredits/). [pioneer credits](https://aws.amazon.com/pioneer-credits/) say aws marketplace purchases are not eligible, and say credits work on amazon bedrock.
+- some third-party bedrock models bill through aws marketplace. an aws re:post answer says marketplace charges go to the default payment method, not to promotional credits ([re:post](https://repost.aws/questions/QULMmXNMRwRvGSYm6OGt6e3Q/aws-credits-for-bedrock)). a 2025 thread reports claude opus 4.5 billing under marketplace while other anthropic models drew credits ([re:post](https://repost.aws/questions/QUrl2nATrQRWi1g2CV5ra5eA/claude-opus-4-5-is-being-billed-under-aws-marketplace)). so coverage can differ model by model.
+- activate credits are an exception that aws spells out. the [activate terms](https://aws.amazon.com/activate/terms/) let them offset marketplace charges for third-party bedrock models ("bedrock 3p model spend").
+- amazon first-party models (ergo, nova, titan) are sold by aws itself. ergo's model card says it runs under your existing aws agreement, not a marketplace agreement. our inference, not a statement from aws: promotional credits should cover first-party models. we have not tested it.
+
+to check a given model, run one small call, then read the bills page in the billing console and see whether the line sits under amazon bedrock or aws marketplace. that is the only source we trust until aws publishes a list.
