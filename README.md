@@ -118,6 +118,9 @@ a finished `goodbye` job, from `runs/ergo-agent-20261204-r5/goodbye/`:
 
 total: 9 turns, 10 tool calls, $0.022 in model fees.
 
+![nine ledger rows, one per turn: the tool called and what it returned, from timing notes to a verified goodbye clip](assets/charts/ergo-goodbye-strip-1076x743.png)
+_9 turns · 10 tool calls · $0.022 on bedrock_
+
 ### docs jobs, pipeline jobs, and extra context that cost more and helped nothing
 
 - **docs.** audit and rewrite a repo readme, then write an agent guide for it, with writes limited to named files. 6 runs and 14 tasks logged $2.0389 in model calls.

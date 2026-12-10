@@ -26,19 +26,3 @@ _one token in | 8 of 256 lit | 1 shared always on | 247 dark in memory_
 working on (less urgent): the "nothing billed here" foot confuses.
 plan: say what it means, that routing carries no per-expert charge
 and the per-token price covers it.
-
-## worked example: a sign animation job finished in 9 turns for $0.022
-
-claim: one goodbye clip through 9 typed tool turns for $0.022 on
-bedrock. section carries the full turn table; the figure is the
-at-a-glance version.
-
-![goodbye job as a strip of 9 frames, one per turn, each with the tool name and a one-word result](../assets/charts/ergo-goodbye-strip-1076x743.png)
-_9 turns | 10 tool calls | $0.022 on bedrock_
-
-working on: frame type runs small in the 9-frame grid at phone
-widths; the t9 wave glyph reads as a glitch, not a wave; the t5
-run_gate footnote sits crammed under the grid. plan: verify the task
-was a blender animation run and what the 9 turns built, then rework
-with recorded frames from the goodbye pipeline, larger type, a legible wave
-mark, footnote breathing room.

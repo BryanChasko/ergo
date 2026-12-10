@@ -106,6 +106,22 @@ def test_rental_matches_readme_table():
     ]
 
 
+def test_goodbye_matches_transcript():
+    assert [t for t, _, _ in figures.GOODBYE_TURNS] == [f"t{i}" for i in range(1, 10)]
+    tools = [t for _, t, _ in figures.GOODBYE_TURNS]
+    assert tools == [
+        "read_file",
+        "set_layout",
+        "run_fit",
+        "apply_fit",
+        "run_tests + run_gate",
+        "run_checks",
+        "export_clip",
+        "verify_clip",
+        "finish",
+    ]
+
+
 def test_trays_match_memory_math():
     assert figures.TRAYS == [
         ("8-gpu h200 node · 1128 gb", 1128),

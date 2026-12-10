@@ -202,22 +202,22 @@ def agent_loop(out):
     return img
 
 
-GOODBYE_FRAMES = [
-    ("t1", "read_file", "timing"),
-    ("t2", "set_layout", "saved"),
-    ("t3", "run_fit", "path"),
-    ("t4", "apply_fit", "keyframes"),
-    ("t5", "run_tests", "passed"),
-    ("t6", "run_checks", "passed"),
-    ("t7", "export_clip", "exported"),
-    ("t8", "verify_clip", "verified"),
-    ("t9", "finish", "done"),
+GOODBYE_TURNS = [
+    ("t1", "read_file", "timing notes"),
+    ("t2", "set_layout", "frames set"),
+    ("t3", "run_fit", "path clear"),
+    ("t4", "apply_fit", "keys written"),
+    ("t5", "run_tests + run_gate", "171 passed · gate PASS"),
+    ("t6", "run_checks", "pytest + lexicon pass"),
+    ("t7", "export_clip", "clip exported · CLIP_OK"),
+    ("t8", "verify_clip", "bake verified · BAKE_OK"),
+    ("t9", "finish", "all artifacts passed"),
 ]
 
 
 def goodbye_strip(out):
     img, d = canvas(W6, H6)
-    header(d, "goodbye in 9 turns", "typed tools · one-word results")
+    header(d, "goodbye sign clip in 9 turns", "every tool call · one row each")
     foot(
         d,
         "",
@@ -228,19 +228,14 @@ def goodbye_strip(out):
             " model fees · runs/ergo-agent-20261204-r5/goodbye",
         ),
     )
-    cw, ch, gap = 304, 148, 18
-    for i, (turn, tool, result) in enumerate(GOODBYE_FRAMES):
-        x = X0 + (i % 3) * (cw + gap)
-        y = 168 + (i // 3) * (ch + gap)
-        d.rounded_rectangle(
-            [x, y, x + cw, y + ch], radius=10, fill=PANEL, outline=PANEL_LINE, width=2
-        )
-        d.text((x + 16, y + 8), turn, font=mreg(18), fill=FAINT, anchor="la")
-        d.text((x + cw // 2, y + 32), tool, font=mbold(21), fill=BONE, anchor="ma")
+    for i, (turn, tool, result) in enumerate(GOODBYE_TURNS):
+        y = 184 + i * 52
+        d.text((X0, y), turn, font=mbold(22), fill=FAINT, anchor="la")
+        d.text((X0 + 64, y - 2), tool, font=mbold(24), fill=BONE, anchor="la")
+        d.text((X1, y - 2), result, font=mreg(21), fill=DIM, anchor="ra")
         if turn == "t9":
-            d.text((x + cw // 2, y + 62), "~ ~ ~", font=bold(34), fill=DIM, anchor="ma")
-        d.text((x + cw // 2, y + 104), result, font=reg(21), fill=DIM, anchor="ma")
-    d.text((X0, 652), "t5 also ran run_gate · 171 passed", font=reg(17), fill=FAINT, anchor="la")
+            pts = [(X0 + 280 + x, y + 8 + 10 * math.sin(x / 14)) for x in range(0, 140)]
+            d.line(pts, fill=AMBER, width=3, joint="curve")
     img.save(out)
     return img
 
