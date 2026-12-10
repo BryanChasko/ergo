@@ -1,9 +1,6 @@
 # Getting to Know the Amazon Ergo Open-Weight Coding Model
 
-a finished agent job on amazon ergo 1.0 costs 2 to 9 cents on amazon bedrock. the same model, handed an unsplit readme, burned 24 turns and wrote nothing, and self-hosting its public weights starts at 8 h200 gpus for $63.296 an hour. task size, output budget, and billing unit decide which of those outcomes a team gets. measured numbers on this page come from the bedrock and nova act run logs committed in `runs/`; estimates and published prices are labeled as such, and [references](docs/references/README.md) archives 42 published sources with what each adds.
-
-![split vs unsplit: three numbered 220-line shards finishing in 5 turns each against one whole readme looping for 24 turns with zero words out](assets/charts/ergo-split-1076x496.png)
-_3 shards · 5 turns each · 3 files vs 24 turns · 0 words_
+a finished agent job on amazon ergo 1.0 costs 2 to 9 cents on amazon bedrock. the same model, handed an unsplit readme, burned 24 turns and wrote nothing, and self-hosting its public weights starts at 8 h200 gpus for $63.296 an hour. task size, output budget, and billing unit decide which of those outcomes a team gets. measured numbers on this page come from the bedrock and nova act run logs committed in `runs/`; estimates name their source in the text, and [references](docs/references/README.md) archives 42 published sources with what each adds.
 
 ## The model: 1.1 trillion parameters, 55 billion at work per token
 
@@ -26,8 +23,7 @@ the mixture-of-experts layout splits the cost in two. compute per token tracks t
 
 knowledge cutoff: may 2026 per the [aws bedrock model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html), june 2026 per the [hugging face model card](https://huggingface.co/Amazon-FMR/Ergo). license: the amazon ergo open-weights license, free for commercial use under amazon's acceptable use policy; a separate agreement applies only to model-as-a-service businesses above us$20 million in revenue over any 12 months ([aws product page](https://aws.amazon.com/products/ergo/)). on bedrock, ergo runs with zero data retention and zero operator access.
 
-![mixture of experts: one token through a router, 8 of 256 blocks lit plus 1 always-on](assets/charts/ergo-moe-1076x743.png)
-_one token in · 8 of 256 lit · 1 shared always on · 247 dark in memory_
+eight of 256 experts fire per token, with one shared expert always on; the full weights stay resident either way. no per-expert charge exists: the per-token price covers routing.
 
 ### test-checked code work fits; unreviewed merges do not
 
@@ -86,8 +82,7 @@ _task + tools · tool call · tool output · finish or cap_
 
 **let tests decide.** count a job as done only when the target repo's own tests or checks pass.
 
-![maxtokens budget at 256 and 1024 to scale: reasoning fills the small cap with no room for a tool call, the tall cap seats one](assets/charts/ergo-maxtokens-budget-1076x743.png)
-_256 chokes 7 of 8 · 1024 seats the call_
+at 256 the hidden reasoning spends the whole reply budget, so the tool call never arrives and 7 of 8 parallel workers return nothing. at 1024 the same reasoning leaves room, so the tool call ships: 1024 is the floor for any tool use.
 
 ### worked example: a sign animation job finished in 9 turns for $0.022
 
@@ -109,7 +104,7 @@ a finished `goodbye` job, from `runs/ergo-agent-20261204-r5/goodbye/`:
 
 total: 9 turns, 10 tool calls, $0.022 in model fees.
 
-### docs and pipeline jobs, and a context test that found no gain
+### docs jobs, pipeline jobs, and extra context that cost more and helped nothing
 
 - **docs.** audit and rewrite a repo readme, then write an agent guide for it, with writes limited to named files. 6 runs and 14 tasks logged $2.0389 in model calls.
 - **pipeline.** parallel agents write scoring heuristics, a context builder, and a joint-range checking script, then generate candidate hand poses for one sign.
@@ -124,15 +119,15 @@ _7 finished · 6 blocked · $0.9018 over 187 turns_
 
 ## Billing: cents per token, credits per task, dollars per gpu hour
 
-_five setups with five billing units; idle time is free on two and billed on the rest._
+_five setups with five billing units, all prices in us dollars; idle time is free on two and billed on the rest._
 
-| setup                                | billing unit                   | when idle                             | numbers in this section                 |
-| ------------------------------------ | ------------------------------ | ------------------------------------- | --------------------------------------- |
-| aws serverless: amazon bedrock       | per input and output token     | no charge                             | measured (`runs/`) and published prices |
-| subscription: kiro cli               | kiro credits, plan then add-on | no charge beyond the plan fee         | published prices                        |
-| aws self-hosted: ec2 or sagemaker ai | per instance hour              | billed until deleted                  | published prices and memory math        |
-| local self-hosted                    | owned hardware and power       | hardware already paid                 | memory math                             |
-| trainable: sagemaker hyperpod lora   | per cluster instance hour      | cluster instances bill while they run | published recipe and price              |
+| setup                                | billing unit                   | when idle                             | numbers in this section               |
+| ------------------------------------ | ------------------------------ | ------------------------------------- | ------------------------------------- |
+| aws serverless: amazon bedrock       | per input and output token     | no charge                             | measured (`runs/`) and aws price list |
+| subscription: kiro cli               | kiro credits, plan then add-on | no charge beyond the plan fee         | kiro price list                       |
+| aws self-hosted: ec2 or sagemaker ai | per instance hour              | billed until deleted                  | aws price list and memory math        |
+| local self-hosted                    | owned hardware and power       | hardware already paid                 | memory math                           |
+| trainable: sagemaker hyperpod lora   | per cluster instance hour      | cluster instances bill while they run | sagemaker docs and price list         |
 
 a per-hour machine costs the same whether it serves one request or a thousand, so per-token and per-hour prices do not compare directly.
 
@@ -160,7 +155,7 @@ estimated, from [cost and usage projections](docs/cost-and-usage-projections.md)
 
 ### subscription: kiro cli
 
-**billing unit:** kiro credits. **idle:** no charge beyond the monthly plan. **numbers:** kiro's published prices; kiro publishes a credit multiplier for ergo, not a per-token price.
+**billing unit:** kiro credits. **idle:** no charge beyond the monthly plan. **numbers:** kiro's price list; kiro publishes a credit multiplier for ergo, not a per-token price.
 
 the kiro cli offers ergo as `amazon-ergo`.
 
@@ -168,7 +163,7 @@ the kiro cli offers ergo as `amazon-ergo`.
 - **multiplier.** 1.2x the credits of kiro's auto model: a task that uses 10 credits on auto uses 12 on ergo.
 - **plan credits.** pro is $20 a month for 1,000 credits, pro+ $40 for 2,000, pro max $100 for 5,000, and power $200 for 10,000, or $0.02 per included credit on every plan ([billing](https://kiro.dev/docs/billing/)). plan credits reset each month.
 - **add-on credits.** after plan credits run out, paid plans can buy add-on credits at $0.04 each, twice the plan rate, in packs from $5 (125 credits) to $100. add-on credits last 12 months and are spent after plan credits ([add-on credits](https://kiro.dev/docs/billing/add-on-credits/)). with both used up, kiro pauses until the next purchase or the monthly reset.
-- **worked example.** the 12-credit task above costs $0.24 from plan credits or $0.48 from add-on credits.
+- **worked example.** the 12-credit task in the multiplier example costs $0.24 from plan credits or $0.48 from add-on credits.
 
 ```bash
 kiro-cli chat --list-models --format json
@@ -220,8 +215,7 @@ on-demand prices in us-west-2 for the mxfp4 node:
 | ec2 `p5e.48xlarge`                                 | $63.296  | $126.59           | about 94.8       |
 | sagemaker ai `ml.p5en.48xlarge` (managed endpoint) | $72.795  | $145.59           | about 82.4       |
 
-![hourly rent bars: sagemaker $72.80 and ec2 $63.30 per hour, two-hour smokes $145.59 and $126.59](assets/charts/rental-hourly.png)
-_idle bills every hour · published prices · zero self-hosted runs_
+no self-hosted runs sit behind these numbers: they are aws list prices in us dollars, idle included, billed every hour the endpoint or instance exists.
 
 storage, data transfer, and bedrock token fees for comparison runs are extra. since an always-on endpoint bills every hour it exists, each test run deletes the endpoint and its configuration, or terminates the ec2 instance, before it ends. asynchronous inference can scale to zero between occasional runs and is the first option to check.
 
@@ -231,16 +225,13 @@ for a first smoke test, run the same tasks on sagemaker ai, then on ec2 if quota
 
 **billing unit:** owned hardware and power. **idle:** power only. **numbers:** memory math.
 
-at 141 gb per card (1,128 gb across the 8 h200 cards above), the 626 gb mxfp4 weights need more than four cards before any headroom. a single workstation or personal machine cannot hold ergo.
+at 141 gb per card (1,128 gb across one 8-card h200 node), the 626 gb mxfp4 weights need more than four cards before any headroom. a single workstation or personal machine cannot hold ergo.
 
 ### trainable: sagemaker hyperpod lora
 
 **billing unit:** cluster instance hours. **idle:** cluster instances bill while they run ([sagemaker ai pricing](https://aws.amazon.com/sagemaker/ai/pricing/)). **numbers:** the published aws recipe and price, not a measured run.
 
 aws publishes a lora recipe for fine-tuning ergo on sagemaker hyperpod. lora trains a small add-on layer instead of all 1.1 trillion parameters. the recipe uses 4 `ml.p6-b200.48xlarge` nodes (32 b200 gpus), bf16 base weights, 16,384-token training examples, and 2 passes over the data, at about $524.09 an hour. serverless customization does not list ergo.
-
-![billing ladder: bedrock cents and kiro credits per use above, hourly gpu rent, owned hardware, and hyperpod training per hour below](assets/charts/ergo-billing-ladder-1076x743.png)
-_cents per use · dollars per hour · units labeled_
 
 ## Hard limits and workarounds
 
@@ -254,7 +245,7 @@ _every block rule in one place._
 | inference profile required        | in-region inference is not offered, so on-demand calls must name `us.amazon.ergo-1.0` or `global.amazon.ergo-1.0`; the plain catalog id `amazon.ergo-1.0` is not called directly                                                                                                                                                             | use a profile id                                                               |
 | no bedrock knowledge bases        | the managed retrieval feature does not support ergo                                                                                                                                                                                                                                                                                          | build retrieval in the application, for example with titan text embeddings v2  |
 | no sagemaker serverless inference | 6 gb memory limit, no gpus                                                                                                                                                                                                                                                                                                                   | a gpu endpoint, ideally asynchronous so it can scale to zero                   |
-| no bedrock custom model import    | fails all three [import limits](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html): weights under 200 gb (ergo's smallest are 626 gb), a supported architecture (mistral, mixtral, flan, llama, gptbigcode, qwen, gpt-oss; ergo is `ErgoForCausalLM`), and context under 128k (ergo's is 1,048,576) | the bedrock profiles above, or self-hosting                                    |
+| no bedrock custom model import    | fails all three [import limits](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html): weights under 200 gb (ergo's smallest are 626 gb), a supported architecture (mistral, mixtral, flan, llama, gptbigcode, qwen, gpt-oss; ergo is `ErgoForCausalLM`), and context under 128k (ergo's is 1,048,576) | a bedrock inference profile (us or global), or self-hosting                    |
 | no small-budget fine-tune         | $100 covers about 11.4 minutes of the lora recipe ([trainable](#trainable-sagemaker-hyperpod-lora))                                                                                                                                                                                                                                          | improve prompts and retrieval first, then check the recipe and dataset locally |
 
 custom model import would bill per custom model unit (cmu), a slice of serving capacity; bedrock sets the cmu count at import time from the model's architecture, size, and context length. in us-west-2, inference is $0.05718 per cmu per minute, metered in 5-minute windows from the first call and scaling to zero after 5 idle minutes, with a cold start of tens of seconds; storage is $1.95 per cmu per month; importing is free. aws sizes a llama 3.1 70b model with 128k context at 8 cmus: $0.457 a minute, about $27.45 an hour while active. prices: aws price list api (service `AmazonBedrock`, us-west-2, checked 2026-12-10) and the [bedrock pricing page](https://aws.amazon.com/bedrock/pricing/).
