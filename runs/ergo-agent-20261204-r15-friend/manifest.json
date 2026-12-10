@@ -1,0 +1,14 @@
+{
+  "model": "us.amazon.ergo-1.0",
+  "tasks": [
+    {
+      "id": "friend",
+      "max_turns": 20,
+      "resume": true,
+      "resume_note": "The handshape is already X on both hands; keep it. The last measure failed on mirror error (0.063 over the reference on start and end), end wrist distance (delta 0.10), and start index-tip distance (delta 0.059). The current left fit came from solver fit_pose. Run run_fit side l solver ik, apply_fit, export_clip, measure_two_hand. If that is worse, run run_fit side l solver fit_pose again, apply_fit, and re-measure.",
+      "sign": "friend",
+      "two_hand": true,
+      "worktree": "~/code/chasko-labs/signs-wt-ergo-friend-r11"
+    }
+  ]
+}

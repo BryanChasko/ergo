@@ -1,0 +1,1 @@
+GATE sign=friend result=PASS fiona=8.4/- cristine=15.8/- maya=8.0/- grace=15.0/- reasons=none

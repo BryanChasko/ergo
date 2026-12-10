@@ -1,0 +1,19 @@
+2026-12-02T21:37:39Z source fingerprint before: 193a20717502a0784548c20807d7e952fcd2a29c a89ba53978ab9cb012565a16a1b2db3b5f1464fb9769715b177e75b7c69484f8
+2026-12-02T21:37:39Z == ts-editorial-format base=985d4d1221e2 reference=0aaeeffb
+2026-12-02T21:38:38Z ts-editorial-format base exit=1 :: npx biome check data/reinvent26/editorial.json
+2026-12-02T21:38:41Z ts-editorial-format reference-run1 exit=0 :: npx biome check data/reinvent26/editorial.json
+2026-12-02T21:38:42Z ts-editorial-format reference-run2 exit=0 :: npx biome check data/reinvent26/editorial.json
+2026-12-02T21:38:42Z ts-editorial-format done
+2026-12-02T21:38:42Z == ts-s3-prefix base=96bd229e4468 reference=0e6bc297
+2026-12-02T21:39:35Z ts-s3-prefix base exit=0 :: npm run check:registry
+2026-12-02T21:39:35Z ts-s3-prefix BLOCKED at base: verifier passed without the reference change
+2026-12-02T21:39:35Z == ts-writing-auth base=517acaa4d5df reference=cacd396b
+2026-12-02T21:42:12Z ts-writing-auth base exit=1 :: node --test tests/writing-data-auth/handler.test.mjs
+2026-12-02T21:42:17Z ts-writing-auth reference-run1 exit=0 :: node --test tests/writing-data-auth/handler.test.mjs
+2026-12-02T21:42:17Z ts-writing-auth reference-run2 exit=0 :: node --test tests/writing-data-auth/handler.test.mjs
+2026-12-02T21:42:17Z ts-writing-auth done
+2026-12-02T21:42:17Z == ts-week-json base=fb3e889a86d1 reference=cf5b5984
+2026-12-02T21:44:15Z ts-week-json base exit=0 :: npx biome check data/reinvent26/week.json
+2026-12-02T21:44:15Z ts-week-json BLOCKED at base: verifier passed without the reference change
+2026-12-02T21:44:16Z source fingerprint after:  193a20717502a0784548c20807d7e952fcd2a29c a89ba53978ab9cb012565a16a1b2db3b5f1464fb9769715b177e75b7c69484f8
+2026-12-02T21:44:16Z source repo unchanged

@@ -1,0 +1,33 @@
+✔ valid owner token passes (5.176259ms)
+✔ rejects wrong email, aud, issuer, token_use, expiry (12.893532ms)
+✔ rejects token signed by another key and malformed input (103.151318ms)
+✔ handler returns 401 without or with garbage bearer, never the request (0.847363ms)
+✔ owner token rewrites exact paths and prefixes into private/ (1.928958ms)
+✔ path allowlist rejects traversal, encoding, bare prefix and other keys (0.389787ms)
+✔ owner token on a non-allowed path gets 404, no token gets 401 (0.661371ms)
+✔ rejects alg none, HS256 and a missing kid (2.531236ms)
+✔ rejects unknown kid when the override key set lacks it (2.17326ms)
+✔ email_verified must be exactly true (11.391763ms)
+✔ email is matched case-insensitively (2.163491ms)
+✔ baked-in subs: a verified allowlisted email with another sub is refused (6.253846ms)
+✔ empty allowedSubs fails closed: rejects an allowlisted verified email, 403 through the handler (12.666353ms)
+✔ the sentinel is matched by identity: a claim named forbidden does not turn a valid token into a 403 (2.134246ms)
+✔ FORBIDDEN is frozen and non-owner tokens return it by identity (2.409316ms)
+✔ wrong audience and access-token token_use are refused on the new prefixes (3.989134ms)
+✔ success path rewrites the uri and strips the authorization header (0.506638ms)
+✔ valid token for a non-allowlisted user gets 403 on every gated path (2.752465ms)
+✔ a path outside the allowlist is 404 for an allowed user (0.505987ms)
+✔ fetchJwks accepts only 200 with a keys array (3.597844ms)
+✔ writing-data-auth: fetchJwks rejects a body one character over the cap (1.505788ms)
+✔ writing-data-auth: fetchJwks accepts a body exactly at the cap (0.733446ms)
+✔ writing-data-auth: an oversize refresh leaves the cached key set in place (5.395653ms)
+✔ writing-data-auth: a second unknown-kid refresh inside the window is suppressed (3.825635ms)
+✔ writing-data-auth: an unknown-kid refresh is allowed again once the window has passed (9.878822ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 589.961606

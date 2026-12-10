@@ -1,0 +1,12 @@
+diff --git a/dataset/scripts/tests/test_validate_survey.py b/dataset/scripts/tests/test_validate_survey.py
+index f4f2d05..2dba172 100644
+--- a/dataset/scripts/tests/test_validate_survey.py
++++ b/dataset/scripts/tests/test_validate_survey.py
+@@ -101,6 +101,7 @@ def test_parse_note_variants():
+         "bearing_deg": 7,
+     }
+     assert validate_survey.parse_note("muddy, fence left") == {}
++    assert validate_survey.parse_note("par 5, 1,134 ft, brg 90")["distance_ft"] == 1134.0
+ 
+ 
+ def _partial_drop(root):

@@ -1,5 +1,22 @@
 # status
 
+## 2026-12-10 readme for outside readers
+
+- README sections are named for what they hold (meet ergo, what ergo did for us, running ergo, plans and limits, for contributors, reference) instead of part numbers, each with a one-line tagline and image requests for the image team.
+- the model facts table became paragraphs. the sign animation work is introduced with the project, the harness loop, the tools, and a turn-by-turn table of the finished goodbye job from its transcript.
+- the base model id line now explains the inference profiles. the benchmark line now says this repo measures cost and finish rate instead of rerunning benchmarks.
+- removed the promotional credits footnote, the unlisted-models paragraph, the other-providers paragraph, and the retirement column from the active model table. retired amazon models keep their own table.
+- bedrock custom model import has its own section with price list api prices and the three limits ergo fails.
+
+## 2026-12-10 committed run logs and ledger
+
+- run logs are now committed. `.gitignore` keeps text under `runs/` (json, jsonl, log, txt, md, patch, sh, py, kv, env) and leaves images, clips, and pid files local. 458 text files, about 5.3 mb.
+- added `ergo_lab/runlog.py`: `redact` runs inside every agent and fleet log writer; `check` (in `bin/check`) fails on secrets, unredacted home paths or arn account ids, or a stale ledger; `ledger` writes `runs/ledger/calls.jsonl` and `tasks.jsonl`; `summary` prints per-run cost and cost per done task. tests in `tests/test_runlog.py`.
+- scrubbed the existing logs once: 98 files had home paths, no secrets found. a normalized diff against a pre-scrub tar showed no other change. the tar and its extract in `.scratch/` were deleted after the check.
+- ledger 2026-12-10: 627 calls (10 failed, all `Argument list too long` from the early harness), $5.377 total, 41 tasks (29 done, 12 blocked). the 13-job figure reproduces from its 8 runs: 187 turns, $0.9018.
+- bedrock custom model import pricing checked with the aws price list api (profile `jitsi-video-hosting`, region us-east-1 endpoint, filter us-west-2): $0.05718 per cmu-minute inference, $1.95 per cmu-month storage, no import fee. ergo also fails the import architecture and 128k context limits, not only the 200 gb size limit. readme updated.
+- the aws mcp proxy was reported stale by `check-sso-status`; the price list api via the aws cli gave the same data.
+
 ## 2026-12-10 readme run paths
 
 - README now names five ways to run ergo (aws serverless on amazon bedrock, kiro subscription, aws self-hosted on ec2 or sagemaker ai, local self-hosted, sagemaker ai lora training) in one table, adds gpu memory headroom per precision, minutes per $100 for each rental, and kiro credit, multiplier, and add-on pricing from kiro.dev/docs/billing. cut the run-log and work-history lines from the intro. title set to the owner's wording. github about line set to the owner's wording.

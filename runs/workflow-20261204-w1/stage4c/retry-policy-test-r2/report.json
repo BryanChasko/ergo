@@ -1,0 +1,28 @@
+{
+  "estimated_cost_usd": 0.046272996,
+  "finish_summary": "Placeholder",
+  "id": "retry-policy-test-r2",
+  "sign": "docs",
+  "state": {
+    "checks_ok": false,
+    "dirty": true,
+    "export": null,
+    "exports": {},
+    "finished": true,
+    "gate_ok": false,
+    "summary": "Placeholder",
+    "tests_ok": false,
+    "two_hand": null,
+    "two_hand_ok": false,
+    "verified_hosts": [],
+    "verify_ok": false
+  },
+  "status": "done",
+  "tool_calls": 16,
+  "turns": 13,
+  "usage": {
+    "inputTokens": 851,
+    "outputTokens": 6336,
+    "totalTokens": 100629
+  }
+}

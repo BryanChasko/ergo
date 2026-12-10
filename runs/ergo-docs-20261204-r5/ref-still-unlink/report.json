@@ -1,0 +1,26 @@
+{
+  "estimated_cost_usd": 0.18007890999999998,
+  "id": "ref-still-unlink",
+  "sign": "docs",
+  "state": {
+    "checks_ok": false,
+    "dirty": true,
+    "export": null,
+    "exports": {},
+    "finished": false,
+    "gate_ok": false,
+    "tests_ok": false,
+    "two_hand": null,
+    "two_hand_ok": false,
+    "verified_hosts": [],
+    "verify_ok": false
+  },
+  "status": "blocked",
+  "tool_calls": 52,
+  "turns": 12,
+  "usage": {
+    "inputTokens": 995,
+    "outputTokens": 12229,
+    "totalTokens": 246654
+  }
+}

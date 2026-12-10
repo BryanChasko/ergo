@@ -1,0 +1,10 @@
+{
+  "estimated_cost_usd": 0,
+  "failures": [
+    "friend: token budget reached: 1522966/1500000",
+    "hello: token budget reached: 1600898/1500000"
+  ],
+  "ok": false,
+  "reports": [],
+  "tokens_used": 1600898
+}

@@ -1,0 +1,24 @@
+{
+  "estimated_cost_usd": 0.022059807,
+  "finish_summary": "goodbye final solved and verified. Layout: rise=8, start_hold=12, end=28 (movement 16 = round(16.4) from first token ASL_2011_07_22_Brady/s25/2180-2221), end_hold=32, rest=44. Fit: host cristine, keys auto -> keys [4,7], path_ok=true, path_min_clear_mm=8.58 (fiona 11.12, cristine 8.58, maya 71.05, grace 72.67); apply_fit wrote start/end/rise keys. Tests: 171 passed. Gate: GATE sign=goodbye result=PASS fiona=11.1/- cristine=10.8/- maya=71.1/- grace=72.7/- reasons=none. Checks: pytest 171 passed, LEXICON PASS 61 entries, GLOSS PASS 30 tokens. Export: CLIP_OK sign-goodbye.glb action=goodbye. Bake: BAKE_OK worst=0.0000 rad (tol 0.020), all frames f1/f8/f12/f28/f32/f44 maxd=0.0000.",
+  "id": "goodbye",
+  "sign": "goodbye",
+  "state": {
+    "checks_ok": true,
+    "dirty": false,
+    "export": ".ergo/export/sign-goodbye.glb",
+    "finished": true,
+    "gate_ok": true,
+    "summary": "goodbye final solved and verified. Layout: rise=8, start_hold=12, end=28 (movement 16 = round(16.4) from first token ASL_2011_07_22_Brady/s25/2180-2221), end_hold=32, rest=44. Fit: host cristine, keys auto -> keys [4,7], path_ok=true, path_min_clear_mm=8.58 (fiona 11.12, cristine 8.58, maya 71.05, grace 72.67); apply_fit wrote start/end/rise keys. Tests: 171 passed. Gate: GATE sign=goodbye result=PASS fiona=11.1/- cristine=10.8/- maya=71.1/- grace=72.7/- reasons=none. Checks: pytest 171 passed, LEXICON PASS 61 entries, GLOSS PASS 30 tokens. Export: CLIP_OK sign-goodbye.glb action=goodbye. Bake: BAKE_OK worst=0.0000 rad (tol 0.020), all frames f1/f8/f12/f28/f32/f44 maxd=0.0000.",
+    "tests_ok": true,
+    "verify_ok": true
+  },
+  "status": "done",
+  "tool_calls": 10,
+  "turns": 9,
+  "usage": {
+    "inputTokens": 36,
+    "outputTokens": 1042,
+    "totalTokens": 62005
+  }
+}

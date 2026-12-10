@@ -1,0 +1,66 @@
+{
+  "estimated_cost_usd": 0.017762074,
+  "failures": [],
+  "ok": true,
+  "reports": [
+    {
+      "estimated_cost_usd": 0.009469317,
+      "finish_summary": "wrote docs/g3-summary.md: an 8-line lowercase plain-ascii summary of guardrail g3 (per-transition rotation budget), stating the 90-degree limit between two keys (cited docs/motion-guardrails.md:193) and the 20-degree limit per blender frame at 24 fps / ~480 degrees per second (cited docs/motion-guardrails.md:194).",
+      "id": "tai3",
+      "max_tokens_retries": 0,
+      "sign": "docs",
+      "state": {
+        "checks_ok": false,
+        "dirty": true,
+        "export": null,
+        "exports": {},
+        "finished": true,
+        "gate_ok": false,
+        "summary": "wrote docs/g3-summary.md: an 8-line lowercase plain-ascii summary of guardrail g3 (per-transition rotation budget), stating the 90-degree limit between two keys (cited docs/motion-guardrails.md:193) and the 20-degree limit per blender frame at 24 fps / ~480 degrees per second (cited docs/motion-guardrails.md:194).",
+        "tests_ok": false,
+        "two_hand": null,
+        "two_hand_ok": false,
+        "verified_hosts": [],
+        "verify_ok": false
+      },
+      "status": "done",
+      "tool_calls": 7,
+      "turns": 7,
+      "usage": {
+        "inputTokens": 2497,
+        "outputTokens": 1044,
+        "totalTokens": 10706
+      }
+    },
+    {
+      "estimated_cost_usd": 0.008292757,
+      "finish_summary": "Wrote docs/g3-summary.md: an 8-line lowercase plain ascii summary of guardrail g3, stating the 90-degree per-key limit (cited to docs/motion-guardrails.md:193) and the 20-degree per-blender-frame limit at 24 fps / ~480 degrees per second (cited to docs/motion-guardrails.md:194), both verified via search_text and read_file.",
+      "id": "tai4",
+      "max_tokens_retries": 0,
+      "sign": "docs",
+      "state": {
+        "checks_ok": false,
+        "dirty": true,
+        "export": null,
+        "exports": {},
+        "finished": true,
+        "gate_ok": false,
+        "summary": "Wrote docs/g3-summary.md: an 8-line lowercase plain ascii summary of guardrail g3, stating the 90-degree per-key limit (cited to docs/motion-guardrails.md:193) and the 20-degree per-blender-frame limit at 24 fps / ~480 degrees per second (cited to docs/motion-guardrails.md:194), both verified via search_text and read_file.",
+        "tests_ok": false,
+        "two_hand": null,
+        "two_hand_ok": false,
+        "verified_hosts": [],
+        "verify_ok": false
+      },
+      "status": "done",
+      "tool_calls": 7,
+      "turns": 6,
+      "usage": {
+        "inputTokens": 2493,
+        "outputTokens": 842,
+        "totalTokens": 7990
+      }
+    }
+  ],
+  "tokens_used": 18696
+}

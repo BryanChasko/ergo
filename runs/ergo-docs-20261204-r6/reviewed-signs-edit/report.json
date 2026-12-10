@@ -1,0 +1,28 @@
+{
+  "estimated_cost_usd": 0.08710233400000002,
+  "finish_summary": "Edited docs/reviewed-signs.md per the owner decision. Removed the Muse Image column (header, separator, and all 23 row cells). Replaced the embedded lifeprint S3 photos with [lifeprint](url) text links and renamed the column to reference. Verdicts now show only the rig result (rig PASS, rig PASS: S fist at chest, rig PASS (zoom verified), rig PASS: index up, palm forward). Rewrote the intro to say the page lists rig stills and clips, references are linked not embedded, and the muse image examples moved to inspiration.md; fixed the scorecards link to ai-vs-rig/scorecards.md. Verified no matches for Muse, ai.webp, s3.us-east-2, real, honest, AI verdict text, or the old docs/ai-vs-rig/scorecards.md path.",
+  "id": "reviewed-signs-edit",
+  "sign": "docs",
+  "state": {
+    "checks_ok": false,
+    "dirty": true,
+    "export": null,
+    "exports": {},
+    "finished": true,
+    "gate_ok": false,
+    "summary": "Edited docs/reviewed-signs.md per the owner decision. Removed the Muse Image column (header, separator, and all 23 row cells). Replaced the embedded lifeprint S3 photos with [lifeprint](url) text links and renamed the column to reference. Verdicts now show only the rig result (rig PASS, rig PASS: S fist at chest, rig PASS (zoom verified), rig PASS: index up, palm forward). Rewrote the intro to say the page lists rig stills and clips, references are linked not embedded, and the muse image examples moved to inspiration.md; fixed the scorecards link to ai-vs-rig/scorecards.md. Verified no matches for Muse, ai.webp, s3.us-east-2, real, honest, AI verdict text, or the old docs/ai-vs-rig/scorecards.md path.",
+    "tests_ok": false,
+    "two_hand": null,
+    "two_hand_ok": false,
+    "verified_hosts": [],
+    "verify_ok": false
+  },
+  "status": "done",
+  "tool_calls": 36,
+  "turns": 9,
+  "usage": {
+    "inputTokens": 36,
+    "outputTokens": 15427,
+    "totalTokens": 146943
+  }
+}

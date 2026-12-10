@@ -1,0 +1,24 @@
+{
+  "estimated_cost_usd": 0.09253549800000001,
+  "finish_summary": "ASLLVD-solved thank-you finalized and verified.\n\nFIT: host=cristine keys=auto (exit 0). Solved start pose (f7): sh=(0.2042,-0.8557,-0.4419) el=(0.6855,-0.9142,-1.7112) wr=(-1.4756,-0.5183,0.4269); solved end pose (f16): sh=(0.3287,-0.9288,-0.6394) el=(-0.2128,-0.2932,-1.1483) wr=(-1.3741,-0.6627,0.3595). apply_fit wrote start/end/rise. Per the repo's deliberate design (test_thank_you_has_no_rise_keys_and_a_fast_layout: thank-you rises straight from bind on its own clock), the fitted rise keys were removed from SIGN_KEYS and the duplicate layout entry cleaned; final layout is the hand-tuned ASLLVD-pace {start:7, start_hold:8, end:16, end_hold:19, rest:36}.\n\nGATE (final): GATE sign=thank-you result=PASS fiona=29.2/4.3 cristine=8.7/1.5 maya=55.9/13.3 grace=54.0/6.7 reasons=none (clear_mm/contact_mm, all four hosts, exit 0).\n\nCHECKS: pytest 171 passed; LEXICON PASS 61 entries 0 failures; GLOSS PASS 30 tokens 0 failures (strict).\n\nEXPORT: CLIP_OK action=thank-you (fiona) -> .ergo/sign-thank-you.glb.\n\nBAKE: BAKE_OK worst=0.0000 rad (tol 0.020); f1/f7/f8/f16/f19/f36 shoulder/elbow/wrist/neck all maxd=0.0000 on host fiona.",
+  "id": "thank-you",
+  "sign": "thank-you",
+  "state": {
+    "checks_ok": true,
+    "dirty": false,
+    "export": ".ergo/export/sign-thank-you.glb",
+    "finished": true,
+    "gate_ok": true,
+    "summary": "ASLLVD-solved thank-you finalized and verified.\n\nFIT: host=cristine keys=auto (exit 0). Solved start pose (f7): sh=(0.2042,-0.8557,-0.4419) el=(0.6855,-0.9142,-1.7112) wr=(-1.4756,-0.5183,0.4269); solved end pose (f16): sh=(0.3287,-0.9288,-0.6394) el=(-0.2128,-0.2932,-1.1483) wr=(-1.3741,-0.6627,0.3595). apply_fit wrote start/end/rise. Per the repo's deliberate design (test_thank_you_has_no_rise_keys_and_a_fast_layout: thank-you rises straight from bind on its own clock), the fitted rise keys were removed from SIGN_KEYS and the duplicate layout entry cleaned; final layout is the hand-tuned ASLLVD-pace {start:7, start_hold:8, end:16, end_hold:19, rest:36}.\n\nGATE (final): GATE sign=thank-you result=PASS fiona=29.2/4.3 cristine=8.7/1.5 maya=55.9/13.3 grace=54.0/6.7 reasons=none (clear_mm/contact_mm, all four hosts, exit 0).\n\nCHECKS: pytest 171 passed; LEXICON PASS 61 entries 0 failures; GLOSS PASS 30 tokens 0 failures (strict).\n\nEXPORT: CLIP_OK action=thank-you (fiona) -> .ergo/sign-thank-you.glb.\n\nBAKE: BAKE_OK worst=0.0000 rad (tol 0.020); f1/f7/f8/f16/f19/f36 shoulder/elbow/wrist/neck all maxd=0.0000 on host fiona.",
+    "tests_ok": true,
+    "verify_ok": true
+  },
+  "status": "done",
+  "tool_calls": 25,
+  "turns": 17,
+  "usage": {
+    "inputTokens": 68,
+    "outputTokens": 10431,
+    "totalTokens": 345295
+  }
+}

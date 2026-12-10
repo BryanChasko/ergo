@@ -1,0 +1,14 @@
+{
+ "tai3": {
+  "exists": true,
+  "cites_90": true,
+  "cites_20": true,
+  "pass": true
+ },
+ "tai4": {
+  "exists": true,
+  "cites_90": true,
+  "cites_20": true,
+  "pass": true
+ }
+}

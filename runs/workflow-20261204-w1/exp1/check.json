@@ -1,0 +1,26 @@
+{
+ "oob1": {
+  "exists": true,
+  "cites_90": true,
+  "cites_20": true,
+  "pass": true
+ },
+ "oob2": {
+  "exists": true,
+  "cites_90": true,
+  "cites_20": true,
+  "pass": true
+ },
+ "tai1": {
+  "exists": true,
+  "cites_90": true,
+  "cites_20": true,
+  "pass": true
+ },
+ "tai2": {
+  "exists": true,
+  "cites_90": true,
+  "cites_20": true,
+  "pass": true
+ }
+}

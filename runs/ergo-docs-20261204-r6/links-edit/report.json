@@ -1,0 +1,28 @@
+{
+  "estimated_cost_usd": 0.021896556,
+  "finish_summary": "Three edits complete, per owner decision 2026-12-04. (1) README.md line 77: replaced the verdicts.md evidence clause with \"and [docs/inspiration.md](docs/inspiration.md) shows why image generators cannot stand in for the rigs.\" Rest of the paragraph, including the scorecards link, is unchanged. (2) docs/ai-vs-rig/verdicts.md: inserted a blockquote note directly after the title stating that by owner review every muse image output fails as asl, including rows marked pass, that the pass labels came from agentic review and are kept as a record, and pointing to ../inspiration.md. (3) docs/meta-models.md: at the SAM 3.1 proof line citing docs/ai-vs-rig/verdicts.md, added that docs/inspiration.md is the summary of the image outputs and that all fail as asl by owner review (2026-12-04). No other files touched; existing files in docs/ai-vs-rig were left in place for the later move to docs/inspiration.md.",
+  "id": "links-edit",
+  "sign": "docs",
+  "state": {
+    "checks_ok": false,
+    "dirty": true,
+    "export": null,
+    "exports": {},
+    "finished": true,
+    "gate_ok": false,
+    "summary": "Three edits complete, per owner decision 2026-12-04. (1) README.md line 77: replaced the verdicts.md evidence clause with \"and [docs/inspiration.md](docs/inspiration.md) shows why image generators cannot stand in for the rigs.\" Rest of the paragraph, including the scorecards link, is unchanged. (2) docs/ai-vs-rig/verdicts.md: inserted a blockquote note directly after the title stating that by owner review every muse image output fails as asl, including rows marked pass, that the pass labels came from agentic review and are kept as a record, and pointing to ../inspiration.md. (3) docs/meta-models.md: at the SAM 3.1 proof line citing docs/ai-vs-rig/verdicts.md, added that docs/inspiration.md is the summary of the image outputs and that all fail as asl by owner review (2026-12-04). No other files touched; existing files in docs/ai-vs-rig were left in place for the later move to docs/inspiration.md.",
+    "tests_ok": false,
+    "two_hand": null,
+    "two_hand_ok": false,
+    "verified_hosts": [],
+    "verify_ok": false
+  },
+  "status": "done",
+  "tool_calls": 10,
+  "turns": 4,
+  "usage": {
+    "inputTokens": 1038,
+    "outputTokens": 3479,
+    "totalTokens": 19711
+  }
+}

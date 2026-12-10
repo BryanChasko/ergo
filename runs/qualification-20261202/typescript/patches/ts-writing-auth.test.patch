@@ -1,0 +1,29 @@
+diff --git a/tests/writing-data-auth/handler.test.mjs b/tests/writing-data-auth/handler.test.mjs
+index c1aa1eba..421c06b5 100644
+--- a/tests/writing-data-auth/handler.test.mjs
++++ b/tests/writing-data-auth/handler.test.mjs
+@@ -338,6 +338,24 @@ test("a path outside the allowlist is 404 for an allowed user", async () => {
+ 	assert.equal((await run("/writing/index.html")).status, "404");
+ });
+ 
++test("/writing/issues.json is allowed and rewritten into private/; near-miss paths are not", async () => {
++	assert.equal(isAllowedPath("/writing/issues.json"), true);
++	const r = await run("/writing/issues.json");
++	assert.equal(r.uri, "/private/writing/issues.json");
++	assert.equal(r.headers.authorization, undefined);
++	assert.equal((await run("/writing/issues.json", {})).status, "401");
++	for (const uri of [
++		"/writing/issues.json.bak",
++		"/writing/other.json",
++		"/writing/Issues.json",
++		"/writing/issues.json/",
++		"/private/writing/issues.json",
++	]) {
++		assert.equal(isAllowedPath(uri), false, uri);
++		assert.equal((await run(uri)).status, "404", uri);
++	}
++});
++
+ test("fetchJwks accepts only 200 with a keys array", async () => {
+ 	const https = (await import("node:https")).default;
+ 	const orig = https.get;

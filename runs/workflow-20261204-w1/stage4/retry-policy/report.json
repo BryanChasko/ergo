@@ -1,0 +1,26 @@
+{
+  "estimated_cost_usd": 0.09917436099999999,
+  "id": "retry-policy",
+  "sign": "docs",
+  "state": {
+    "checks_ok": false,
+    "dirty": true,
+    "export": null,
+    "exports": {},
+    "finished": false,
+    "gate_ok": false,
+    "tests_ok": false,
+    "two_hand": null,
+    "two_hand_ok": false,
+    "verified_hosts": [],
+    "verify_ok": false
+  },
+  "status": "blocked",
+  "tool_calls": 19,
+  "turns": 10,
+  "usage": {
+    "inputTokens": 1767,
+    "outputTokens": 16745,
+    "totalTokens": 123059
+  }
+}

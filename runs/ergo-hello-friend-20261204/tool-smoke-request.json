@@ -1,0 +1,38 @@
+{
+  "modelId": "us.amazon.ergo-1.0",
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "text": "Use the read_file tool to read the file named notes.txt. Do not answer from memory."
+        }
+      ]
+    }
+  ],
+  "toolConfig": {
+    "tools": [
+      {
+        "toolSpec": {
+          "name": "read_file",
+          "description": "Read a UTF-8 text file from the workspace.",
+          "inputSchema": {
+            "json": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "description": "Workspace-relative file path"
+                }
+              },
+              "required": ["path"]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "inferenceConfig": {
+    "maxTokens": 1024
+  }
+}

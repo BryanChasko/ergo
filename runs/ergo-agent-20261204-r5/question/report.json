@@ -1,0 +1,22 @@
+{
+  "estimated_cost_usd": 0.10474546499999998,
+  "id": "question",
+  "sign": "question",
+  "state": {
+    "checks_ok": false,
+    "dirty": false,
+    "export": null,
+    "finished": false,
+    "gate_ok": false,
+    "tests_ok": true,
+    "verify_ok": false
+  },
+  "status": "blocked",
+  "tool_calls": 25,
+  "turns": 20,
+  "usage": {
+    "inputTokens": 80,
+    "outputTokens": 12002,
+    "totalTokens": 365519
+  }
+}

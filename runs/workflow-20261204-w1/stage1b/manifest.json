@@ -1,0 +1,17 @@
+{
+  "model": "us.amazon.ergo-1.0",
+  "tasks": [
+    {
+      "id": "joint-range-retry",
+      "max_turns": 14,
+      "mode": "docs",
+      "prompt": "Context artifacts are staged in .ergo/; read those first and in full. Do not explore the repo beyond the files named here. Read every file in .ergo/ in turn 1 (several read_file calls in one turn).\nWrite scripts/qa/joint_range.py, pure python 3 standard library, no bpy import at module level (guardrails g1 and g3 math only):\n- quat_from_euler_xyz(e) using blender XYZ convention R = Rz(c) @ Ry(b) @ Rx(a) (see .ergo/euler-convention.md); quat_mul, quat_conj, quat_angle_deg(p, q) (shortest angle, sign-safe).\n- swing_twist(q, axis) -> (swing, twist) decomposition about a unit axis, and twist_deg(q, axis) signed.\n- LIMITS dict: wrist twist about the bone long axis x per .ergo/axis-convention.md, use -70 to +85 deg; wrist swing max 70 deg; and a per-key budget TRANSITION_MAX_DEG = 90 and per-frame FRAME_MAX_DEG = 20 (from .ergo/guardrails-g1-g3.md).\n- check_transition(bone, euler_a, euler_b) -> dict with angle_deg, ok, limit; check_keys(bone, eulers) over a list of key eulers; check_frames(bone, eulers) for per-frame steps.\n- a main() that takes --row 'x,y,z' --row 'x,y,z' ... and prints JOINT_RANGE_JSON {...} with the transition checks, exit 1 when any fails.\nWrite tests/test_joint_range.py (pytest, style like .ergo/test-style.md): identity angle 0; quat round trip on a 90 deg x rotation; swing_twist of a pure x rotation has zero swing; the friend rows in .ergo/friend-rows.md: start to old end is about 176.1 deg and fails the 90 deg transition budget, start to twist-capped end is about 88.1 deg and passes; thank-you start to end passes. Style: lowercase plain ascii in prose and comments, no emoji, no em dashes. Never use the words real or honest.\nRetry note: the first attempt ended on the bedrock error 'increase max_tokens above 16384' before writing anything. Keep each reply short: write scripts/qa/joint_range.py in one write_file call (under 200 lines), then tests/test_joint_range.py in a separate turn (under 120 lines). Do not restate the files in prose.",
+      "sign": "docs",
+      "worktree": "~/code/chasko-labs/signs-wt-joint-range",
+      "write_paths": [
+        "scripts/qa/joint_range.py",
+        "tests/test_joint_range.py"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"attempt": 1, "estimated_cost_usd": 0.06297100700000001, "id": "friend-map", "metrics": {"latencyMs": 43653}, "reply_ok": true, "seconds": 50.119, "status": 200, "stop_reason": "end_turn", "usage": {"cacheReadInputTokens": 1979, "cacheWriteInputTokens": 0, "inputTokens": 4, "outputTokens": 19061, "totalTokens": 21044}}

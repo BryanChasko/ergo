@@ -1,0 +1,13 @@
+{
+  "model": "us.amazon.ergo-1.0",
+  "tasks": [
+    {
+      "floor_mm": 20.0,
+      "id": "question",
+      "max_turns": 14,
+      "mode": "clearance",
+      "sign": "question",
+      "worktree": "~/code/chasko-labs/signs-wt-ergo-question-r4"
+    }
+  ]
+}

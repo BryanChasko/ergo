@@ -6,7 +6,7 @@ owner: ergo-lab
 
 measured behavior of amazon ergo on amazon bedrock for fleet work. a reader with no local checkout history can follow this file alone. story told in [readme](../README.md). this file carries the metered rows behind the readme.
 
-no private paths or account ids appear here. raw request and response json behind every number below sits in team run folders cited by date in [status](../STATUS.md).
+no private paths or account ids appear here. the call and task rows behind every number below are committed under `runs/` and rolled up in `runs/ledger/` ([run logs](run-logs.md)).
 
 ## what bedrock serves
 
@@ -81,7 +81,7 @@ the fleet shape that works is:
 - a deterministic audit checks that every candidate was judged exactly once, with no missing or duplicate ids.
 - a usage pass records full spend before any acceptance.
 
-model pillar picks by job class, in climb order: titan embeddings first pick for retrieval vectors, nova embeddings second pick where aws lists the model, amazon nova micro for cheap text triage, amazon nova pro as measured picture judge, amazon nova premier as tie-break pick, amazon ergo 1.0 for coding and docs text. measured rows sit with pro and amazon ergo 1.0 above. measured 2026-12-09: `amazon.titan-embed-text-v2:0` returned a 1024-dimension vector in 1.9 seconds cli wall for one staged-context sentence. `us.amazon.nova-micro-v1:0` classified a readme-typo ticket as docs, 25 tokens in and 2 out in 1.4 seconds cli wall, base id rejected for on-demand use without an inference profile. zero nova embedding models appear in the amazon foundation model list for us-west-2 checked the same day, so titan carries the retrieval row. premier stays a pick for spot tie-breaks only.
+companion models by job: titan text embeddings v2 turns text into retrieval vectors, nova micro sorts short text, nova pro judges pictures, and ergo does coding and docs text. measured 2026-12-09: `amazon.titan-embed-text-v2:0` returned a 1024-dimension vector in 1.9 seconds cli wall for one staged-context sentence. `us.amazon.nova-micro-v1:0` classified a readme-typo ticket as docs, 25 tokens in and 2 out in 1.4 seconds cli wall. the same on-demand call to the plain model id `amazon.nova-micro-v1:0` was rejected because it named no inference profile. no nova embedding model appeared in the amazon foundation model list for us-west-2 that day; the nova multimodal embeddings model card lists us-east-1 and us-gov-west-1, so titan handles retrieval vectors here.
 
 for image judging, composite views plus a strict pass or fail enum beat a single view with a loose schema. the composite example above passed all checks where the single view failed. keep the same scorecard text and the same candidate set across arms so arms stay comparable.
 
@@ -110,11 +110,11 @@ for image judging, composite views plus a strict pass or fail enum beat a single
 - keep image judging on a vision model. route image blocks to the vision model only; file an ergo image-block error as a routing error, separate from ergo quality.
 - delete any temporary endpoint or instance in the same run, including on failure. a delete request alone is not proof; poll until the resource is gone.
 
-## first party judge pick
+## image judges
 
 - default judge is `us.amazon.nova-pro-v1:0` on amazon bedrock. it fits pose review where stronger capability is worth more than lowest cost.
-- tie break is `us.amazon.nova-premier-v1:0`. runs only on disagreement or spot audit.
-- pre screen is `us.amazon.nova-lite-v1:0` or `us.amazon.nova-2-lite-v1:0`. filters bulk only, never clears a sign. 2 lite needs one thank-you composite run before bulk use.
+- disagreements between judge runs go to human review. nova premier, the earlier tie-break judge, is not in the aws model listing checked 2026-12-05.
+- pre-screen is nova lite or nova 2 lite. it filters bulk batches only and never clears a sign. 2 lite needs one thank-you composite run before bulk use.
 - lambda coder, ec2 ollama pool, and local rocm card stay text paths. none is the pose judge.
 
 - amazon models only on amazon bedrock. never route a fleet call to a non-amazon model via bedrock.

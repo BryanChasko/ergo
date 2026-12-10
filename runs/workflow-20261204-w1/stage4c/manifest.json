@@ -1,0 +1,28 @@
+{
+  "model": "us.amazon.ergo-1.0",
+  "tasks": [
+    {
+      "id": "retry-policy-test-r2",
+      "max_turns": 16,
+      "mode": "docs",
+      "prompt": "Staged context: .ergo/run-agent-loop.md (agent.py lines 1210-1330, the run_agent loop with the max_tokens retry already added), .ergo/bedrock-reply.md (the Reply dataclass) and .ergo/test-agent-head.md (tests/test_agent.py lines 1-60 with the existing fake invoke). Read only those three in turn 1. Turn 2: append both tests to tests/test_agent.py with one edit_file on the last lines (search_text tests/test_agent.py for 'def test_docs_finish_needs_a_write_in_this_run' and read 25 lines to get the exact last lines). Turn 4 at the latest: finish.\nTests: (1) a fake invoke returns a Reply with stop_reason max_tokens once, then a reply with a finish tool use on a docs task whose write path the fake already wrote through the tools (or use a docs task where finish is refused and the loop continues; keep it simple); assert the second call received a larger max_tokens and report['max_tokens_retries'] == 1. (2) a fake that always returns max_tokens, called with max_tokens=32768, ends with report status blocked. Keep replies short.",
+      "sign": "docs",
+      "worktree": "~/code/bryanchasko/ergo-wt-retry",
+      "write_paths": [
+        "tests/test_agent.py"
+      ]
+    },
+    {
+      "id": "context-prompt-path-r2",
+      "max_turns": 16,
+      "mode": "docs",
+      "prompt": "Staged context: .ergo/context-prompt.md (context.py lines 95-125, which hold the end of build_context and context_prompt) and .ergo/context-test.md (tests/test_context.py lines 85-130). Read only those two in turn 1. Turn 2: edit ergo_lab/context.py with edit_file. Turn 3: edit tests/test_context.py. Turn 4: finish.\nDefect from experiment exp1: context_prompt in ergo_lab/context.py says the staged files 'are in the context directory' without naming it, so tailored agents tried 'context/<file>' and searched (exp1 tai1 turn 1 read_file context/... failed). Fix: build_context records the staged directory relative to root as context['dir'] (posix path, for example .ergo), and context_prompt names every file with that prefix, for example '1. .ergo/1-docs-motion-guardrails.md.md'. Update the context_prompt test to assert the full relative paths. Keep replies short.",
+      "sign": "docs",
+      "worktree": "~/code/bryanchasko/ergo-wt-retry",
+      "write_paths": [
+        "ergo_lab/context.py",
+        "tests/test_context.py"
+      ]
+    }
+  ]
+}

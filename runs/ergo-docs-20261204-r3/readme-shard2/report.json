@@ -1,0 +1,28 @@
+{
+  "estimated_cost_usd": 0.09819876,
+  "finish_summary": "audited readme.md lines 221-440 only and wrote .ergo/readme-audit-221-440.md. all local links and paths in the range resolve. flagged dated counts, a stale lexicon v1 pointer, five leaked _T_ markers, repeated gui steps, and meta/muse private-tooling sections, with a keep list for the new readme.",
+  "id": "readme-shard2",
+  "sign": "docs",
+  "state": {
+    "checks_ok": false,
+    "dirty": true,
+    "export": null,
+    "exports": {},
+    "finished": true,
+    "gate_ok": false,
+    "summary": "audited readme.md lines 221-440 only and wrote .ergo/readme-audit-221-440.md. all local links and paths in the range resolve. flagged dated counts, a stale lexicon v1 pointer, five leaked _T_ markers, repeated gui steps, and meta/muse private-tooling sections, with a keep list for the new readme.",
+    "tests_ok": false,
+    "two_hand": null,
+    "two_hand_ok": false,
+    "verified_hosts": [],
+    "verify_ok": false
+  },
+  "status": "done",
+  "tool_calls": 15,
+  "turns": 5,
+  "usage": {
+    "inputTokens": 813,
+    "outputTokens": 16461,
+    "totalTokens": 74052
+  }
+}

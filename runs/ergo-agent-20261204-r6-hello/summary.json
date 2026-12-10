@@ -1,0 +1,38 @@
+{
+  "estimated_cost_usd": 0.021523765999999996,
+  "failures": [],
+  "ok": true,
+  "reports": [
+    {
+      "estimated_cost_usd": 0.021523765999999996,
+      "finish_summary": "Repaired the four-host clearance gate for `hello` using only the fiona fit (maya fallback not required).\n\nFIT: run_fit host=fiona keys=auto floor_mm=12.0 -> path_min_clear_mm=12.0, path_ok=true; per-host clearance fiona=26.42, cristine=12.0, maya=149.33, grace=140.19 (all >= 8.0 mm floor). apply_fit applied keys=[4,7] to source tables.\n\nGATE (exact): \"GATE sign=hello result=PASS fiona=26.4/- cristine=11.6/- maya=149.3/- grace=140.2/- reasons=none\" \u2014 all four hosts above the 8.0 mm floor, no contact, no failure reasons.\n\nTESTS/CHECKS: pytest 171 passed; run_checks all green \u2014 pytest 171 passed, LEXICON PASS: 61 entries, 0 failures, GLOSS PASS: 30 tokens across 2 files, 0 failures (ship=False).\n\nBAKE (exact): export_clip host=fiona -> CLIP_OK action=hello (.ergo/sign-hello-fiona.glb); verify_clip host=fiona -> \"BAKE_OK worst=0.0000 rad (tol 0.020)\" with every sampled frame/bone (f1, f8, f12, f20, f24, f36) maxd=0.0000.",
+      "id": "hello",
+      "sign": "hello",
+      "state": {
+        "checks_ok": true,
+        "dirty": false,
+        "export": ".ergo/export/sign-hello-fiona.glb",
+        "exports": {
+          "fiona": ".ergo/export/sign-hello-fiona.glb"
+        },
+        "finished": true,
+        "gate_ok": true,
+        "summary": "Repaired the four-host clearance gate for `hello` using only the fiona fit (maya fallback not required).\n\nFIT: run_fit host=fiona keys=auto floor_mm=12.0 -> path_min_clear_mm=12.0, path_ok=true; per-host clearance fiona=26.42, cristine=12.0, maya=149.33, grace=140.19 (all >= 8.0 mm floor). apply_fit applied keys=[4,7] to source tables.\n\nGATE (exact): \"GATE sign=hello result=PASS fiona=26.4/- cristine=11.6/- maya=149.3/- grace=140.2/- reasons=none\" \u2014 all four hosts above the 8.0 mm floor, no contact, no failure reasons.\n\nTESTS/CHECKS: pytest 171 passed; run_checks all green \u2014 pytest 171 passed, LEXICON PASS: 61 entries, 0 failures, GLOSS PASS: 30 tokens across 2 files, 0 failures (ship=False).\n\nBAKE (exact): export_clip host=fiona -> CLIP_OK action=hello (.ergo/sign-hello-fiona.glb); verify_clip host=fiona -> \"BAKE_OK worst=0.0000 rad (tol 0.020)\" with every sampled frame/bone (f1, f8, f12, f20, f24, f36) maxd=0.0000.",
+        "tests_ok": true,
+        "verified_hosts": [
+          "fiona"
+        ],
+        "verify_ok": true
+      },
+      "status": "done",
+      "tool_calls": 8,
+      "turns": 7,
+      "usage": {
+        "inputTokens": 28,
+        "outputTokens": 1318,
+        "totalTokens": 52002
+      }
+    }
+  ],
+  "tokens_used": 52002
+}

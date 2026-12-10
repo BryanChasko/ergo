@@ -1,0 +1,2 @@
+{"attempt": 1, "estimated_cost_usd": 0.0540716, "id": "friend-map", "metrics": {"latencyMs": 42959}, "reply_ok": false, "seconds": 47.546, "status": 200, "usage": {"cacheReadInputTokens": 1979, "cacheWriteInputTokens": 0, "inputTokens": 4, "outputTokens": 16384, "totalTokens": 18367}}
+{"attempt": 2, "estimated_cost_usd": 0.0540716, "id": "friend-map", "metrics": {"latencyMs": 37642}, "reply_ok": true, "seconds": 42.105, "status": 200, "usage": {"cacheReadInputTokens": 1979, "cacheWriteInputTokens": 0, "inputTokens": 4, "outputTokens": 16384, "totalTokens": 18367}}

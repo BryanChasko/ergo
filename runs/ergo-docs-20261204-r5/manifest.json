@@ -1,0 +1,30 @@
+{
+  "model": "us.amazon.ergo-1.0",
+  "tasks": [
+    {
+      "id": "readme-draft",
+      "max_turns": 12,
+      "mode": "docs",
+      "prompt": "Write .ergo/README.draft.md, the new README.md for the public repo blender-asl-cheremes-public. Inputs: .ergo/readme-audit-1-220.md, .ergo/readme-audit-221-440.md, .ergo/readme-audit-441-658.md (three parallel audits of the current README.md). Turn 1: read all three audits in full. Use read_file on README.md only for line ranges the audits mark keep. Write the draft by turn 6.\nRules: under 150 lines. Open with one paragraph: what the repo is (an asl sign dictionary and the blender to glb to babylon.js pipeline that builds signing hosts), then this exact image line and caption:\n![friend playback contact sheet on fiona, cristine, maya and grace](docs/assets/friend-playback-index.png)\n*playback frames of the sign friend on the four hosts, captured from the babylon.js demo.*\nThen sections: how a sign is built (cheremes: handshape, location, movement, palm orientation; author in blender, export glb, play in babylon.js), how a sign is checked (gates, playback sheets next to reference stills, human eye review is acceptance), repository map (folders that exist, one line each), built with amazon ergo agents (two sentences and a link to docs/ergo-agents.md), licensing and credits (link docs/asset-licensing.md and docs/credits.md). Cut everything the audits mark slop, artifact, private-tooling or cut. Link moved detail to the docs file the audit names; only link files the audits confirmed exist.\nStyle: lowercase plain ascii, no emoji, short active sentences, no marketing words, never use the words real or honest.",
+      "sign": "docs",
+      "worktree": "~/code/bryanchasko/pub-wt-readme",
+      "write_paths": [
+        ".ergo/README.draft.md"
+      ]
+    },
+    {
+      "id": "ref-still-unlink",
+      "max_turns": 12,
+      "mode": "docs",
+      "prompt": "The owner ruled that images of people who are not project hosts may not be in this public repo. The files docs/assets/ref-a.png, ref-b.png, ref-f.png, ref-n1.png, ref-n2.png, ref-n3.png, ref-n4.png, ref-n5.png are cropped frames of a human signer from the sign-language-mocap-archive documentation videos. The lead will delete those files. Your job is to remove every reference to them so no link breaks, keeping the source credit as a text link.\nKnown references: docs/cookbook.md lines 119, 141, 165, 187, 204, 226, 247, 290, 330, 385, 436; docs/credits.md line 24 section; docs/asset-licensing.md line 10; docs/ai-review.md line 47. Turn 1: read around each line (about 15 lines each, several read_file calls in one turn). Then edit_file: replace each image embed with one line 'reference: <archive entry url from the nearby text or docs/credits.md>' (if no url is nearby, write 'reference: sign-language-mocap-archive, see docs/credits.md'); rewrite sentences that say 'matches ref-x.png below' to say 'matches the archive reference'; in credits.md and asset-licensing.md say the stills are no longer committed and list the source entries as links; in ai-review.md replace the example --pairs paths with <reference-still.png> placeholders. Then search_text for 'ref-' in docs to confirm nothing is left, and finish.\nStyle: lowercase plain ascii, no emoji, short active sentences, no marketing words, never use the words real or honest.",
+      "sign": "docs",
+      "worktree": "~/code/bryanchasko/pub-wt-assets",
+      "write_paths": [
+        "docs/cookbook.md",
+        "docs/credits.md",
+        "docs/asset-licensing.md",
+        "docs/ai-review.md"
+      ]
+    }
+  ]
+}

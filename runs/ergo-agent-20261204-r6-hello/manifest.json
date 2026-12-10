@@ -1,0 +1,12 @@
+{
+  "model": "us.amazon.ergo-1.0",
+  "tasks": [
+    {
+      "id": "hello",
+      "max_turns": 14,
+      "mode": "clearance",
+      "sign": "hello",
+      "worktree": "~/code/chasko-labs/signs-wt-ergo-hello-r4"
+    }
+  ]
+}

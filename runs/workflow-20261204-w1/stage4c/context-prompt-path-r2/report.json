@@ -1,0 +1,28 @@
+{
+  "estimated_cost_usd": 0.024127686,
+  "finish_summary": "Fixed context_prompt staging paths: build_context now records context['dir'] as the staged directory relative to root (posix, e.g. .ergo), and context_prompt prefixes every file with it (e.g. '1. .ergo/1-a.txt.md') and names the directory in the closing sentence. Updated test_context_prompt_lists_files to stage under root/.ergo and assert full relative paths in order.",
+  "id": "context-prompt-path-r2",
+  "sign": "docs",
+  "state": {
+    "checks_ok": false,
+    "dirty": true,
+    "export": null,
+    "exports": {},
+    "finished": true,
+    "gate_ok": false,
+    "summary": "Fixed context_prompt staging paths: build_context now records context['dir'] as the staged directory relative to root (posix, e.g. .ergo), and context_prompt prefixes every file with it (e.g. '1. .ergo/1-a.txt.md') and names the directory in the closing sentence. Updated test_context_prompt_lists_files to stage under root/.ergo and assert full relative paths in order.",
+    "tests_ok": false,
+    "two_hand": null,
+    "two_hand_ok": false,
+    "verified_hosts": [],
+    "verify_ok": false
+  },
+  "status": "done",
+  "tool_calls": 11,
+  "turns": 10,
+  "usage": {
+    "inputTokens": 798,
+    "outputTokens": 3637,
+    "totalTokens": 47963
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "estimated_cost_usd": 0.019469922999999997,
+  "failures": [],
+  "ok": true,
+  "reports": [
+    {
+      "estimated_cost_usd": 0.019469922999999997,
+      "finish_summary": "Repaired the four-host clearance gate for `question` using the alternate coordinate-descent solver (fit_pose) on host cristine with keys auto. The IK solver had failed to clear every host; fit_pose traded hand position for clearance (path_min_clear_mm=16.37, clear_by_host cristine=16.37, fiona=26.22, maya=170.74, grace=176.57). Applied fit (keys=[4,7]); tests passed (171 passed); gate PASSED on the first attempt, so the fallback fiona fit was not needed. Final checks passed: pytest 171 passed, lexicon lint 61 entries/0 failures, strict gloss validation 30 tokens/0 failures. Exported GLB on fiona (CLIP_OK, action=question) and bake verification passed with exact match to source pose tables.\n\nExact gate evidence: GATE sign=question result=PASS fiona=31.3/- cristine=17.5/- maya=170.7/- grace=176.3/- reasons=none\nExact bake evidence: BAKE_OK worst=0.0000 rad (tol 0.020)",
+      "id": "question",
+      "sign": "question",
+      "state": {
+        "checks_ok": true,
+        "dirty": false,
+        "export": ".ergo/export/sign-question-fiona.glb",
+        "exports": {
+          "fiona": ".ergo/export/sign-question-fiona.glb"
+        },
+        "finished": true,
+        "gate_ok": true,
+        "summary": "Repaired the four-host clearance gate for `question` using the alternate coordinate-descent solver (fit_pose) on host cristine with keys auto. The IK solver had failed to clear every host; fit_pose traded hand position for clearance (path_min_clear_mm=16.37, clear_by_host cristine=16.37, fiona=26.22, maya=170.74, grace=176.57). Applied fit (keys=[4,7]); tests passed (171 passed); gate PASSED on the first attempt, so the fallback fiona fit was not needed. Final checks passed: pytest 171 passed, lexicon lint 61 entries/0 failures, strict gloss validation 30 tokens/0 failures. Exported GLB on fiona (CLIP_OK, action=question) and bake verification passed with exact match to source pose tables.\n\nExact gate evidence: GATE sign=question result=PASS fiona=31.3/- cristine=17.5/- maya=170.7/- grace=176.3/- reasons=none\nExact bake evidence: BAKE_OK worst=0.0000 rad (tol 0.020)",
+        "tests_ok": true,
+        "verified_hosts": [
+          "fiona"
+        ],
+        "verify_ok": true
+      },
+      "status": "done",
+      "tool_calls": 8,
+      "turns": 8,
+      "usage": {
+        "inputTokens": 32,
+        "outputTokens": 765,
+        "totalTokens": 56826
+      }
+    }
+  ],
+  "tokens_used": 56826
+}

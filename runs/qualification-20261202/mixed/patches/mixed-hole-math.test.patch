@@ -1,0 +1,22 @@
+diff --git a/dataset/scripts/tests/test_build_holes.py b/dataset/scripts/tests/test_build_holes.py
+index a8862b0..161e3ea 100644
+--- a/dataset/scripts/tests/test_build_holes.py
++++ b/dataset/scripts/tests/test_build_holes.py
+@@ -6,6 +6,8 @@ import shutil
+ import sys
+ from pathlib import Path
+ 
++import pytest
++
+ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+ 
+ import build_holes
+@@ -21,6 +23,8 @@ def test_plays_like_branches():
+     assert build_holes.plays_like_ft(100, 10) == 110
+     assert build_holes.plays_like_ft(100, -10) == 95
+     assert build_holes.plays_like_ft(100, 0) == 100
++    with pytest.raises(ValueError):
++        build_holes.plays_like_ft(100, float("nan"))
+ 
+ 
+ def test_azimuth_cardinals():

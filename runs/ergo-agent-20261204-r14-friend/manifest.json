@@ -1,0 +1,13 @@
+{
+  "model": "us.amazon.ergo-1.0",
+  "tasks": [
+    {
+      "id": "friend",
+      "max_turns": 14,
+      "resume": true,
+      "sign": "friend",
+      "two_hand": true,
+      "worktree": "~/code/chasko-labs/signs-wt-ergo-friend-r11"
+    }
+  ]
+}

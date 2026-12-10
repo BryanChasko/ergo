@@ -1,0 +1,5 @@
+{"id":"thank-you","sign":"thank-you","worktree":"~/code/chasko-labs/signs-wt-ergo-thank-you-r4","mode":"solver","max_turns":20}
+{"id":"yes","sign":"yes","worktree":"~/code/chasko-labs/signs-wt-ergo-yes-r4","mode":"solver","max_turns":20}
+{"id":"no","sign":"no","worktree":"~/code/chasko-labs/signs-wt-ergo-no-r4","mode":"solver","max_turns":20}
+{"id":"question","sign":"question","worktree":"~/code/chasko-labs/signs-wt-ergo-question-r4","mode":"solver","max_turns":20}
+{"id":"goodbye","sign":"goodbye","worktree":"~/code/chasko-labs/signs-wt-ergo-goodbye-r4","mode":"solver","max_turns":20}

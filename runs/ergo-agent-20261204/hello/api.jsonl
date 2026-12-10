@@ -1,0 +1,9 @@
+{"estimated_cost_usd": 0.00225225, "metrics": {"latencyMs": 1502}, "seconds": 2.8023184570483863, "status": 200, "stop_reason": "tool_use", "turn": 1, "usage": {"cacheReadInputTokens": 0, "cacheWriteInputTokens": 1378, "inputTokens": 4, "outputTokens": 107, "totalTokens": 1489}}
+{"estimated_cost_usd": 0.018642898999999998, "metrics": {"latencyMs": 2359}, "seconds": 3.832285709970165, "status": 200, "stop_reason": "tool_use", "turn": 2, "usage": {"cacheReadInputTokens": 1378, "cacheWriteInputTokens": 12879, "inputTokens": 4, "outputTokens": 268, "totalTokens": 14529}}
+{"estimated_cost_usd": 0.019692156000000002, "metrics": {"latencyMs": 4647}, "seconds": 6.018294713983778, "status": 200, "stop_reason": "tool_use", "turn": 3, "usage": {"cacheReadInputTokens": 14257, "cacheWriteInputTokens": 13297, "inputTokens": 4, "outputTokens": 283, "totalTokens": 27841}}
+{"estimated_cost_usd": 0.026445781999999998, "metrics": {"latencyMs": 5145}, "seconds": 6.636424429016188, "status": 200, "stop_reason": "tool_use", "turn": 4, "usage": {"cacheReadInputTokens": 27554, "cacheWriteInputTokens": 18036, "inputTokens": 4, "outputTokens": 222, "totalTokens": 45816}}
+{"attempt": 1, "error": "[Errno 7] Argument list too long: 'aws'", "retryable": true, "status": "error", "turn": 5}
+{"attempt": 2, "error": "[Errno 7] Argument list too long: 'aws'", "retryable": true, "status": "error", "turn": 5}
+{"attempt": 3, "error": "[Errno 7] Argument list too long: 'aws'", "retryable": true, "status": "error", "turn": 5}
+{"attempt": 4, "error": "[Errno 7] Argument list too long: 'aws'", "retryable": true, "status": "error", "turn": 5}
+{"attempt": 5, "error": "[Errno 7] Argument list too long: 'aws'", "retryable": true, "status": "error", "turn": 5}

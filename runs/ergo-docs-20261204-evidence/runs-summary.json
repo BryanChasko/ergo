@@ -1,0 +1,155 @@
+{
+ "totals": {
+  "runs": 8,
+  "tasks": 13,
+  "cost_usd": 0.9018,
+  "turns": 187,
+  "done": 7,
+  "blocked": 6
+ },
+ "rows": [
+  {
+   "run": "ergo-agent-20261204-r10-question",
+   "task": "question",
+   "status": "done",
+   "turns": 8,
+   "tool_calls": 8,
+   "cost_usd": 0.0195,
+   "tokens": 56826,
+   "parallel_tasks_in_run": 1,
+   "model": "us.amazon.ergo-1.0"
+  },
+  {
+   "run": "ergo-agent-20261204-r11-friend",
+   "task": "friend",
+   "status": "blocked",
+   "turns": 24,
+   "tool_calls": 36,
+   "cost_usd": 0.1318,
+   "tokens": 594884,
+   "parallel_tasks_in_run": 1,
+   "model": "us.amazon.ergo-1.0"
+  },
+  {
+   "run": "ergo-agent-20261204-r14-friend",
+   "task": "friend",
+   "status": "blocked",
+   "turns": 14,
+   "tool_calls": 15,
+   "cost_usd": 0.038,
+   "tokens": 156270,
+   "parallel_tasks_in_run": 1,
+   "model": "us.amazon.ergo-1.0"
+  },
+  {
+   "run": "ergo-agent-20261204-r15-friend",
+   "task": "friend",
+   "status": "blocked",
+   "turns": 20,
+   "tool_calls": 21,
+   "cost_usd": 0.14,
+   "tokens": 503743,
+   "parallel_tasks_in_run": 1,
+   "model": "us.amazon.ergo-1.0"
+  },
+  {
+   "run": "ergo-agent-20261204-r4",
+   "task": "friend",
+   "status": "done",
+   "turns": 16,
+   "tool_calls": 17,
+   "cost_usd": 0.0336,
+   "tokens": 116281,
+   "parallel_tasks_in_run": 2,
+   "model": "us.amazon.ergo-1.0"
+  },
+  {
+   "run": "ergo-agent-20261204-r4",
+   "task": "hello",
+   "status": "blocked",
+   "turns": 20,
+   "tool_calls": 28,
+   "cost_usd": 0.1737,
+   "tokens": 592802,
+   "parallel_tasks_in_run": 2,
+   "model": "us.amazon.ergo-1.0"
+  },
+  {
+   "run": "ergo-agent-20261204-r5",
+   "task": "goodbye",
+   "status": "done",
+   "turns": 9,
+   "tool_calls": 10,
+   "cost_usd": 0.0221,
+   "tokens": 62005,
+   "parallel_tasks_in_run": 5,
+   "model": "us.amazon.ergo-1.0"
+  },
+  {
+   "run": "ergo-agent-20261204-r5",
+   "task": "no",
+   "status": "done",
+   "turns": 9,
+   "tool_calls": 10,
+   "cost_usd": 0.0245,
+   "tokens": 64003,
+   "parallel_tasks_in_run": 5,
+   "model": "us.amazon.ergo-1.0"
+  },
+  {
+   "run": "ergo-agent-20261204-r5",
+   "task": "question",
+   "status": "blocked",
+   "turns": 20,
+   "tool_calls": 25,
+   "cost_usd": 0.1047,
+   "tokens": 365519,
+   "parallel_tasks_in_run": 5,
+   "model": "us.amazon.ergo-1.0"
+  },
+  {
+   "run": "ergo-agent-20261204-r5",
+   "task": "thank-you",
+   "status": "done",
+   "turns": 17,
+   "tool_calls": 25,
+   "cost_usd": 0.0925,
+   "tokens": 345295,
+   "parallel_tasks_in_run": 5,
+   "model": "us.amazon.ergo-1.0"
+  },
+  {
+   "run": "ergo-agent-20261204-r5",
+   "task": "yes",
+   "status": "done",
+   "turns": 9,
+   "tool_calls": 10,
+   "cost_usd": 0.0242,
+   "tokens": 64912,
+   "parallel_tasks_in_run": 5,
+   "model": "us.amazon.ergo-1.0"
+  },
+  {
+   "run": "ergo-agent-20261204-r6-hello",
+   "task": "hello",
+   "status": "done",
+   "turns": 7,
+   "tool_calls": 8,
+   "cost_usd": 0.0215,
+   "tokens": 52002,
+   "parallel_tasks_in_run": 1,
+   "model": "us.amazon.ergo-1.0"
+  },
+  {
+   "run": "ergo-agent-20261204-r8-question",
+   "task": "question",
+   "status": "blocked",
+   "turns": 14,
+   "tool_calls": 18,
+   "cost_usd": 0.0757,
+   "tokens": 232786,
+   "parallel_tasks_in_run": 1,
+   "model": "us.amazon.ergo-1.0"
+  }
+ ]
+}

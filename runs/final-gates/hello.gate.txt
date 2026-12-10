@@ -1,0 +1,1 @@
+GATE sign=hello result=PASS fiona=26.4/- cristine=11.6/- maya=149.3/- grace=140.2/- reasons=none

@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from ergo_lab import bedrock, fleet
+from ergo_lab.runlog import redact
 
 TOOL_CONFIG = {
     "tools": [
@@ -298,14 +299,14 @@ def read_json(path: Path) -> Any:
 def write_json(path: Path, value: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
+    temporary.write_text(redact(json.dumps(value, indent=2, sort_keys=True) + "\n"))
     temporary.replace(path)
 
 
 def append_jsonl(path: Path, value: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a") as handle:
-        handle.write(json.dumps(value, sort_keys=True) + "\n")
+        handle.write(redact(json.dumps(value, sort_keys=True)) + "\n")
 
 
 def safe_path(root: Path, relative: str) -> Path:

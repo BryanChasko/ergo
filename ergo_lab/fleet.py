@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from ergo_lab import bedrock
+from ergo_lab.runlog import redact
 
 ID_PATTERN = re.compile(r"^[A-Za-z0-9_.-]+$")
 
@@ -69,13 +70,13 @@ def load_tasks(path: Path) -> list[dict[str, str]]:
 def append_jsonl(path: Path, record: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a") as handle:
-        handle.write(json.dumps(record, sort_keys=True) + "\n")
+        handle.write(redact(json.dumps(record, sort_keys=True)) + "\n")
 
 
 def write_json(path: Path, record: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
+    temporary.write_text(redact(json.dumps(record, indent=2, sort_keys=True) + "\n"))
     temporary.replace(path)
 
 

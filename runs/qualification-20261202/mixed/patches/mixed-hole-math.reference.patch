@@ -1,0 +1,13 @@
+diff --git a/dataset/scripts/build_holes.py b/dataset/scripts/build_holes.py
+index 1722008..6ca8ded 100644
+--- a/dataset/scripts/build_holes.py
++++ b/dataset/scripts/build_holes.py
+@@ -62,6 +62,8 @@ def azimuth_deg(lat1, lon1, lat2, lon2):
+ 
+ 
+ def plays_like_ft(horizontal_ft, elev_change_ft):
++    if not (math.isfinite(horizontal_ft) and math.isfinite(elev_change_ft)):
++        raise ValueError("plays_like_ft needs finite inputs")
+     if elev_change_ft >= 0:
+         return horizontal_ft + elev_change_ft
+     return horizontal_ft + elev_change_ft * 0.5

@@ -1,0 +1,17 @@
+{
+  "model": "us.amazon.ergo-1.0",
+  "tasks": [
+    {
+      "id": "hello",
+      "max_turns": 35,
+      "sign": "hello",
+      "worktree": "~/code/chasko-labs/signs-wt-ergo-hello-bot"
+    },
+    {
+      "id": "friend",
+      "max_turns": 35,
+      "sign": "friend",
+      "worktree": "~/code/chasko-labs/signs-wt-ergo-friend-bot"
+    }
+  ]
+}

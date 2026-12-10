@@ -1,0 +1,28 @@
+{
+  "estimated_cost_usd": 0.07574831,
+  "id": "question",
+  "sign": "question",
+  "state": {
+    "checks_ok": true,
+    "dirty": false,
+    "export": ".ergo/export/sign-question-fiona.glb",
+    "exports": {
+      "fiona": ".ergo/export/sign-question-fiona.glb"
+    },
+    "finished": false,
+    "gate_ok": false,
+    "tests_ok": true,
+    "verified_hosts": [
+      "fiona"
+    ],
+    "verify_ok": true
+  },
+  "status": "blocked",
+  "tool_calls": 18,
+  "turns": 14,
+  "usage": {
+    "inputTokens": 56,
+    "outputTokens": 8760,
+    "totalTokens": 232786
+  }
+}

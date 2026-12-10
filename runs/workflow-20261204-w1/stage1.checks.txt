@@ -1,0 +1,16 @@
+fleet_exit=1
+== ./bin/check (cwd ~/code/bryanchasko/ergo-wt-w1) exit=1
+Would reformat: ergo_lab/context.py
+Would reformat: tests/test_context.py
+2 files would be reformatted, 10 files already formatted
+
+== python3 -m pytest -q tests/test_joint_range.py (cwd ~/code/chasko-labs/signs-wt-joint-range) exit=4
+
+no tests ran in 0.01s
+ERROR: file or directory not found: tests/test_joint_range.py
+
+
+== python3 scripts/qa/joint_range.py --row -1.0091,0.0125,0.2773 --row 0.2705,-0.6345,0.6157 (cwd ~/code/chasko-labs/signs-wt-joint-range) exit=2
+python3: can't open file '~/code/chasko-labs/signs-wt-joint-range/scripts/qa/joint_range.py': [Errno 2] No such file or directory
+
+done
