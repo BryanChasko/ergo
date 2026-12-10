@@ -1,127 +1,137 @@
-# ergo
+# Getting to Know the Amazon Ergo Open-Weight Coding Model
 
-a working record of what we know about amazon ergo 1.0, an open-weight coding model. it covers what ergo is, how we have run it, what worked, what it cost, and what we still want to try.
-
-amazon released ergo on december 1, 2026. "open-weight" means the trained model files are public. you can call a copy that amazon hosts, or download the files and run ergo on your own gpus, in the cloud or on premises. so far we have run it only on amazon's hosted copy, amazon bedrock. we have not served the downloaded weights yet.
-
-last updated 2026-12-09. dated entries are in [STATUS.md](STATUS.md). raw request and response logs stay in local `runs/` folders, which are not committed; STATUS.md cites them by date.
+amazon ergo 1.0 is a text-only coding model that amazon released on december 1, 2026. the trained model files (the weights) are public, so ergo can run in three places: amazon bedrock, aws gpu machines, or local hardware. this page covers what ergo is, which jobs finished and which stalled, and what each way of running it costs. measured numbers come from our bedrock run logs. everything else is labeled as an estimate or an untested plan.
 
 ## part 1: what ergo is
 
 ### a text model for software work
 
-ergo reads text and writes text, including code and tool calls. it plans changes, writes and edits code, writes tests, reviews diffs, and reads long logs, traces, and json. it cannot read images. when we ask it to send a picture, the request is rejected.
+ergo reads and writes text, code, and tool calls. typical jobs: plan a change, edit code, write tests, review a diff, read long logs, traces, and json. ergo cannot read images. bedrock rejects any request that includes one.
 
-it always reasons before it answers. that hidden reasoning is billed as output, so a short visible answer can still cost a lot of output tokens. you cannot turn the reasoning off.
+ergo reasons before every answer. that hidden reasoning counts as output tokens and is billed as output, so a two-line answer can carry thousands of billed tokens. the reasoning cannot be turned off or turned down.
 
 ### the model in plain terms
 
-| fact               | value                                                                                 | what it means                                                                                                                                                                                         |
-| ------------------ | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| size               | 1.1 trillion parameters                                                               | parameters are the learned numbers inside the model. more of them usually means more capability and more memory to hold it                                                                            |
-| mixture of experts | 256 expert blocks; 8 chosen per token, plus 1 that always runs                        | for each token, a router picks a few experts. only about 55 billion parameters do work per token, so a call costs much less than the full size suggests. all 1.1 trillion still have to sit in memory |
-| context window     | 1,048,576 tokens                                                                      | how much text fits in one request. a token is a word piece, about three quarters of a word                                                                                                            |
-| maximum output     | 128k tokens                                                                           | the most one reply can contain, reasoning included                                                                                                                                                    |
-| knowledge cutoff   | may 2026 per the aws model card; june 2026 per the hugging face card                  | the two cards disagree                                                                                                                                                                                |
-| license            | amazon ergo open-weights license; commercial use subject to the acceptable use policy |                                                                                                                                                                                                       |
+| fact               | value                                                                                 | what it means                                                                                                                                                                                        |
+| ------------------ | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| size               | 1.1 trillion parameters                                                               | parameters are the learned numbers inside a model. more parameters usually means more capability and more memory                                                                                     |
+| mixture of experts | 256 expert blocks; 8 chosen per token, plus 1 that always runs                        | a router sends each token to a few experts, so only about 55 billion parameters work per token. compute per token is far below the full size, but all 1.1 trillion parameters must sit in gpu memory |
+| context window     | 1,048,576 tokens                                                                      | the most text one request can hold. a token is a word piece, about three quarters of a word                                                                                                          |
+| maximum output     | 128k tokens                                                                           | the longest single reply, reasoning included                                                                                                                                                         |
+| knowledge cutoff   | may 2026 per the aws model card; june 2026 per the hugging face card                  | the two cards disagree                                                                                                                                                                               |
+| license            | amazon ergo open-weights license; commercial use subject to the acceptable use policy |                                                                                                                                                                                                      |
 
 sources: [hugging face model card](https://huggingface.co/Amazon-FMR/Ergo), [aws bedrock model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html), [aws product page](https://aws.amazon.com/products/ergo/).
 
-amazon reports 74.2% on deepswe, 31.5% on frontierswe v2, and 46.2% on terminal-bench 4.0. we have not reproduced these. `evals/tasks.json` holds our own evaluation tracks, which have no result rows yet.
+amazon reports 74.2% on deepswe, 31.5% on frontierswe v2, and 46.2% on terminal-bench 4.0. these scores are not reproduced here; `evals/tasks.json` defines local evaluation tracks with no result rows yet.
 
-### the other amazon models we use with it
+### companion amazon models
 
-ergo handles the text work. pictures and search vectors go to other amazon models on bedrock.
+ergo does the text work. pictures and search vectors go to other amazon models on bedrock.
 
-| model                      | model id                                   | what it does                                                                        | how we use it                                                                                                                                                                                          |
-| -------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| nova pro                   | `us.amazon.nova-pro-v1:0`                  | reads text, images, and video; writes text                                          | judges rendered pose images with a strict pass or fail answer. in the field notes, a composite view with a strict answer passed where a single view with a loose answer misjudged a known good pose    |
-| nova lite, nova 2 lite     | see model cards                            | the same inputs as nova pro, cheaper and less capable                               | planned pre-screen for large image batches; it would never give a final pass. not yet used in a logged run                                                                                             |
-| nova micro                 | `us.amazon.nova-micro-v1:0`                | text in, text out; the fastest and cheapest nova                                    | short text sorting. on 2026-12-09 it labeled a readme-typo ticket as docs: 25 tokens in, 2 out, 1.4 seconds. the base id `amazon.nova-micro-v1:0` was rejected for on-demand calls; use the us profile |
-| titan text embeddings v2   | `amazon.titan-embed-text-v2:0`             | turns text into a vector, a list of numbers where similar text gets similar numbers | finding the right files to put in a prompt. on 2026-12-09 it returned a 1024-number vector for one sentence in 1.9 seconds                                                                             |
-| nova multimodal embeddings | `amazon.nova-2-multimodal-embeddings-v1:0` | turns text, images, audio, or video into vectors                                    | not used. it was not in the us-west-2 model list on 2026-12-09                                                                                                                                         |
+| model                      | model id                                   | what the model does                                                                 | role here                                                                                                                                                                                           |
+| -------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| nova pro                   | `us.amazon.nova-pro-v1:0`                  | reads text, images, and video; writes text                                          | judges rendered pose images with a strict pass or fail answer. in the field notes, a composite view with a strict answer passed where a single view with a loose answer misjudged a known good pose |
+| nova lite, nova 2 lite     | see model cards                            | same inputs as nova pro, cheaper and less capable                                   | planned pre-screen for large image batches, never the final pass. no logged run yet                                                                                                                 |
+| nova micro                 | `us.amazon.nova-micro-v1:0`                | text in, text out; the fastest and cheapest nova                                    | short text sorting. on 2026-12-09 nova micro labeled a readme-typo ticket as docs: 25 tokens in, 2 out, 1.4 seconds. the base id `amazon.nova-micro-v1:0` is rejected for on-demand calls           |
+| titan text embeddings v2   | `amazon.titan-embed-text-v2:0`             | turns text into a vector, a list of numbers where similar text gets similar numbers | picks which files go into a prompt. on 2026-12-09 titan returned a 1024-number vector for one sentence in 1.9 seconds                                                                               |
+| nova multimodal embeddings | `amazon.nova-2-multimodal-embeddings-v1:0` | turns text, images, audio, or video into vectors                                    | not used. missing from the us-west-2 model list on 2026-12-09                                                                                                                                       |
 
-none of these models draws or edits pictures. every amazon model on bedrock, with retirement dates, is in [footnote 1](#footnote-1-amazon-models-on-bedrock-and-their-retirement-dates).
+none of these models draws or edits pictures. [footnote 1](#footnote-1-amazon-models-on-bedrock-and-their-retirement-dates) lists every amazon model on bedrock with retirement dates.
 
-### use it for
+### good fits
 
-- feature work, refactors, and code migrations that have tests.
-- debugging, test generation, and review where the agent can run the check.
-- reading and changing a whole repository at once.
+- feature work, refactors, and code migrations backed by tests.
+- debugging, test generation, and review where the agent runs the check itself.
+- reading and changing a whole repository in one context window.
 - trace, log, and json analysis.
 
-### do not use it for
+### poor fits
 
-- judging photos, screenshots, or diagrams.
-- merging without review. amazon says its first-try accuracy trails the strongest closed models and recommends checking its work.
+- photos, screenshots, or diagrams.
+- merges without review. amazon says ergo's first-try accuracy trails the strongest closed models and recommends verifying its output.
 - simple, high-volume calls, where the fixed reasoning adds cost and no value.
-- general-knowledge or scientific questions that need the strongest model available.
+- general-knowledge or scientific questions that need the strongest available model.
 
-## part 2: what we tried, and what made jobs finish
+## part 2: jobs we ran, and what made them finish
 
-everything in this part comes from our run logs. we ran all of it on amazon bedrock in us-west-2.
+all runs in this part used amazon bedrock in us-west-2. a turn is one round of the agent loop: read, act, check the result.
 
-### the work we gave it
+### the jobs
 
-- **sign animation jobs.** in our asl sign animation repo, ergo ran as an agent in its own copy of the repo. it chose keyframe timing from reference recordings, fitted the hand path, ran the repo's tests and pose gate, and exported the animation clip. for one finished `goodbye` job, the harness recorded the tests and the pose gate passing.
-- **docs jobs.** ergo audited and rewrote the readme of a public repo, then wrote an agent guide. 11 runs cost $1.3567.
+- **sign animation.** in an asl sign animation repo, ergo worked as an agent in a separate copy of the repo. each job chose keyframe timing from reference recordings, fitted the hand path, ran the repo tests and pose gate, and exported the animation clip. one finished `goodbye` job passed the tests and the pose gate, as recorded by the harness.
+- **docs.** ergo audited and rewrote a public repo readme, then wrote an agent guide. 11 runs cost $1.3567.
 - **a three-stage pipeline.** parallel agents wrote scoring heuristics, a context builder, and a joint-range checking script, then generated pose candidates for one sign.
-- **one small docs edit, run with and without extra context.** this tested whether pre-loading the right files helps on a tiny task. all six runs, 2 per setup, passed the citation check. the 2 runs without extra context took 4 to 5 turns and cost $0.0076 to $0.0103 each; with extra context, the first 2 took 9 turns at about $0.02 each, and the 2 after a prompt fix took 6 to 7 turns at $0.0083 to $0.0095. extra context gave no gain at that size.
+- **one small docs edit, with and without extra context.** this tested whether pre-loading the right files helps a tiny task. all six runs, 2 per setup, passed the citation check. without extra context: 4 to 5 turns, $0.0076 to $0.0103 each. with extra context: 9 turns at about $0.02 each, then 6 to 7 turns at $0.0083 to $0.0095 after a prompt fix. extra context gave no gain at this size.
 
-### how it went
+### results
 
-the [field notes](docs/bedrock-fleet-field-notes.md) count 13 agent jobs at $0.9018 in model fees. 7 finished, at $0.0195 to $0.0925 each. 6 ended blocked: they hit their turn limit and wrote nothing, at $0.038 to $0.1737 each. blocked jobs tended to cost more than finished ones. a turn is one round of the agent loop: read, act, look at the result.
+13 agent jobs cost $0.9018 in model fees ([field notes](docs/bedrock-fleet-field-notes.md)). 7 finished, at $0.0195 to $0.0925 each. 6 ended blocked: each hit its turn limit and wrote nothing, at $0.038 to $0.1737 each. blocked jobs tended to cost more than finished ones.
 
-### what made the difference
+### what made jobs finish
 
-**split big files into pieces.** one agent asked to audit a whole readme used 24 turns and wrote nothing. the same work split into three 220-line pieces finished in 5 turns each.
+**split big files.** one agent asked to audit a whole readme used 24 turns and wrote nothing. the same audit split into three 220-line pieces finished in 5 turns per piece.
 
-**give it enough output room.** `maxTokens` is the request setting that caps how many tokens a reply may contain, and the cap includes the hidden reasoning. if the cap is too low, ergo spends it all thinking and never gets to the tool call or the code.
+**leave enough output room.** `maxTokens` is the request setting that caps the tokens in one reply, and the cap includes the hidden reasoning. a low cap lets ergo spend the whole budget reasoning, so the tool call or code never arrives.
 
-| job type            | `maxTokens`      | what happened                                 |
+| job type            | `maxTokens`      | result                                        |
 | ------------------- | ---------------- | --------------------------------------------- |
 | tool call           | 256              | 7 of 8 parallel workers returned no tool call |
-| tool call           | 1024             | works; our floor for any tool call            |
+| tool call           | 1024             | works; the floor for any tool call            |
 | long code or report | 8,192 and 16,384 | cut off mid-task                              |
 | long code or report | 32,768           | a retry finished in 6 turns                   |
 
-**name the files it needs.** when the prompt named the exact files to read, agents stopped wasting turns searching. on the tiny edit above it made no difference.
+**name the files.** prompts that listed the exact files to read stopped agents from spending turns on search. on the tiny edit above, naming files made no difference.
 
-**let tests decide.** a job counts as done only when the repo's own tests or checks pass. the agent's summary of its own work is not evidence.
+**let tests decide.** a job counts as done only when the repo's own tests or checks pass. an agent's summary of its own work is not evidence.
 
-**bedrock settings that differ from other models.** bedrock rejects the temperature setting for ergo, so leave it out. there is no reasoning-effort setting. the base model id cannot be called directly; call `us.amazon.ergo-1.0` or `global.amazon.ergo-1.0`.
+**bedrock settings that differ from other models.** bedrock rejects the temperature setting for ergo. ergo has no reasoning-effort setting. the base model id is not callable; use `us.amazon.ergo-1.0` or `global.amazon.ergo-1.0`.
 
-## part 3: ways to run it, and what each costs
+## part 3: ways to run ergo, and what each costs
 
-there are two ways to run ergo. the numbers below are not comparable between them. bedrock bills per token used. self-hosting bills per hour while the machine is on, whether or not it is working.
+| path                                 | where ergo runs         | how billing works                             | status here                  |
+| ------------------------------------ | ----------------------- | --------------------------------------------- | ---------------------------- |
+| aws serverless: amazon bedrock       | amazon's hosted copy    | per token; nothing when idle                  | measured                     |
+| subscription: kiro cli               | kiro's service          | kiro credits from a monthly plan              | used, not costed             |
+| aws self-hosted: ec2 or sagemaker ai | rented aws gpu machines | per hour while the machine runs, idle or busy | planning math only           |
+| local self-hosted                    | gpus on owned hardware  | hardware and power                            | not possible on our hardware |
+| trainable: sagemaker ai lora         | rented aws gpu cluster  | per hour of training                          | planning math only           |
 
-### hosted: amazon bedrock (what we used)
+per-token and per-hour prices do not compare directly. a per-hour machine costs the same whether ergo handles one request or a thousand.
 
-| profile                  | where requests can run                   | input, per 1m tokens | output, per 1m tokens |
-| ------------------------ | ---------------------------------------- | -------------------- | --------------------- |
-| `global.amazon.ergo-1.0` | routed to any supported region worldwide | $1.00                | $3.00                 |
-| `us.amazon.ergo-1.0`     | us regions only                          | $1.10                | $3.30                 |
+### aws serverless: amazon bedrock
 
-there is no hourly fee and no cost when idle. our measured costs:
+| profile                  | where requests run             | input, per 1m tokens | output, per 1m tokens |
+| ------------------------ | ------------------------------ | -------------------- | --------------------- |
+| `global.amazon.ergo-1.0` | any supported region worldwide | $1.00                | $3.00                 |
+| `us.amazon.ergo-1.0`     | us regions only                | $1.10                | $3.30                 |
+
+bedrock has no gpu sizing and no hourly charge. measured costs:
 
 - one hello message: 68 tokens in, 67 out, 841 ms, about $0.0003.
 - one tool call at `maxTokens` 1024: about $0.0025.
-- the agent jobs above: 2 to 9 cents per finished job.
+- finished agent jobs: 2 to 9 cents each.
 
-bedrock's managed retrieval feature, knowledge bases, does not support ergo, so this repo builds its own retrieval.
+bedrock knowledge bases, the managed retrieval feature, does not support ergo. this repo builds its own retrieval.
 
-**planning estimates, not measurements.** [cost and usage projections](docs/cost-and-usage-projections.md) estimates one developer's month of agent calls. it assumes 22 workdays and counts model calls, not prompts typed by a person: one coding task can make 10 to 50 calls. at 20 small calls a day the month costs about $5.32 on `us.amazon.ergo-1.0`. at a stress-test 300 large calls a day it costs about $1,052.70.
+**estimates, not measurements.** [cost and usage projections](docs/cost-and-usage-projections.md) prices one developer's month at 22 workdays. the unit is model calls, not typed prompts; one coding task can make 10 to 50 calls. 20 small calls a day comes to about $5.32 a month on `us.amazon.ergo-1.0`. a stress test of 300 large calls a day comes to about $1,052.70.
 
-### hosted: kiro cli
+### subscription: kiro cli
 
-kiro is an ai coding assistant that can use ergo as its model. the kiro cli lists ergo as `amazon-ergo`, an experimental preview with a 1.2x credit multiplier. the [kiro model table](https://kiro.dev/docs/models/), checked 2026-12-09, marks it experimental and lists it on the paid plans, not the free tier. individual subscribers use the us profile; on the eu profile it is a preview for kiro enterprise organizations and uses global cross-region inference.
+kiro is an ai coding assistant, and the kiro cli offers ergo as `amazon-ergo`. kiro bills in credits, not tokens. the kiro model table gives ergo a credit multiplier, not a per-token price.
+
+- **availability.** the [kiro model table](https://kiro.dev/docs/models/) lists ergo as experimental and on paid plans only. individual subscribers use the us profile. on the eu profile, ergo is a preview for kiro enterprise organizations and uses global cross-region inference.
+- **multiplier.** ergo costs 1.2x the credits of kiro's auto model. a task that uses 10 credits on auto uses 12 on ergo.
+- **plan credits.** pro is $20 a month for 1,000 credits, pro+ $40 for 2,000, pro max $100 for 5,000, and power $200 for 10,000. every plan works out to $0.02 per included credit ([billing](https://kiro.dev/docs/billing/)). plan credits reset each month.
+- **add-on credits.** once plan credits run out, paid plans can buy add-on credits at $0.04 each, twice the plan rate, in packs from $5 (125 credits) to $100. add-on credits last 12 months, and kiro spends plan credits first ([add-on credits](https://kiro.dev/docs/billing/add-on-credits/)). with both used up, kiro pauses until the next purchase or the monthly reset.
+- **worked example.** the 12-credit ergo task above costs $0.24 from plan credits or $0.48 from add-on credits.
 
 ```bash
 kiro-cli chat --list-models --format json
 kiro-cli chat --v3 --model amazon-ergo
 ```
 
-inside a session, `/model` switches models. do not pass `--effort`, because ergo's reasoning is fixed. a headless run with no tools:
+inside a session, `/model` switches models. skip `--effort`; ergo's reasoning is fixed. a headless run with no tools:
 
 ```bash
 kiro-cli chat --v3 --no-interactive --model amazon-ergo \
@@ -137,61 +147,69 @@ kiro-cli chat --v3 --no-interactive --model amazon-ergo \
 
 headless syntax: [kiro headless documentation](https://kiro.dev/docs/cli/headless/).
 
-### self-hosted: download the weights and run them (not tried yet)
+### aws self-hosted: ec2 or sagemaker ai
 
-the weights come in three precisions. precision is how many bits store each parameter. fewer bits mean smaller files and less gpu memory, at some cost to accuracy.
+the weights download in three precisions. precision is the number of bits that store each parameter. fewer bits mean smaller files and less gpu memory, at some cost to accuracy.
 
-| precision | bits per parameter        | repository              | download size |
-| --------- | ------------------------- | ----------------------- | ------------- |
-| mxfp4     | 4, in shared-scale blocks | `Amazon-FMR/Ergo`       | 626 gb        |
-| mxfp8     | 8, in shared-scale blocks | `Amazon-FMR/Ergo-mxfp8` | 1.17 tb       |
-| bf16      | 16                        | `Amazon-FMR/Ergo-bf16`  | 2.22 tb       |
+| precision | bits per parameter                     | repository              | download size |
+| --------- | -------------------------------------- | ----------------------- | ------------- |
+| mxfp4     | 4, in blocks that share a scale factor | `Amazon-FMR/Ergo`       | 626 gb        |
+| mxfp8     | 8, in blocks that share a scale factor | `Amazon-FMR/Ergo-mxfp8` | 1.17 tb       |
+| bf16      | 16                                     | `Amazon-FMR/Ergo-bf16`  | 2.22 tb       |
 
-the whole file has to fit in gpu memory, so the precision decides the hardware. the model card documents two serving programs, `vllm serve "Amazon-FMR/Ergo"` and `python3 -m sglang.launch_server --model-path "Amazon-FMR/Ergo"`. it gives no minimum gpu setup. we have not tested either.
+the full weights must fit in gpu memory, with room left for the kv cache (the model's working memory for the current context), activations, and the serving program. headroom below is gpu memory minus weight size:
 
-hardware that should hold the weights, unverified:
+| precision       | 8x h200 node, 1,128 gb (ec2 `p5e.48xlarge`) | 8x b200 node, 1,432 gb (ec2 `p6-b200.48xlarge`) |
+| --------------- | ------------------------------------------- | ----------------------------------------------- |
+| mxfp4, 626 gb   | fits, 502 gb headroom                       | fits, 806 gb headroom                           |
+| mxfp8, 1,170 gb | does not fit, 42 gb short                   | fits, 262 gb headroom                           |
+| bf16, 2,220 gb  | does not fit, 1,092 gb short                | does not fit, 788 gb short                      |
 
-| precision | aws machine                                            | gpu memory | on-demand price, us-west-2 |
-| --------- | ------------------------------------------------------ | ---------- | -------------------------- |
-| mxfp4     | ec2 `p5e.48xlarge`, 8x nvidia h200                     | 1,128 gb   | $63.296 per hour           |
-| mxfp4     | sagemaker ai `ml.p5en.48xlarge`, the managed version   | 1,128 gb   | $72.795 per hour           |
-| mxfp8     | ec2 `p6-b200.48xlarge`, 8x nvidia b200                 | 1,432 gb   | not priced here            |
-| bf16      | p6e-gb200 ultraserver or a supported multi-node layout |            | not priced here            |
+bf16 needs a p6e-gb200 ultraserver or a multi-node layout. none of these fits has been tested, and the model card names no minimum gpu setup. the card documents two serving programs, `vllm serve "Amazon-FMR/Ergo"` and `python3 -m sglang.launch_server --model-path "Amazon-FMR/Ergo"`. neither has run here.
 
-the same files run on your own machines if they have that much gpu memory. our local computer does not, so it is a control machine, not an ergo host.
+on-demand prices in us-west-2, for the mxfp4 node:
+
+| machine                                            | per hour | 2-hour smoke test | minutes per $100 |
+| -------------------------------------------------- | -------- | ----------------- | ---------------- |
+| ec2 `p5e.48xlarge`                                 | $63.296  | $126.59           | about 94.8       |
+| sagemaker ai `ml.p5en.48xlarge` (managed endpoint) | $72.795  | $145.59           | about 82.4       |
 
 ![hourly rent bars: sagemaker $72.80 and ec2 $63.30 per hour, two-hour smokes $145.59 and $126.59](assets/charts/rental-hourly.png)
 
-**what a first test would cost.** a 2-hour smoke test is about $126.59 on the ec2 machine or $145.59 on sagemaker ai, plus storage, data transfer, and bedrock token charges for the comparison runs. a sagemaker ai real-time endpoint bills every hour it is up, idle or not, so we delete the endpoint and its configuration, or terminate the instance, in the same run. for repeated occasional runs we would first check asynchronous inference, which can scale to zero. sagemaker serverless inference cannot run ergo: it has a 6 gb memory limit and no gpus.
+these prices exclude storage, data transfer, and the bedrock token fees for comparison runs. a sagemaker ai real-time endpoint bills every hour it exists, idle or busy, so each test run deletes the endpoint and its configuration, or terminates the ec2 instance, before it ends. for occasional repeated runs, asynchronous inference can scale to zero and is the first thing to check. sagemaker serverless inference cannot run ergo: 6 gb memory limit, no gpus.
 
-**what blocks the in-between option.** bedrock custom model import would let us upload the weights and pay bedrock per token. it caps text models at 200 gb, and the smallest weights are 626 gb, so it is out for now.
+bedrock custom model import would upload the weights to bedrock and bill per token instead of per hour. the import caps text models at 200 gb, below the 626 gb mxfp4 weights, so this path is blocked. its pricing is not checked here.
 
-the plan, when we try it: run the same tasks on sagemaker ai first, then ec2 if quota, container support, or memory fit blocks it. record startup time, serving speed, and cost next to the bedrock rows. roadmap: [agent toolbox roadmap](docs/agent-toolbox-roadmap.md#cost-projections-and-teardown).
+planned first test: the same tasks on sagemaker ai, then ec2 if quota, container support, or memory fit blocks sagemaker. startup time, serving speed, and cost get recorded next to the bedrock rows ([roadmap](docs/agent-toolbox-roadmap.md#cost-projections-and-teardown)).
 
-### fine-tuning (not tried, and out of budget)
+### local self-hosted
 
-aws confirms ergo can be fine-tuned on sagemaker ai and publishes a lora recipe. lora trains a small add-on instead of changing all 1.1 trillion parameters. the recipe uses 4 `ml.p6-b200.48xlarge` nodes (32 b200 gpus), bf16 base weights, 16,384-token training examples, and 2 passes over the data. it costs about $524.09 per hour, so $100 buys about 11 minutes, which is not a useful run. the serverless customization table does not list ergo. before any fine-tune we would try better prompts and retrieval, then validate the recipe and dataset locally.
+the same files run on owned hardware with enough gpu memory. the smallest weights, 626 gb, need more than four 141 gb h200 cards before any headroom, so a single workstation or personal machine cannot hold ergo. our local machine runs scripts and checks and sends model calls to bedrock.
 
-## part 4: what we want to try, and what we cannot
+### trainable: sagemaker ai lora
+
+aws confirms ergo can be fine-tuned on sagemaker ai and publishes a lora recipe. lora trains a small add-on layer instead of changing all 1.1 trillion parameters. the recipe uses 4 `ml.p6-b200.48xlarge` nodes (32 b200 gpus), bf16 base weights, 16,384-token training examples, and 2 passes over the data. the cluster costs about $524.09 an hour, so $100 covers about 11.4 minutes, far short of a useful run. serverless customization does not list ergo. better prompts and retrieval come first, then a local check of the recipe and dataset.
+
+## part 4: plans and limits
 
 ### next
 
-1. the paid bedrock study: 12 real tasks in python, typescript, and rust, each with and without tailored context. it waits on 2 typescript tasks that fail the qualification gate ([study plan](docs/ergo-experiment-plan.md), [protocol](docs/ergo-study-protocol.md)).
-2. the first self-hosted smoke test on mxfp4 weights, as planned above.
-3. the same tasks on bedrock and on the self-hosted copy, with identical context, so cost and quality compare directly.
-4. more measurements of piece size and `maxTokens`. the split-file result above rests on one comparison.
+1. a paid bedrock study: 12 tasks in python, typescript, and rust, each with and without tailored context. 2 typescript tasks still fail the qualification gate ([study plan](docs/ergo-experiment-plan.md), [protocol](docs/ergo-study-protocol.md)).
+2. a first aws self-hosted smoke test on the mxfp4 weights.
+3. the same tasks on bedrock and on the self-hosted copy, with identical context, to compare cost and quality directly.
+4. more piece-size and `maxTokens` measurements. the split-file result rests on one comparison.
 5. raw bedrock calls against a hosted agent runtime, to see whether the runtime changes token cost.
 
-### what we wish we could do
+### current limits
 
-- **send it images.** ergo reads text only, so every picture goes to nova pro.
-- **turn reasoning down for simple calls.** the reasoning is fixed and billed as output.
-- **set temperature on bedrock.** the setting is rejected.
-- **import the weights into bedrock.** the 200 gb import limit is below the 626 gb weights.
-- **use bedrock knowledge bases.** they do not support ergo.
-- **fine-tune on a small budget.** the official recipe runs about $524 per hour.
+- **no images.** ergo reads text only, so pictures go to nova pro.
+- **fixed reasoning.** simple calls pay for full reasoning.
+- **no temperature on bedrock.** bedrock rejects the setting.
+- **no bedrock import.** the 200 gb import limit is below the 626 gb weights.
+- **no bedrock knowledge bases.** they do not support ergo.
+- **no small-budget fine-tune.** the official recipe runs about $524 an hour.
 
-## part 5: checks, logs, and deeper docs
+## part 5: checks and docs
 
 ### checks
 
@@ -202,31 +220,31 @@ bin/install-hooks
 
 `bin/check` runs ruff formatting, ruff lint, pytest, shellcheck, and shfmt. `bin/install-hooks` installs the tracked pre-push hook into this repository's git directory only and leaves any global hooks path alone. there is no hosted ci.
 
-a local probe, using only the python standard library, checks that kiro lists ergo and sends one fixed prompt with no tools. it does not call aws or read credentials.
+a standard-library probe checks that kiro lists ergo and sends one fixed prompt with no tools. the probe makes no aws call and reads no credentials.
 
 ```bash
 python3 -m ergo_lab models
 python3 -m ergo_lab smoke
 ```
 
-`smoke` prints the exit code, elapsed time, stdout, and stderr as json. it returns 1 when the model command fails and 2 when the probe itself fails.
+`smoke` prints the exit code, elapsed time, stdout, and stderr as json. it returns 1 when the model command fails and 2 when the probe fails.
 
 ### evaluation tracks
 
-`evals/tasks.json` defines three tracks: a small fixture test on bedrock, the self-hosted smoke test on mxfp4 weights, and a real-task comparison of the two. the fixture test proves the pipeline works end to end: retrieval, prompt building, patch application, verification, and result rows. it says nothing about model quality. there are no non-ergo model arms in this repo.
+`evals/tasks.json` defines three tracks: a small fixture test on bedrock, the aws self-hosted smoke test on mxfp4 weights, and a task comparison of the two. the fixture test checks the pipeline end to end: retrieval, prompt building, patch application, verification, and result rows. the fixture test does not measure model quality. no non-ergo model is compared here.
 
 ### ember workshop
 
-the december 17 ember workshop stays meta-only. ergo may help behind the scenes with lab-pack tests, trace checks, and code review. it does not judge the comparison images, generate art, or become an attendee prerequisite.
+the december 17 ember workshop stays meta-only. ergo can help behind the scenes with lab-pack tests, trace checks, and code review. ergo does not judge the comparison images, generate art, or become an attendee prerequisite.
 
 ### docs
 
-- [bedrock fleet field notes](docs/bedrock-fleet-field-notes.md): every measured bedrock number, with the run folders behind it.
+- [bedrock fleet field notes](docs/bedrock-fleet-field-notes.md): every measured bedrock number.
 - [cost and usage projections](docs/cost-and-usage-projections.md): monthly bedrock estimates, hosting and training scenarios, teardown.
 - [agent toolbox roadmap](docs/agent-toolbox-roadmap.md): serving paths, retrieval, phases and gates.
 - [rag evaluation plan](docs/rag-eval-plan.md): fixture test, self-hosted smoke, and comparison design.
 - [100-dollar study](docs/ergo-experiment-plan.md) and [study protocol](docs/ergo-study-protocol.md): the planned bedrock study.
-- [dispatch plan](docs/ergo-dispatch-plan.md) and [blog plan](docs/ergo-blog-plan.md): who does what, and the write-up outline.
+- [dispatch plan](docs/ergo-dispatch-plan.md) and [blog plan](docs/ergo-blog-plan.md): roles and the write-up outline.
 - [STATUS.md](STATUS.md): dated results and open gaps.
 
 ## footnote 1: amazon models on bedrock and their retirement dates
@@ -261,19 +279,19 @@ a bedrock model is in one of three states. active models work normally. legacy m
 | nova reel   | `amazon.nova-reel-v1:0`   | 2026-03-30  | 2026-09-30 | ap-northeast-1, eu-west-1, us-east-1  |
 | nova reel   | `amazon.nova-reel-v1:1`   | 2026-03-30  | 2026-09-30 | us-east-1                             |
 
-state can differ by region. nova canvas and nova reel still have cards in the index, so they may be active in other regions. to check your region, call `ListFoundationModels` and read `modelLifecycle`.
+state can differ by region. nova canvas and nova reel still have cards in the index, so they may be active in other regions. to check a region, call `ListFoundationModels` and read `modelLifecycle`.
 
-**not in the current aws listing:** nova premier, titan text express, titan text lite, titan text premier, and titan image generator. we cannot tell whether they were retired or renamed. our field notes name nova premier as a second image judge for disagreements, so treat that step as unavailable until a model card returns.
+**not in the current aws listing:** nova premier, titan text express, titan text lite, titan text premier, and titan image generator. the listing does not say whether they were retired or renamed. the field notes name nova premier as a second image judge for disagreements; treat that step as unavailable until a model card returns.
 
 **other providers retiring soon,** for example: claude opus 4.1 on 2027-01-08, llama 4 maverick and scout on 2027-03-30, and claude sonnet 4.5 on 2027-04-08. the legacy page has the full list.
 
 ## footnote 2: promotional credits and bedrock models
 
-these are aws promotional credits, not aws activate credits. we found no official list of the bedrock models they cover.
+these are aws promotional credits, not aws activate credits. no official list of the bedrock models they cover turned up.
 
-- promotional credits pay eligible aws service charges under the [aws promotional credit terms](https://aws.amazon.com/awscredits/). the [pioneer credits](https://aws.amazon.com/pioneer-credits/) page says aws marketplace purchases are not eligible and that credits work on amazon bedrock.
-- some third-party bedrock models bill through aws marketplace, so promotional credits may not cover them. aws re:post threads describe this split, on [bedrock credits](https://repost.aws/questions/QULMmXNMRwRvGSYm6OGt6e3Q/aws-credits-for-bedrock) and on [claude opus 4.5 billed under marketplace](https://repost.aws/questions/QUrl2nATrQRWi1g2CV5ra5eA/claude-opus-4-5-is-being-billed-under-aws-marketplace). we could read only search snippets of those threads, so treat them as unverified user reports.
+- promotional credits pay eligible aws service charges under the [aws promotional credit terms](https://aws.amazon.com/awscredits/). the [pioneer credits](https://aws.amazon.com/pioneer-credits/) page excludes aws marketplace purchases and says credits work on amazon bedrock.
+- some third-party bedrock models bill through aws marketplace, so promotional credits may not cover them. aws re:post threads describe this split, on [bedrock credits](https://repost.aws/questions/QULMmXNMRwRvGSYm6OGt6e3Q/aws-credits-for-bedrock) and on [claude opus 4.5 billed under marketplace](https://repost.aws/questions/QUrl2nATrQRWi1g2CV5ra5eA/claude-opus-4-5-is-being-billed-under-aws-marketplace). only search snippets of those threads were readable, so treat them as unverified user reports.
 - activate credits are the stated exception. the [activate terms](https://aws.amazon.com/activate/terms/) let them pay marketplace charges for third-party bedrock models.
-- the ergo model card lists its terms as "your existing aws agreement, including aws service terms". our guess, not an aws statement, is that promotional credits cover ergo, nova, and titan. we have not tested it.
+- the ergo model card lists its terms as "your existing aws agreement, including aws service terms". a guess, not an aws statement: promotional credits cover ergo, nova, and titan. untested.
 
 to check a model: make one small call, then open the bills page in the billing console and see whether the charge sits under amazon bedrock or aws marketplace.
