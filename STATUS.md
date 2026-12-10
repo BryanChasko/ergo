@@ -1,5 +1,13 @@
 # status
 
+## 2026-12-10 readme for outside readers
+
+- README sections are named for what they hold (meet ergo, what ergo did for us, running ergo, plans and limits, for contributors, reference) instead of part numbers, each with a one-line tagline and image requests for the image team.
+- the model facts table became paragraphs. the sign animation work is introduced with the project, the harness loop, the tools, and a turn-by-turn table of the finished goodbye job from its transcript.
+- the base model id line now explains the inference profiles. the benchmark line now says this repo measures cost and finish rate instead of rerunning benchmarks.
+- removed the promotional credits footnote, the unlisted-models paragraph, the other-providers paragraph, and the retirement column from the active model table. retired amazon models keep their own table.
+- bedrock custom model import has its own section with price list api prices and the three limits ergo fails.
+
 ## 2026-12-10 committed run logs and ledger
 
 - run logs are now committed. `.gitignore` keeps text under `runs/` (json, jsonl, log, txt, md, patch, sh, py, kv, env) and leaves images, clips, and pid files local. 458 text files, about 5.3 mb.
