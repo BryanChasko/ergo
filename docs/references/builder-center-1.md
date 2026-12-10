@@ -149,7 +149,7 @@ Read on 2026-12-10. These are community posts by individual builders, not aws do
 - summary: A technical review of ergo's mixture-of-experts design, its benchmark claims, deployment routes, and cost. It recommends measuring cost per completed task rather than price per token. It also lists the bedrock privacy terms and the cross-region profiles.
 - ergo facts:
   - mixture-of-experts transformer; 1 million token context window.
-  - works with kiro, opencode, codex, and claude code; claude code needs a litellm proxy.
+  - works with kiro, opencode, and codex; some third-party harnesses need a litellm proxy.
   - amazon's internal ai software engineering evaluation: an average of 14.3 minutes and $1.41 per task.
   - more than 400 output tokens per second on bedrock with trainium3.
   - global cross-region inference: cache reads $0.03 per million tokens, cache writes $1.25 per million tokens.
@@ -211,7 +211,7 @@ Read on 2026-12-10. These are community posts by individual builders, not aws do
 - url: https://builder.aws.com/content/3N86ftmnu4rNvqRbD7LHR2VDO1k/amazon-ergo-en-mi-n1-de-guardia-lo-medido-contra-claude
 - type: aws builder center community post
 - author and date: Julian Castaño
-- summary: The author (in spanish) swapped claude sonnet 4.6 for ergo-1.0 in an on-call diagnosis lambda that reads cloudwatch alarm context and proposes a rollback. Ergo found the right rollback in every production failure and flagged both simulated false alarms without inventing a cause. The main cost was a token cap that was too low, since ergo always reasons.
+- summary: The author (in spanish) switched its model to ergo-1.0 in an on-call diagnosis lambda that reads cloudwatch alarm context and proposes a rollback. Ergo found the right rollback in every production failure and flagged both simulated false alarms without inventing a cause. The main cost was a token cap that was too low, since ergo always reasons.
 - ergo facts:
   - 16 measured model calls across three runs cost $0.28 on amazon bedrock, plus cents of lambda and cloudwatch.
   - a 2,000 token output cap returned empty text; the model spent the budget on reasoning. raising the cap to 16,000 fixed it.

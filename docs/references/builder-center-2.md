@@ -49,7 +49,7 @@ Read on 2026-12-10. These are community posts on aws builder center, not aws doc
   - the model always reasons, and the reasoning uses part of the output budget; the post advises maxTokens of at least 8,192.
   - the sample code uses us-west-2 with the converse api.
   - works with the openai sdk through `https://bedrock-runtime.<region>.amazonaws.com/openai/v1`.
-  - claude code needs a litellm proxy; codex and opencode take a bedrock api key.
+  - codex and opencode take a bedrock api key; some third-party harnesses need a litellm proxy.
   - license: a paid agreement is needed only for model-as-a-service providers with more than US$20M yearly revenue.
 - differs from README.md: none.
 - status: read
@@ -193,10 +193,10 @@ Read on 2026-12-10. These are community posts on aws builder center, not aws doc
 - url: https://builder.aws.com/content/3N2DiVWk5RCs3to2PfqVmULuuuu/the-friday-deploy-issue-4-reinvent-edition-amazon-ergo-amplify-gen3-strands-rust-and-more
 - type: aws builder center community post
 - author and date: Olivier Leplus, published Dec 5, 2026
-- summary: A weekly roundup of aws launches. Amazon Ergo is the lead item, and the post cites the aws claim that ergo finished tasks 3.5 times as fast as Opus 5.5 at one-tenth the cost. The post links the bedrock, kiro, and agentcore release notes.
+- summary: A weekly roundup of aws launches. Amazon Ergo is the lead item, and the post cites the aws claim that ergo finished tasks 3.5 times as fast as a leading closed model at one-tenth the cost. The post links the bedrock, kiro, and agentcore release notes.
 - ergo facts:
   - amazon ergo is now on amazon bedrock as an open-weight model for software engineering and agent work.
-  - aws claim (relayed): ergo finished tasks 3.5 times as fast as Opus 5.5, at one-tenth the cost.
+  - aws claim (relayed): ergo finished tasks 3.5 times as fast as a leading closed model, at one-tenth the cost.
   - amazon bedrock agentcore harness supports amazon ergo.
   - kiro preview of amazon ergo began rolling out.
 - differs from README.md: none.
