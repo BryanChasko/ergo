@@ -1,4 +1,4 @@
-# amazon ergo 1.0, measured on code jobs from our logs
+# amazon ergo 1.0: a whole file stalled 24 turns, shards finished in 5
 
 ![a model cube waits behind a verifier gate on a workbench, tray empty](assets/ergo/ergo-model-gate-workbench-1076x638.webp)
 
@@ -301,7 +301,7 @@ under the $100 ceiling. a plan, not a measured bill._
 
 ## the loop closes
 
-opening problem: whole-file jobs stalled 24 turns and wrote nothing. closing state: split into 220-line shards, stage exact lines, five turns per shard, three finished files. blocked jobs still spend more than finished jobs and deliver zero files, so chunking plus verifier tests guard every run. every candidate counts exactly once in the audit. full counts sit in [bedrock fleet field notes](docs/bedrock-fleet-field-notes.md). story from the top: [back to the opening](#amazon-ergo-10-measured-on-code-jobs-from-our-logs).
+opening problem: whole-file jobs stalled 24 turns and wrote nothing. closing state: split into 220-line shards, stage exact lines, five turns per shard, three finished files. blocked jobs still spend more than finished jobs and deliver zero files, so chunking plus verifier tests guard every run. every candidate counts exactly once in the audit. full counts sit in [bedrock fleet field notes](docs/bedrock-fleet-field-notes.md). story from the top: [back to the opening](#amazon-ergo-10-a-whole-file-stalled-24-turns-shards-finished-in-5).
 
 chunk the file. stage the lines. let tests call pass.
 
