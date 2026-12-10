@@ -2,8 +2,8 @@
 
 ## 2026-12-10 jargon sweep, figures down to 3
 
-- pulled split, moe, budget, rental, and ladder off the main readme into the staging doc with working-on lists: riddle panel, confusing foot, unexplained chokes, cute rent, missing us dollars. replaced two figures with plain sentences carrying their claims. main readme holds agent-loop, jobs, and meters only.
-- prose fixed in the same pass: the context-test heading says what the test showed, the three "above" pointers name their referents, "published prices" now names the actual list everywhere, billing states us dollars once.
+- pulled split, moe, budget, rental, and ladder off the main readme into the staging doc with working-on lists: riddle panel, confusing foot, unexplained chokes, cute rent, missing us dollars. plain sentences keep the moe, budget, and rental-honesty claims on the page. main readme holds agent-loop, jobs, and meters only.
+- prose fixed in the same pass: the context-test heading says what the test showed, the three "above" pointers name their referents, "published prices" now names the actual list everywhere, billing states us dollars in the section intro.
 
 ## 2026-12-10 staging page for unready figures
 
