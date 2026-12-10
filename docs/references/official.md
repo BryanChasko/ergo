@@ -48,7 +48,7 @@ read 2026-12-10.
   - over 400 output tokens per second on Bedrock, served on AWS Trainium3.
   - Turbo mode runs on Trainium3SR and reaches 2,200 output tokens per second, nearly 5x the standard speed. Turbo is in limited preview.
   - maximum output of 128K tokens.
-  - the base model is 19.6 times as efficient as Kimi K2 Base on code and 5.9 times as efficient on documents, by the page's own compute estimate.
+  - the base model is 19.6 times as efficient as a comparison open-weight base model on code and 5.9 times as efficient on documents, by the page's own compute estimate.
   - pretrained on large GPU clusters on AWS, post-trained on a mix of accelerators including Trainium.
   - example tasks: a 62-scan invoice batch matched to purchase orders, and 60 support emails sorted with 7 flagged urgent.
 - differs from README.md:
