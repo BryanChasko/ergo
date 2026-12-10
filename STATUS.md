@@ -2,7 +2,7 @@
 
 ## 2026-12-10 public guide link
 
-- public copy is live at https://github.com/BryanChasko/ergo-guide with no private history. the readme and 73 tests pass there; the public scan reports 0 findings and gitleaks reports no leaks. the working repo stays private. poll links use the public guide, not the private `runs/` tree.
+- public copy is live at https://github.com/BryanChasko/ergo-guide with no private history. the readme and 74 tests pass there; the public scan reports 0 findings and gitleaks reports no leaks. the working repo stays private. poll links use the public guide, not the private `runs/` tree.
 
 ## 2026-12-10 public-readiness pass
 
