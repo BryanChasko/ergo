@@ -228,7 +228,7 @@ on-demand prices in us-west-2 for the mxfp4 node:
 
 no self-hosted runs sit behind these numbers: they are aws list prices in us dollars, idle included, billed every hour the endpoint or instance exists.
 
-![hourly aws bills: sagemaker 72.80 and ec2 63.30 per hour, two-hour smokes 145.59 and 126.59](assets/charts/rental-hourly.png)
+![hourly aws bills: sagemaker $72.795 and ec2 $63.296 per hour, 2-hour smokes $145.59 and $126.59](assets/charts/rental-hourly.png)
 _aws bills hourly · idle included · zero runs yet_
 
 storage, data transfer, and bedrock token fees for comparison runs are extra. since an always-on endpoint bills every hour it exists, each test run deletes the endpoint and its configuration, or terminates the ec2 instance, before it ends. asynchronous inference can scale to zero between occasional runs and is the first option to check.
