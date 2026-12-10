@@ -81,6 +81,8 @@ the fleet shape that works is:
 - a deterministic audit checks that every candidate was judged exactly once, with no missing or duplicate ids.
 - a usage pass records full spend before any acceptance.
 
+model pillar picks by job class, in climb order: titan embeddings first pick for retrieval vectors, nova embeddings second pick where aws lists the model, amazon nova micro for cheap text triage, amazon nova pro as measured picture judge, amazon nova premier as tie-break pick, amazon ergo 1.0 for coding and docs text. measured rows sit with pro and amazon ergo 1.0 above. titan, nova embeddings, and micro rows carry pick status with zero measured runs here.
+
 for image judging, composite views plus a strict pass or fail enum beat a single view with a loose schema. the composite example above passed all checks where the single view failed. keep the same scorecard text and the same candidate set across arms so arms stay comparable.
 
 ## fleet discipline that keeps cost predictable

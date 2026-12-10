@@ -157,6 +157,18 @@ gaps against cookbook shape, stated plainly: widest measured fan-out is 8 worker
 _one model call inside the loop. task, context, tools, verifier, and
 ledger set the turns and the bill around it._
 
+model pillars, team pick order by job class. ladder climbs spend and capability per rung. pick by job, every rung measured or labelled pick:
+
+| rung job                    | model pick                                                                         | status in our runs                                                                                                    |
+| --------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| retrieval vectors           | titan embeddings first pick, nova embeddings second pick where aws lists the model | picks, zero measured runs here. measured retrieval used staged files. vector arm runs behind a pinned embedding model |
+| cheap text triage           | amazon nova micro                                                                  | pick, unmeasured here. slot sits under nova lite pre-screen in fleet notes                                            |
+| picture judging             | amazon nova pro                                                                    | measured. composite sheet plus strict pass/fail choices: 1813 tokens in, 46 out, 1.84 seconds, every check passed     |
+| tie-break judging           | amazon nova premier                                                                | pick. runs on disagreement or spot audit only                                                                         |
+| coding, planning, docs text | amazon ergo 1.0                                                                    | measured. 13 jobs, 187 turns, $0.9018 total                                                                           |
+
+embeddings rank text for retrieval and generate zero answers. micro triages bulk text cheaply. pro judges pictures. premier breaks ties. amazon ergo 1.0 writes code, tests, plans, docs. self-hosted rental priced out at $63.30 to $72.80 an hour, so fleets run on amazon bedrock api with shards, staged context, output floors, one shared budget, verifier tests at every save.
+
 ## pictures go to nova, text goes to amazon ergo 1.0
 
 amazon ergo 1.0 reads text only. nova pro reads pictures for our pose and layout checks. composite picture sheets plus strict pass/fail choices beat single pictures plus loose choices in our tests. composite arm: 1813 tokens in, 46 tokens out, 1.84 seconds, every check passed. single-picture arm misjudged a known-good pose.
