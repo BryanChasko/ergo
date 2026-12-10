@@ -293,17 +293,17 @@ def split_unsplit(out):
 
 LADDER = [
     ("bedrock", "per token", "2 to 9 cents a job", "measured runs", True),
-    ("kiro cli", "per credit", "$0.24 to $0.48 a task", "published prices", False),
-    ("ec2 · sagemaker ai", "per hour", "$63.296 to $72.795", "published prices", False),
+    ("kiro cli", "per credit", "$0.24 to $0.48 a task", "kiro price list", False),
+    ("ec2 · sagemaker ai", "per hour", "$63.296 to $72.795", "aws price list", False),
     ("owned gpus", "hardware + power", "4+ cards for 626 gb", "memory math", False),
-    ("hyperpod lora", "per training hour", "$524.09 · 32 b200", "published recipe", False),
+    ("hyperpod lora", "per training hour", "$524.09 · 32 b200", "sagemaker docs", False),
 ]
 
 
 def billing_ladder(out):
     img, d = canvas(W6, H6)
-    header(d, "cents per use · dollars per hour", "five setups · two billing worlds")
-    foot(d, "per-use and per-hour share no axis · units labeled", 692)
+    header(d, "cents per use · us dollars per hour", "five setups · two billing worlds")
+    foot(d, "no shared axis · sources: runs, aws and kiro price lists, sagemaker docs", 692)
     rows = [180, 268, 404, 506, 598]
     steps = [0, 36, 90, 126, 162]
     for (setup, unit, price, note, measured), y, step in zip(LADDER, rows, steps, strict=True):

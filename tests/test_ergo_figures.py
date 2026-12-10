@@ -78,6 +78,13 @@ def test_ladder_rungs_match_readme():
         ("hyperpod lora", "per training hour", "$524.09 · 32 b200"),
     ]
     assert [m for _, _, _, _, m in figures.LADDER] == [True, False, False, False, False]
+    assert [n for _, _, _, n, _ in figures.LADDER] == [
+        "measured runs",
+        "kiro price list",
+        "aws price list",
+        "memory math",
+        "sagemaker docs",
+    ]
 
 
 def test_budget_matches_measured_rows():

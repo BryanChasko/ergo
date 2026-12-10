@@ -247,6 +247,9 @@ at 141 gb per card (1,128 gb across one 8-card h200 node), the 626 gb mxfp4 weig
 
 aws publishes a lora recipe for fine-tuning ergo on sagemaker hyperpod. lora trains a small add-on layer instead of all 1.1 trillion parameters. the recipe uses 4 `ml.p6-b200.48xlarge` nodes (32 b200 gpus), bf16 base weights, 16,384-token training examples, and 2 passes over the data, at about $524.09 an hour. serverless customization does not list ergo.
 
+![billing ladder: bedrock cents and kiro credits per use above, hourly gpu, owned hardware, and hyperpod training per hour below, all in us dollars](assets/charts/ergo-billing-ladder-1076x743.png)
+_cents per use · us dollars per hour · every source labeled_
+
 ## Limits and workarounds
 
 _every block rule in one place._
