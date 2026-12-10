@@ -1,5 +1,7 @@
 # ergo blog plan
 
+story told in [readme](../README.md). numbers and plans in this file feed the readme sections.
+
 status: proposed
 date: 2026-12-02
 owner: ergo-lab
@@ -27,7 +29,7 @@ the public post follows `WRITING.md` and `BRAND.md` from the writing workspace. 
 - use at most one code block per section, five lines or fewer, verbatim from source, with a bold figure title and a `Notice:` line. full versions go in an appendix.
 - use one visual per header. the visual concept and caption are todos until the evidence exists.
 - use sentence case on the public surface, full sentences with periods, plain ascii, no emoji, and no em-dashes.
-- name aws services in full on first mention. do not name private projects, account ids, secrets, or private paths. use generic descriptions such as "a python cli", "a typescript documentation site", and "a rust and python web app".
+- name aws services in full on first mention. replace private projects, account ids, secrets, and private paths with generic descriptions in public text. use generic descriptions such as "a python cli", "a typescript documentation site", and "a rust and python web app".
 - end with one concrete next step. no summary paragraph.
 
 ## outline and visual todos

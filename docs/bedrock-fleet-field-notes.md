@@ -13,7 +13,7 @@ no private paths or account ids appear here. raw request and response json behin
 - model ids: `us.amazon.ergo-1.0` or `global.amazon.ergo-1.0`. the base id is not directly callable. always name the inference profile on every call and record the profile and region.
 - input and output: text in and text out only. an image content block is rejected. a negative test with an image block proves the limit from observed error, not from a doc claim.
 - api: `bedrock-runtime` converse with explicit `maxTokens` on every call. the cli invocation uses a named profile and region on every call. no credential is read, written, or placed in the request.
-- parameters: the temperature field is rejected. omit it. do not pass an effort knob; the model reasons on a fixed setting.
+- parameters: the temperature field is rejected. omit it. omit any effort knob; the model reasons on a fixed setting.
 - structured output and tool use: both work. a forced tool use that requires a named tool returns a tool use block with the arguments, instead of free text to parse.
 - streaming, cache counters, and metering: the converse response carries usage, metrics, and stop reason. every attempt logs status, tokens, seconds, and image count or the text equivalent when no images exist.
 
@@ -25,7 +25,7 @@ that leaves five levers, and measured runs hit all five:
 
 1. task shape: keep one bounded task per worker and cap the reasoning the prompt invites.
 2. output budget: set `maxTokens` for the task class, because ergo reasons before it acts. an undersized budget truncates mid-thought and yields no tool call.
-3. context: stage the exact files the run needs and name them in the prompt. do not make the agent discover context with search turns.
+3. context: stage the exact files the run needs and name them in the prompt. give the agent its staged context at turn one, with zero search turns spent on discovery.
 4. parallelism with a budget: fan out independent workers under one token budget. keep one writer per output. run a deterministic audit so every candidate is judged exactly once.
 5. verifier at the tool boundary: the agent writes, a local tool or test runs, and only then does the next turn start. a summary never counts as a pass.
 
@@ -54,7 +54,7 @@ vendor figures for throughput and benchmark scores exist on the model card. we c
 
 ergo reasons before it acts. the evidence is consistent:
 
-- structured or tool-use calls need `maxTokens` at or above 1024. at 256 the run returns capped output with no tool call. do not tune a scorecard prompt downward from 1024 without a run that proves it.
+- structured or tool-use calls need `maxTokens` at or above 1024. at 256 the run returns capped output with no tool call. keep scorecard prompts at `maxTokens` 1024 or above; lower the floor only after a run proves the lower value.
 - long code or report tasks need 16384 or more. at 8192 and 16384 mid-task truncation appears. a retry that feeds the error back and doubles to 32768 finished in 6 turns where 16384 stopped on the cap. the agent harness retries a turn once on `max_tokens`, asks for a short reply, doubles up to 32768, and then marks the task blocked.
 - plain text chat with no tool can run at 1024. every class still states its budget explicitly; never rely on a server default.
 - a truncated stop reason means increase `maxTokens`. it does not mean retry the same request unchanged.
@@ -105,7 +105,7 @@ for image judging, composite views plus a strict pass or fail enum beat a single
 - pin prompts, scorecards, and candidate sets so arms and reruns compare.
 - keep a no context arm, a relevant context arm, and a random context control when retrieval matters.
 - write one result row per attempt, including blocked and failed rows. reconcile tokens and cost before any claim.
-- keep image judging on a vision model. do not route an image block to ergo and treat the error as a finding about ergo quality.
+- keep image judging on a vision model. route image blocks to the vision model only; file an ergo image-block error as a routing error, separate from ergo quality.
 - delete any temporary endpoint or instance in the same run, including on failure. a delete request alone is not proof; poll until the resource is gone.
 
 ## first party judge pick

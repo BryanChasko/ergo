@@ -3,13 +3,13 @@
 ![a model cube waits behind a verifier gate on a workbench, tray empty](assets/ergo/ergo-model-gate-workbench-1076x638.webp)
 
 _the gate first, the bill second. every number below comes from a run
-log, and every source sits in [plans and logs](#amazon-ergo-10-plans-and-logs)._
+log, and every source sits in [plans and logs](#plans-and-logs-behind-every-number-above)._
 
 amazon ergo 1.0 read code, wrote code, ran tests, fixed bugs for us. 13 logged jobs took 187 turns and cost $0.90 in model fees. small jobs finished in 7 to 17 turns for 2 to 9 cents each. big jobs split into small chunks finished in 5 turns each. whole-file jobs stalled for 24 turns and wrote nothing. numbers below come from our run logs. links point at every log.
 
-contents: [what it is](#what-amazon-ergo-10-is) · [three jobs, logged numbers](#three-jobs-logged-numbers) · [what one job costs](#what-one-job-costs-on-amazon-bedrock) · [what a company pays](#what-a-company-pays-per-month) · [kiro cli](#run-amazon-ergo-10-in-kiro-cli) · [bedrock](#run-amazon-ergo-10-on-amazon-bedrock) · [pictures to nova](#pictures-go-to-nova-text-goes-to-amazon-ergo-10) · [rent weights](#rent-a-big-computer-for-amazon-ergo-10-weights) · [train](#train-amazon-ergo-10-budget-math) · [test jobs](#amazon-ergo-10-test-jobs-with-known-right-answers) · [checks](#checks-for-amazon-ergo-10-code) · [plans and logs](#amazon-ergo-10-plans-and-logs) · [the loop closes](#the-loop-closes)
+contents: [one-line fit](#amazon-ergo-10-fits-in-one-line-11-trillion-parameters-text-only) · [three logged jobs](#three-logged-jobs-pennies-spent-stalls-counted-zero-files-from-blocked-runs) · [finished job cents](#finished-coding-job-2-to-9-cents-on-amazon-bedrock) · [company bill](#company-bill-532-a-month-light-1052-heavy-zero-idle-fees) · [kiro cli](#run-amazon-ergo-10-in-kiro-cli) · [bedrock](#run-amazon-ergo-10-on-amazon-bedrock) · [pictures to nova](#pictures-go-to-nova-text-goes-to-amazon-ergo-10) · [rent gpus](#renting-8-h200-gpus-bills-6330-an-hour) · [training math](#training-amazon-ergo-10-524-an-hour-100-buys-11-minutes) · [known-answer batches](#known-answer-batches-10-of-12-tasks-passed-gates) · [checks](#bincheck-guards-amazon-ergo-10-code-offline) · [plans and logs](#plans-and-logs-behind-every-number-above) · [the loop closes](#the-loop-closes)
 
-## what amazon ergo 1.0 is
+## amazon ergo 1.0 fits in one line: 1.1 trillion parameters, text only
 
 amazon ergo 1.0 is a big computer brain for coding. amazon released amazon ergo 1.0 on december 1, 2026. amazon ergo 1.0 reads text. amazon ergo 1.0 writes text, code, and tool calls. amazon ergo 1.0 thinks hard on every job. thinking time counts toward the bill.
 
@@ -37,7 +37,7 @@ _the reading room above is the advertised maximum. how much of it helps
 on a logged job is still unmeasured: four sizes, three evidence positions,
 zero plotted points._
 
-## three jobs, logged numbers
+## three logged jobs: pennies spent, stalls counted, zero files from blocked runs
 
 amazon ergo 1.0 finished small code jobs for pennies. one small docs job took 4 to 5 turns out of the box, cost $0.0076 to $0.0103, passed every check. tailored prompts took 6 to 7 turns, cost $0.0083 to $0.0095, passed every check. six runs, six passes.
 
@@ -47,7 +47,7 @@ amazon ergo 1.0 ran 13 coding jobs in fleets. 7 jobs finished. 6 jobs stalled. f
 
 full logs: [bedrock fleet field notes](docs/bedrock-fleet-field-notes.md), [status](STATUS.md).
 
-## what one job costs on amazon bedrock
+## finished coding job: 2 to 9 cents on amazon bedrock
 
 amazon bedrock runs amazon ergo 1.0 for us. amazon bedrock charges per million tokens. thinking tokens count as output tokens. output costs triple input. plan for thinking time in every bill.
 
@@ -77,7 +77,7 @@ output budgets that worked for amazon ergo 1.0:
 - long code jobs: set `maxTokens` at 16384 to 32768. 8192 cut jobs mid-thought. doubling from 16384 to 32768 finished a stalled job in 6 turns.
 - plain chat, zero tools: `maxTokens` 1024 carried fine.
 
-## what a company pays per month
+## company bill: $5.32 a month light, $1,052 heavy, zero idle fees
 
 amazon ergo 1.0 on amazon bedrock bills per use. idle time bills zero dollars. companies pay for thinking tokens plus reading tokens. table below projects monthly bills from token rates above. assumptions: 22 workdays per month, repeated file reading per turn, thinking counted as output.
 
@@ -171,7 +171,7 @@ december 17 ember workshop stays meta-only for public judging. amazon ergo 1.0 s
 | specs and art copy | amazon ergo 1.0 copy review                                  |
 | listing review     | amazon ergo 1.0 code and test review                         |
 
-## rent a big computer for amazon ergo 1.0 weights
+## renting 8 h200 gpus bills $63.30 an hour
 
 amazon published amazon ergo 1.0 weights for download. download sizes tower over typical disks. renting time on huge gpu computers bills dollars by the hour. teams pay hourly rent plus storage plus data transfer. delete endpoints and terminate instances inside the same run that starts rental. idle rented endpoints bill every hour.
 
@@ -204,7 +204,7 @@ gpu fit candidates from weight sizes:
 | mxfp8 serving             | `p6-b200.48xlarge`, 8x blackwell, 1,432 gb |
 | bf16 serving              | p6e-gb200 ultraserver or multi-node layout |
 
-## train amazon ergo 1.0, budget math
+## training amazon ergo 1.0: $524 an hour, $100 buys 11 minutes
 
 amazon sagemaker ai fine-tuning supports amazon ergo 1.0. amazon ships an official sft lora recipe. recipe topology: 4 nodes, 32 b200 gpus, bf16 base weights, 16,384-token sequences, 2 epochs. rent runs about $524.09 per hour. $100 buys about 11 minutes. 11 minutes covers startup plus a fraction of one epoch.
 
@@ -223,7 +223,7 @@ cheaper gains come first for most teams:
 
 serverless fine-tuning for amazon ergo 1.0 carries zero confirmation today. serverless sequence table omits amazon ergo 1.0. treat token-priced serverless training as unproven until aws confirms support in console or api.
 
-## amazon ergo 1.0 test jobs with known right answers
+## known-answer batches: 10 of 12 tasks passed gates
 
 test jobs with known right answers check amazon ergo 1.0 end to end. chain: build folder of files, hand right files to amazon ergo 1.0, hash context, build prompt, run amazon ergo 1.0, parse answer, apply patch, run verifier tests, write result row, build report. test-job results prove the chain runs. fleet logs above prove job quality and cost.
 
@@ -256,7 +256,7 @@ _the qualification chain above, as five steps in order: cards, logs,
 frozen manifest, paired rows, teardown receipt. no step is skipped
 after the freeze._
 
-## checks for amazon ergo 1.0 code
+## bin/check guards amazon ergo 1.0 code offline
 
 local checks guard amazon ergo 1.0 code offline. zero aws calls live in [`bin/check`](bin/check).
 
@@ -267,7 +267,7 @@ bin/install-hooks
 
 `bin/check` runs ruff formatting, ruff lint, pytest, shellcheck, shfmt. `bin/install-hooks` installs tracked pre-push hook into repo git directory. installer skips global `core.hooksPath`. hosted ci stays absent. pre-push hooks guard every push.
 
-## amazon ergo 1.0 plans and logs
+## plans and logs behind every number above
 
 plans and logs below track amazon ergo 1.0 measured runs, costs, studies.
 

@@ -1,5 +1,7 @@
 # amazon ergo roadmap
 
+story told in [readme](../README.md). numbers and plans in this file feed the readme sections.
+
 status: proposed
 date: 2026-12-02
 owner: ergo-lab
@@ -18,7 +20,7 @@ there is one hosted baseline and two open-weight hosting candidates:
 
 bedrock custom model import is not viable for the 626 gb mxfp4 artifact under the current 200 gb text-model limit. open weights are the priority; self-hosting is one option, not the goal.
 
-the durable assets are fixtures, context artifacts, verifiers, traces, serving recipes, and cost rows. they do not depend on a second model.
+the durable assets are fixtures, context artifacts, verifiers, traces, serving recipes, and cost rows. they depend only on assets held in this repository.
 
 ## source facts
 
@@ -73,7 +75,7 @@ prove the pipeline on fixture tasks before using working repositories.
 - split development and held-out tasks by pull request and time. never tune on the held-out set.
 - record endpoint, precision, context hash, sampling, tool calls, latency, tokens, cost, and verifier output.
 - keep a no-context arm, a relevant-context arm, and a length-matched random-context control.
-- report exact counts and paired task outcomes. small pilots do not support broad significance claims.
+- report exact counts and paired task outcomes. small pilots support exact counts and paired outcomes only.
 
 the controlled evaluation is specified in [rag-eval-plan.md](rag-eval-plan.md).
 
@@ -86,7 +88,7 @@ bedrock is the first serving path because it needs no gpu host.
 - preflight with `--profile jitsi-video-hosting --region us-west-2`.
 - keep `--dry-run` as the default. live calls require `--execute` and a budget cap.
 - retry only throttling, model timeout, service unavailable, and internal server errors.
-- stop on credential or access failures. do not silently switch models.
+- stop on credential or access failures. keep the configured model and report the failure.
 
 exit gate: the fixture suite produces result rows and a report on bedrock, with no protected-file changes and no live calls in `bin/check`.
 
@@ -109,7 +111,7 @@ for either path:
 1. use `Amazon-FMR/Ergo` mxfp4.
 2. run the same fixtures with the same context hashes as bedrock.
 3. record hosting option, startup seconds, instance type, gpu count, precision, memory headroom, throughput, concurrency, hourly cost, and verifier output.
-4. delete the sagemaker endpoint and endpoint configuration, or terminate the ec2 instance, in the same run, including on failure. a live endpoint bills while `InService` even when idle. do not leave one running between evaluation runs.
+4. delete the sagemaker endpoint and endpoint configuration, or terminate the ec2 instance, in the same run, including on failure. a live endpoint bills while `InService` even when idle. end every run by deleting the endpoint or terminating the instance.
 
 for recurring sporadic runs, preflight asynchronous inference with scale-to-zero. serverless inference is not a candidate: it has a 6 gb memory limit and no gpu support. sources: [asynchronous inference](https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html) and [serverless inference](https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html).
 
@@ -256,7 +258,7 @@ current position: no amazon ergo weights have been downloaded or served. bedrock
 - build the corpus policy, chunker, lexical retriever, vector retriever, context artifacts, prompt builder, output parser, workspace writer, verifier adapter, result rows, and report.
 - add tiny fixture repositories in this repository. each has a seed that fails, a reference that passes, a verifier, and protected paths.
 - exercise no-context, lexical, and random arms. vector runs when the pinned embedding model is present; otherwise its rows are explicitly blocked.
-- do not call bedrock or ec2 in this phase.
+- run this phase offline on local fixtures only.
 
 exit gate: `bin/check` exits 0, every fixture seed fails and every reference passes, two corpus builds have identical hashes, exclusion tests pass, malformed model output fails closed, and no live calls occur.
 
@@ -281,7 +283,7 @@ exit gate: one open-weight hosting path completes the fixture contract or is exp
 
 ### phase 4: logged-task controlled evaluation
 
-- add logged tasks with pinned snapshots and verifiers. do not depend on another project's harness.
+- add logged tasks with pinned snapshots and verifiers. depend only on this repo's harness.
 - run no-context, lexical, vector, and random arms on bedrock and the selected open-weight endpoint.
 - use three repetitions after the fixture and smoke gates pass.
 - write one result row per attempt, including blocked and failed rows.
@@ -293,7 +295,7 @@ exit gate: every planned row is present or explicitly blocked, context hashes ma
 - run the ergo agent loop in this repository with narrow skills and targeted tests.
 - keep edits inside a task worktree and require the task verifier before acceptance.
 - add an agentcore runtime deployment only after the local path is stable.
-- do not add provider hooks or context hooks to another project's harness.
+- add provider hooks and context hooks only inside this repo's harness.
 
 exit gate: agentic results reproduce the controlled result within run variance, and any hosted runtime uses the same verifier and trace contract.
 

@@ -1,5 +1,7 @@
 # cost and usage projections
 
+story told in [readme](../README.md). numbers and plans in this file feed the readme sections.
+
 status: proposed
 date: 2026-12-02
 owner: ergo-lab
@@ -120,7 +122,7 @@ the official recipe topology costs `4 * $131.02272 = $524.09` per hour. a 100-do
 | ------------------------- | -------: | ---------: | -----: | -------: | --------: |
 | 4 x `ml.p6-b200.48xlarge` |   524.09 |     262.05 | 524.09 | 2,096.36 | 12,578.18 |
 
-the [serverless sequence-length table](https://docs.aws.amazon.com/sagemaker/latest/dg/customizing-models-sequence-lengths.html) does not list ergo. serverless customization is unverified for ergo. do not assume token-priced serverless training until the console or api confirms it.
+the [serverless sequence-length table](https://docs.aws.amazon.com/sagemaker/latest/dg/customizing-models-sequence-lengths.html) does not list ergo. serverless customization is unverified for ergo. confirm token-priced serverless training in the console or api first; treat serverless training as unverified until that confirmation lands.
 
 sagemaker training jobs bill until completion or stop. use `StopTrainingJob` on timeout or failure and verify no job remains `InProgress`. ec2 training instances are terminated in the same run.
 
