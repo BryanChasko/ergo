@@ -1,5 +1,9 @@
 # status
 
+## 2026-12-09 designed charts
+
+- owner review: deleting the decorative plates left bare charts, and bare charts are not the best work either. the readme visuals are rebuilt as designed graphics drawn in code from the same log rows: a typographic hero (13 jobs, 187 turns, $0.90, 7 of 13 finished), insight-headed charts with direct labels and source footnotes (chunking is the whole game; idle bills $0; renting bills by the hour), and a fleet-split diagram (ergo takes text jobs, nova takes picture jobs, verifier tests pass or fail, humans approve, one shared budget). scripts/readme_charts.py rewritten to the design system; tests cover all five outputs, determinism, sizes, and the stalled-row amber. captions under charts now only point at sources. the ergo-wt-designed worktree was removed and local branch agent/20261209-designed pruned before merge; the remote branch stays for the owner prune lane.
+
 ## 2026-12-09 charts, not decoration
 
 - owner review: the seven workshop art plates in the readme communicated nothing about amazon ergo and their captions were slop. all seven deleted from assets/ergo/ (hero gate, verifier conveyor, loop stations, three paths, context lanes, source register, five steps) with their readme blocks. kept visuals are code-drawn charts of numbers already in this readme: the three study charts (budget bar, empty long-context chart, fine-tuning timeline) with plain factual captions, plus three new charts from the readme's own log rows (scripts/readme_charts.py: turns and cost per job shape, monthly bills, hourly rental and two-hour smokes). every caption now states its source rows. tests cover chart determinism, size, and the stalled-row amber fill. the ergo-wt-charts worktree was removed and local branch agent/20261209-charts pruned before merge; the remote branch stays for the owner prune lane.
