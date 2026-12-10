@@ -1,5 +1,9 @@
 # status
 
+## 2026-12-10 staging page for unready figures
+
+- goodbye strip and weight trays move out of the readme into docs/readme-edit-in-progress.md: the strip grid runs small with a glitch-reading wave mark, the trays carry noisy rim rails. the staging page mirrors both sections with working-on lists; a figure returns in the same pr that rewires it. main readme holds 8 public figures, zero requests.
+
 ## 2026-12-10 review follow-ups closed
 
 - jobs test reads the ledger now: per-row turns, cost, and finished flag match runs/ledger/tasks.jsonl by run and task, no hardcoded totals. dead chalk chart module and its tests deleted (outputs unreferenced since the restage). rental chart gains its fragment caption.

@@ -109,9 +109,6 @@ a finished `goodbye` job, from `runs/ergo-agent-20261204-r5/goodbye/`:
 
 total: 9 turns, 10 tool calls, $0.022 in model fees.
 
-![goodbye job as a strip of 9 frames, one per turn, each with the tool name and a one-word result](assets/charts/ergo-goodbye-strip-1076x743.png)
-_9 turns · 10 tool calls · $0.022 on bedrock_
-
 ### docs and pipeline jobs, and a context test that found no gain
 
 - **docs.** audit and rewrite a repo readme, then write an agent guide for it, with writes limited to named files. 6 runs and 14 tasks logged $2.0389 in model calls.
@@ -215,9 +212,6 @@ the full weights must fit in gpu memory with room left for the kv cache (working
 | bf16, 2,220 gb  | does not fit, 1,092 gb short                | does not fit, 788 gb short                      |
 
 bf16 needs a p6e-gb200 ultraserver or a multi-node layout. these fits are memory math, not tested serving setups, and the model card names no minimum gpu setup. serving programs documented on the card: `vllm serve "Amazon-FMR/Ergo"` and `python3 -m sglang.launch_server --model-path "Amazon-FMR/Ergo"`.
-
-![three weight blocks set into two gpu trays, showing which fit and the headroom left in each](assets/charts/ergo-weight-trays-1076x743.png)
-_626 / 1170 / 2220 gb · trays 1128 / 1432 gb · math, not serving_
 
 on-demand prices in us-west-2 for the mxfp4 node:
 
