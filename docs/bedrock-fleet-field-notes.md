@@ -6,7 +6,7 @@ owner: ergo-lab
 
 measured behavior of amazon ergo on amazon bedrock for fleet work. a reader with no local checkout history can follow this file alone. story told in [readme](../README.md). this file carries the metered rows behind the readme.
 
-no private paths or account ids appear here. raw request and response json behind every number below sits in team run folders cited by date in [status](../STATUS.md).
+no private paths or account ids appear here. the call and task rows behind every number below are committed under `runs/` and rolled up in `runs/ledger/` ([run logs](run-logs.md)).
 
 ## what bedrock serves
 
