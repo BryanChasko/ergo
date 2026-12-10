@@ -19,7 +19,7 @@ or the blocked report (see "blocked report" below) is written
 7. review: a reviewer other than the writer reads the diff and runs the check. a failed review gets one correction
    pass
 8. land it: once the review passes and the checks are green, merge the pull request, delete the branch and pull the
-   default branch. when this repo's README or AGENTS.md requires a human approval first, do not merge until that
+   default branch. when this repo's README or AGENTS.md requires a human approval first, merge only after that
    approval is given: request it in the pull request and record the open approval in `STATUS.md`. a merge is undone
    with a revert pull request, never with a force push
 9. update `STATUS.md` (create it if missing): what landed, what is live, what is owed

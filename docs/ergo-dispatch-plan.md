@@ -1,5 +1,7 @@
 # ergo dispatch plan
 
+story told in [readme](../README.md). numbers and plans in this file feed the readme sections.
+
 status: proposed
 date: 2026-12-02
 owner: ergo-lab
@@ -58,7 +60,7 @@ next_action:
 | writing              | copy and art director               | parallel after evidence freeze            | text and visual todos are independent                 |
 | review               | fact, style, and `core/review-diff` | parallel where inputs are frozen          | independent checks                                    |
 
-background only idempotent offline work: qualification, tests, figure generation, and transcription. each job writes a log and a pid under `runs/<run-id>/logs/`. poll with `kill -0 <pid>` and read the log. do not run two writers against one file.
+background only idempotent offline work: qualification, tests, figure generation, and transcription. each job writes a log and a pid under `runs/<run-id>/logs/`. poll with `kill -0 <pid>` and read the log. assign exactly one writer to each file.
 
 the paid run is not a fleet. it is one supervised process with the budget guard, append-only rows, and checkpoints. if it runs in the background, the same single-process and pid rules apply. a second paid process is never started to speed it up.
 
@@ -121,7 +123,7 @@ the build lead merges the three shards into `evals/study/tasks.jsonl`. a shard t
 
 ## live run ownership
 
-the build lead is the only writer to `results.jsonl` and `ledger.json`. this keeps the budget guard and arm order deterministic. parallel subagents do not write live results. the metrics agent reads both files and writes only `metrics.json`.
+the build lead is the only writer to `results.jsonl` and `ledger.json`. this keeps the budget guard and arm order deterministic. parallel subagents read live results and leave writes to the build lead. the metrics agent reads both files and writes only `metrics.json`.
 
 checkpoints are append-only. a failed driver resumes from the last complete row. a failed task records a row and continues. a credential or access failure stops the run.
 
@@ -173,15 +175,15 @@ the draft must pass these checks before review:
 
 ## gates
 
-| gate                  | condition                                               | failure action                  |
-| --------------------- | ------------------------------------------------------- | ------------------------------- |
-| g0 task qualification | all 12 tasks fail at base and pass at reference twice   | stop the paid study             |
-| g1 freeze             | manifest, prompts, configs, and budget hashes recorded  | do not start live calls         |
-| g2 live run           | every planned row present or blocked, ledger reconciles | resume from checkpoint or stop  |
-| g3 analysis           | metrics, figures, and evidence agree                    | rebuild from raw rows           |
-| g4 draft              | voice, code, and fact checks pass                       | one correction pass, then block |
-| g5 final review       | `core/review-diff` returns pass                         | one correction pass, then block |
-| g6 publish            | preview renders on the target surface                   | hold publication                |
+| gate                  | condition                                               | failure action                                 |
+| --------------------- | ------------------------------------------------------- | ---------------------------------------------- |
+| g0 task qualification | all 12 tasks fail at base and pass at reference twice   | stop the paid study                            |
+| g1 freeze             | manifest, prompts, configs, and budget hashes recorded  | hold live calls until every freeze hash passes |
+| g2 live run           | every planned row present or blocked, ledger reconciles | resume from checkpoint or stop                 |
+| g3 analysis           | metrics, figures, and evidence agree                    | rebuild from raw rows                          |
+| g4 draft              | voice, code, and fact checks pass                       | one correction pass, then block                |
+| g5 final review       | `core/review-diff` returns pass                         | one correction pass, then block                |
+| g6 publish            | preview renders on the target surface                   | hold publication                               |
 
 ## stop conditions
 
