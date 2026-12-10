@@ -123,7 +123,7 @@ ergo reads and writes text. everything else goes to a different amazon model on 
 | ------------------------------------------- | -------------------------- | -------------------------------------------------------- | ------------------------- | ---------- | ------------------------------------------------------------------------------------------------- |
 | judge pictures (default)                    | nova pro                   | `us.amazon.nova-pro-v1:0`                                | text, image, video        | text       | yes: default pose judge ([field notes](docs/bedrock-fleet-field-notes.md#first-party-judge-pick)) |
 | pre-screen pictures in bulk                 | nova lite, nova 2 lite     | `us.amazon.nova-lite-v1:0`, `us.amazon.nova-2-lite-v1:0` | text, image, video        | text       | named in the field notes; filters only, never clears a sign                                       |
-| cheap text triage                           | nova micro                 | `amazon.nova-micro-v1:0`                                 | text only                 | text       | no logged run in this repo yet                                                                    |
+| cheap text triage                           | nova micro                 | see model card                                           | text only                 | text       | no logged run in this repo yet                                                                    |
 | embeddings for retrieval text               | titan text embeddings v2   | `amazon.titan-embed-text-v2:0`                           | text                      | vector     | no logged run in this repo yet                                                                    |
 | embeddings across text, image, audio, video | nova multimodal embeddings | see the model card                                       | text, image, audio, video | vector     | not used                                                                                          |
 
@@ -239,19 +239,19 @@ checked 2026-12-05 against the aws [models at a glance](https://docs.aws.amazon.
 
 **active**
 
-| model                          | model id                                        | does                                                       | launched   | end-of-life                                      |
-| ------------------------------ | ----------------------------------------------- | ---------------------------------------------------------- | ---------- | ------------------------------------------------ |
-| ergo-1.0                       | `amazon.ergo-1.0`; profiles `us.` and `global.` | text to text, agentic coding                               | 2026-12-01 | none announced; at least 45 days notice promised |
-| nova pro                       | `amazon.nova-pro-v1:0`                          | text, image, video to text; 300k context                   | 2024-12-05 | none announced; floor 2025-12-05 passed          |
-| nova lite                      | `amazon.nova-lite-v1:0`                         | text, image, video to text; 300k context                   | 2024-12-05 | none announced; floor 2025-12-05 passed          |
-| nova micro                     | `amazon.nova-micro-v1:0`                        | text to text; 128k context                                 | 2024-12-05 | none announced; floor 2025-12-05 passed          |
-| nova 2 lite                    | `amazon.nova-2-lite-v1:0` (id not re-checked)   | text, image, video to text; 1m context; optional reasoning | 2025-12-02 | none announced; no sooner than 2026-12-02        |
-| nova multimodal embeddings     | see model card                                  | text, image, audio, video to vector                        | 2025-10-28 | none announced; no sooner than 2026-10-28        |
-| nova 2 sonic                   | see model card                                  | speech to speech                                           | 2025-12-02 | none announced; no sooner than 2026-12-02        |
-| nova 2.5 sonic                 | see model card                                  | speech to speech, tool calling                             | 2026-10-05 | none announced; no sooner than 2027-10-05        |
-| titan text embeddings v2       | `amazon.titan-embed-text-v2:0`                  | text to vector; 8k context                                 | 2024-04-30 | none announced; floor 2025-04-30 passed          |
-| titan embeddings g1 text       | `amazon.titan-embed-text-v1`                    | text to vector; 8k context                                 | 2023-09-28 | none announced; floor 2024-09-28 passed          |
-| titan multimodal embeddings g1 | `amazon.titan-embed-image-v1`                   | text, image to vector                                      | 2023-11-29 | none announced; floor 2024-11-29 passed          |
+| model                          | model id                                                   | does                                                       | launched   | end-of-life                                      |
+| ------------------------------ | ---------------------------------------------------------- | ---------------------------------------------------------- | ---------- | ------------------------------------------------ |
+| ergo-1.0                       | profiles `us.amazon.ergo-1.0` and `global.amazon.ergo-1.0` | text to text, agentic coding                               | 2026-12-01 | none announced; at least 45 days notice promised |
+| nova pro                       | `amazon.nova-pro-v1:0`                                     | text, image, video to text; 300k context                   | 2024-12-05 | none announced; floor 2025-12-05 passed          |
+| nova lite                      | see model card                                             | text, image, video to text; 300k context                   | 2024-12-05 | none announced; floor 2025-12-05 passed          |
+| nova micro                     | see model card                                             | text to text; 128k context                                 | 2024-12-05 | none announced; floor 2025-12-05 passed          |
+| nova 2 lite                    | see model card                                             | text, image, video to text; 1m context; optional reasoning | 2025-12-02 | none announced; no sooner than 2026-12-02        |
+| nova multimodal embeddings     | see model card                                             | text, image, audio, video to vector                        | 2025-10-28 | none announced; no sooner than 2026-10-28        |
+| nova 2 sonic                   | see model card                                             | speech to speech                                           | 2025-12-02 | none announced; no sooner than 2026-12-02        |
+| nova 2.5 sonic                 | see model card                                             | speech to speech, tool calling                             | 2026-10-05 | none announced; no sooner than 2027-10-05        |
+| titan text embeddings v2       | `amazon.titan-embed-text-v2:0`                             | text to vector; 8k context                                 | 2024-04-30 | none announced; floor 2025-04-30 passed          |
+| titan embeddings g1 text       | `amazon.titan-embed-text-v1`                               | text to vector; 8k context                                 | 2023-09-28 | none announced; floor 2024-09-28 passed          |
+| titan multimodal embeddings g1 | `amazon.titan-embed-image-v1`                              | text, image to vector                                      | 2023-11-29 | none announced; floor 2024-11-29 passed          |
 
 the index also lists "titan embeddings g1 - text v2". its card returned no readable lifecycle text, so its dates are unverified.
 
@@ -266,7 +266,7 @@ the index also lists "titan embeddings g1 - text v2". its card returned no reada
 
 lifecycle state differs by region. nova canvas and nova reel still have cards in the index, so they may remain active outside the listed regions. call `ListFoundationModels` in your region and read `modelLifecycle`.
 
-**retiring soon:** no amazon model is in the legacy state with a scheduled date. models from other providers are, for example claude 3.5 sonnet on 2026-11-13 and claude opus 4.1 on 2027-01-08; see the legacy page for the full list.
+**retiring soon:** no amazon model is in the legacy state with a scheduled date. models from other providers are, for example claude opus 4.1 on 2027-01-08, llama 4 maverick and scout on 2027-03-30, and claude sonnet 4.5 on 2027-04-08; see the legacy page for the full list.
 
 **not confirmed either way.** nova premier (named as a tie-break judge in our [field notes](docs/bedrock-fleet-field-notes.md#first-party-judge-pick)), titan text express, titan text lite, titan text premier, and titan image generator do not appear in the current index or on the legacy page. we do not know if they were retired, renamed, or removed from the listing. treat nova premier in our notes as unavailable until a model card says otherwise.
 
