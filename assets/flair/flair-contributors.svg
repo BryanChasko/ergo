@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1076 48" fill="none" role="img" aria-hidden="true">
+<style>
+.h{stroke:#949eaa;stroke-width:1.5}
+.t{stroke:#949eaa;stroke-width:2;stroke-linecap:round}
+.g{stroke:#e9e6dc;stroke-width:2;fill:none;stroke-linejoin:round}
+.c{stroke:#ff9900;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-color-scheme:light){.h{stroke:#3a4656}.t{stroke:#3a4656}.g{stroke:#171d25}.c{stroke:#b25e00}}
+</style>
+<line class="h" x1="8" y1="38" x2="1068" y2="38"/>
+<path class="t" d="M452,24 V34 M468,24 V34 M484,24 V34 M500,24 V34 M516,24 V34"/>
+<path class="g" d="M540,34 V17 Q540,9 548,9 H564 Q572,9 572,17 V34"/>
+<polyline class="c" points="548,21 555,28 566,14"/>
+</svg>

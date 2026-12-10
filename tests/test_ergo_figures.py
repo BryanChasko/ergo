@@ -4,6 +4,7 @@ import hashlib
 import importlib.util
 import json
 import pathlib
+import xml.dom.minidom
 
 import pytest
 from PIL import Image
@@ -172,3 +173,24 @@ def test_jobs_match_ledger_rows():
         assert row["turns"] == turns, name
         assert round(row["estimated_cost_usd"], 4) == cost, name
         assert row["finished"] == done, name
+
+
+FLAIRS = [
+    "flair-start.svg",
+    "flair-model.svg",
+    "flair-jobs.svg",
+    "flair-billing.svg",
+    "flair-limits.svg",
+    "flair-contributors.svg",
+    "flair-reference.svg",
+]
+
+
+def test_flairs_parse_and_embedded():
+    readme = (ROOT / "README.md").read_text()
+    for stem in FLAIRS:
+        path = ROOT / "assets" / "flair" / stem
+        assert path.is_file(), stem
+        doc = xml.dom.minidom.parse(str(path))
+        assert doc.documentElement.getAttribute("viewBox") == "0 0 1076 48", stem
+        assert f"assets/flair/{stem}" in readme, stem

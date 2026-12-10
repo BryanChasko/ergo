@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1076 48" fill="none" role="img" aria-hidden="true">
+<style>
+.h{stroke:#949eaa;stroke-width:1.5;fill:none;stroke-linejoin:round}
+.k{stroke:#ff9900;stroke-width:2;fill:none;stroke-linecap:round}
+@media (prefers-color-scheme:light){.h{stroke:#3a4656}.k{stroke:#b25e00}}
+</style>
+<path class="h" d="M8,26 H514 V12 H562 V26 H1068"/>
+<circle class="k" cx="538" cy="26" r="8"/>
+<line class="k" x1="532.5" y1="31.5" x2="543.5" y2="20.5"/>
+</svg>

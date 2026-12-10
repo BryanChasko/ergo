@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1076 48" fill="none" role="img" aria-label="start divider">
+<style>
+.hair{stroke:#3a4656;stroke-width:1}
+.mpath{stroke:#949eaa;stroke-width:2;fill:none}
+@media (prefers-color-scheme:light){.hair{stroke:#3a4656}.mpath{stroke:#171d25}}
+</style>
+<line class="hair" x1="0" y1="24" x2="1076" y2="24"/>
+<path class="mpath" d="M448 24 H628"/>
+<circle cx="478" cy="24" r="5" fill="#e9e6dc"/>
+<circle cx="538" cy="24" r="5" fill="#ff9900"/>
+<circle cx="598" cy="24" r="5" fill="#e9e6dc"/>
+<circle cx="478" cy="24" r="9" stroke="#66707e" stroke-width="1"/>
+<circle cx="598" cy="24" r="9" stroke="#66707e" stroke-width="1"/>
+</svg>
