@@ -487,8 +487,8 @@ def weight_trays(out):
 RENTAL_ROWS = [
     ("sagemaker endpoint · per hour", 72.795, "$72.795"),
     ("ec2 p5e.48xlarge · per hour", 63.296, "$63.296"),
-    ("two-hour smoke · sagemaker", 145.59, "$145.59"),
-    ("two-hour smoke · ec2", 126.59, "$126.59"),
+    ("2-hour smoke · sagemaker", 145.59, "$145.59"),
+    ("2-hour smoke · ec2", 126.59, "$126.59"),
 ]
 
 
@@ -497,11 +497,11 @@ def rental_hourly(out):
     img, d = canvas(1200, 700)
     header(
         d,
-        "rent bills hourly · idle included",
+        "aws bills hourly · idle included",
         "self-hosted path · us-west-2 on-demand",
         x0=rx0,
     )
-    foot(d, "price lists · zero self-hosted runs on record", 644, x0=rx0)
+    foot(d, "aws price list · zero self-hosted runs on record", 644, x0=rx0)
     top, rowh, vmax = 210, 104, 145.59
     for i, (name, val, label) in enumerate(RENTAL_ROWS):
         cy = top + i * rowh
