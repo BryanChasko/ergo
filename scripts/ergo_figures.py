@@ -9,6 +9,8 @@ under runs/ledger/ and the README fit table; nothing is invented.
   python3 scripts/ergo_figures.py [OUT_DIR]
 
 Outputs (1076x743 unless noted):
+  ergo-split-1076x496.png        3 shards at 5 turns vs whole readme at 24
+  ergo-billing-ladder-1076x743.png cents per use to dollars per hour
   ergo-moe-1076x743.png          one token, router, 8 of 256 lit + 1 shared
   ergo-agent-loop-1076x743.png   harness and model, three passes, turn counter
   ergo-goodbye-strip-1076x743.png
@@ -36,6 +38,7 @@ FAINT = (102, 112, 126)
 AMBER = (255, 153, 0)
 
 W6, H6 = 1076, 743
+W_HERO, H_HERO = 1076, 496
 X0, X1 = 64, 1012
 
 DEJAVU = pathlib.Path("/usr/share/fonts/truetype/dejavu")
@@ -258,6 +261,70 @@ JOBS = [
 ]
 
 
+SPLIT = {"shards": 3, "lines_each": 220, "turns_each": 5, "whole_turns": 24, "whole_words": 0}
+
+
+def split_unsplit(out):
+    img, d = canvas(W_HERO, H_HERO)
+    header(d, "split finishes · unsplit stalls", "docs fleet · one logged comparison")
+    foot(d, "hosted on bedrock · field notes · 6 runs", 452)
+    d.line([(538, 160), (538, 424)], fill=PANEL_LINE, width=2)
+    d.text((292, 168), "3 shards · 220 lines each", font=bold(22), fill=BONE, anchor="ma")
+    for i in range(3):
+        x = 70 + i * 148
+        d.rounded_rectangle([x, 210, x + 128, 300], radius=8, fill=BONE)
+        d.text((x + 64, 226), str(i + 1), font=bold(44), fill=GROUND, anchor="ma")
+        d.text((x + 64, 306), "5 turns", font=mreg(18), fill=DIM, anchor="ma")
+    d.rounded_rectangle([150, 352, 434, 400], radius=8, outline=BONE, width=3)
+    d.text((292, 360), "3 finished files", font=bold(22), fill=BONE, anchor="ma")
+    d.text((784, 168), "1 whole readme", font=bold(22), fill=BONE, anchor="ma")
+    d.rounded_rectangle([640, 210, 928, 300], radius=8, fill=DARK_BLOCK, outline=AMBER, width=3)
+    d.text((784, 240), "readme", font=mbold(24), fill=DIM, anchor="ma")
+    path_arrow(
+        d, [(928, 255), (962, 255), (962, 330), (648, 330), (648, 300)], color=AMBER, width=5
+    )
+    d.text((784, 340), "24 turns", font=mbold(30), fill=AMBER, anchor="ma")
+    d.rounded_rectangle([700, 382, 868, 414], radius=6, outline=PANEL_LINE, width=2)
+    d.text((784, 386), "0 words out", font=reg(17), fill=FAINT, anchor="ma")
+    img.save(out)
+    return img
+
+
+LADDER = [
+    ("bedrock", "per token", "2 to 9 cents a job", "measured runs", True),
+    ("kiro cli", "per credit", "$0.24 to $0.48 a task", "published prices", False),
+    ("ec2 · sagemaker ai", "per hour", "$63.296 to $72.795", "published prices", False),
+    ("owned gpus", "hardware + power", "4+ cards for 626 gb", "memory math", False),
+    ("hyperpod lora", "per training hour", "$524.09 · 32 b200", "published recipe", False),
+]
+
+
+def billing_ladder(out):
+    img, d = canvas(W6, H6)
+    header(d, "cents per use · dollars per hour", "five setups · two billing worlds")
+    foot(d, "per-use and per-hour share no axis · units labeled", 692)
+    rows = [180, 268, 404, 506, 598]
+    steps = [0, 36, 90, 126, 162]
+    for (setup, unit, price, note, measured), y, step in zip(LADDER, rows, steps, strict=True):
+        x = X0 + step
+        color = AMBER if measured else BONE
+        d.rounded_rectangle([x, y, X1, y + 64], radius=8, fill=PANEL, outline=PANEL_LINE, width=2)
+        d.text((x + 16, y + 8), setup, font=bold(22), fill=BONE, anchor="la")
+        d.text((X1 - 16, y + 8), price, font=mbold(21), fill=color, anchor="ra")
+        d.text((x + 16, y + 38), f"{unit} · {note}", font=reg(17), fill=DIM, anchor="la")
+    d.line([(X0, 368), (X1, 368)], fill=PANEL_LINE, width=2)
+    d.text((X1, 342), "per use above · per hour below", font=reg(17), fill=FAINT, anchor="ra")
+    d.text(
+        (X0 + 90, 474),
+        "weights 626 gb to 2.22 tb",
+        font=mreg(16),
+        fill=FAINT,
+        anchor="la",
+    )
+    img.save(out)
+    return img
+
+
 def jobs(out):
     img, d = canvas(W6, H6)
     header(d, "13 jobs · 187 turns · $0.90", "finished bone · blocked amber · hosted on bedrock")
@@ -408,6 +475,8 @@ def rental_hourly(out):
 
 
 FIGURES = {
+    "ergo-split-1076x496.png": split_unsplit,
+    "ergo-billing-ladder-1076x743.png": billing_ladder,
     "ergo-moe-1076x743.png": moe,
     "ergo-agent-loop-1076x743.png": agent_loop,
     "ergo-goodbye-strip-1076x743.png": goodbye_strip,

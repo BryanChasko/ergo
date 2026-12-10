@@ -14,6 +14,8 @@ figures = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(figures)
 
 SIZES = {
+    "ergo-split-1076x496.png": (1076, 496),
+    "ergo-billing-ladder-1076x743.png": (1076, 743),
     "ergo-moe-1076x743.png": (1076, 743),
     "ergo-agent-loop-1076x743.png": (1076, 743),
     "ergo-goodbye-strip-1076x743.png": (1076, 743),
@@ -52,6 +54,28 @@ def test_jobs_blocked_bar_is_amber(tmp_path):
         assert blocked == (255, 153, 0)
         finished = img.getpixel((350, 168))
         assert finished == (233, 230, 220)
+
+
+def test_split_matches_logged_comparison():
+    assert figures.SPLIT == {
+        "shards": 3,
+        "lines_each": 220,
+        "turns_each": 5,
+        "whole_turns": 24,
+        "whole_words": 0,
+    }
+
+
+def test_ladder_rungs_match_readme():
+    rows = [(s, u, p) for s, u, p, _, _ in figures.LADDER]
+    assert rows == [
+        ("bedrock", "per token", "2 to 9 cents a job"),
+        ("kiro cli", "per credit", "$0.24 to $0.48 a task"),
+        ("ec2 · sagemaker ai", "per hour", "$63.296 to $72.795"),
+        ("owned gpus", "hardware + power", "4+ cards for 626 gb"),
+        ("hyperpod lora", "per training hour", "$524.09 · 32 b200"),
+    ]
+    assert [m for _, _, _, _, m in figures.LADDER] == [True, False, False, False, False]
 
 
 def test_meters_idle_free_two_read_zero():
