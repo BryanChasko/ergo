@@ -1,6 +1,8 @@
 # amazon ergo 1.0: a trillion-parameter coder on amazon bedrock, cents per job
 
-![13 jobs, 187 turns, $0.90 in model fees; 7 of 13 jobs finished](assets/charts/hero-stats.png)
+![desert workbench at sunset, laptop screen showing $ ergo-ok, open logbook reading 13 jobs and $0.90](assets/ergo/ergo-hero-bench-1076x496.webp)
+
+_our first ergo experiment · hosted on bedrock · $0.90 in token fees_
 
 amazon frontier model research built amazon ergo 1.0 at trillion scale: 1.1 trillion parameters, 55 billion working per word across 256 experts, reading room of 1,048,576 tokens. amazon ergo 1.0 writes features, refactors with tests, fixes bugs, generates tests, reviews code, and reads whole repos, traces, logs, and json as text. nova pro judges pictures. titan embeddings rank retrieval text. amazon ergo 1.0 read code, wrote code, ran tests, fixed bugs for us: 13 logged jobs took 187 turns and cost $0.90 in model fees. small jobs finished in 7 to 17 turns for 2 to 9 cents each. whole-file jobs stalled for 24 turns and wrote nothing, shards finished in 5 turns each. numbers below come from our run logs. links point at every log.
 
@@ -30,7 +32,7 @@ amazon reports 74.2% on deepswe, 31.5% on frontierswe v2, 46.2% on terminal-benc
 
 ![an empty chart: four context sizes by three evidence positions, no marks yet](assets/ergo/ergo-long-context-empty-chart-1076x743.webp)
 
-_no run on record measures pass rate by context size. the rings stay empty until 100k, 250k, 500k, and 1m are each run with evidence at start, middle, and end._
+_no pass-rate runs on record by context size · rings wait for 100k, 250k, 500k, 1m at start, middle, end_
 
 ## three logged jobs: pennies spent, stalls counted, zero files from blocked runs
 
@@ -42,7 +44,7 @@ amazon ergo 1.0 ran 13 coding jobs in fleets. 7 jobs finished. 6 jobs stalled. f
 
 ![turn ranges per job shape: small docs jobs at 4 to 7 turns, finished fleets at 7 to 17, stalled fleets at 14 to 24, one whole readme at 24 with zero words](assets/charts/jobs-turns.png)
 
-_turns and cost per job shape from the paragraphs above. full logs: [bedrock fleet field notes](docs/bedrock-fleet-field-notes.md), [status](STATUS.md)._
+_turns and cost per job shape · full logs in [bedrock fleet field notes](docs/bedrock-fleet-field-notes.md) and [status](STATUS.md)_
 
 ## finished coding job: 2 to 9 cents on amazon bedrock
 
@@ -81,7 +83,7 @@ amazon ergo 1.0 on amazon bedrock bills per use. idle time bills zero dollars. c
 
 ![monthly bill bars: light $5.32, active $42.11, heavy fleet $268.62, stress fleet $1,052.70](assets/charts/monthly-bill.png)
 
-_monthly bills from the table above. projections, not invoices._
+_monthly bills from the table above · projections, not invoices_
 
 global prices run about 9% lower. projections, zero idle fees, zero rented computers. full math: [cost and usage projections](docs/cost-and-usage-projections.md).
 
@@ -194,7 +196,7 @@ amazon published amazon ergo 1.0 weights for download. download sizes tower over
 
 ![hourly rent bars: sagemaker $72.80 and ec2 $63.30 per hour, two-hour smokes $145.59 and $126.59](assets/charts/rental-hourly.png)
 
-_hourly rent and two-hour totals from the table above._
+_hourly rent and two-hour totals from the table above_
 
 rental tables above carry planning math from price lists. two-hour rental smoke, planning math: $145.59 on sagemaker ai, $126.59 on ec2, plus storage, transfer, token fees. model card documents vllm serving with `vllm serve "Amazon-FMR/Ergo"` and sglang serving with `python3 -m sglang.launch_server --model-path "Amazon-FMR/Ergo"`. amazon bedrock results above carry our measured record.
 
@@ -212,7 +214,7 @@ amazon sagemaker ai fine-tuning supports amazon ergo 1.0. amazon ships an offici
 
 ![four cost bars rising past an amber $100 budget line, logarithmic axis](assets/ergo/ergo-finetune-cost-timeline-1076x743.webp)
 
-_recipe rent at $524.09 per hour: 30 minutes $262.05, 1 hour $524.09, 4 hours $2,096.36, 24 hours $12,578.18. the $100 line is crossed at about 11 minutes, before the first bar ends. cost axis logarithmic._
+_official sft lora rent at $524.09 per hour · 30 min $262.05 · 1 hr $524.09 · 4 hr $2,096.36 · 24 hr $12,578.18 · $100 line crossed at about 11 minutes · cost axis logarithmic_
 
 cheaper gains come first for most teams:
 
@@ -263,7 +265,7 @@ plans and logs below track amazon ergo 1.0 measured runs, costs, studies.
 
 ![a horizontal bar split to scale: amber planned segment, reserve segment, outlined unallocated segment](assets/ergo/ergo-budget-bar-plan-1076x743.webp)
 
-_100-dollar study plan from the 100-dollar study doc below: $32.92 planned experiments, $30.00 replication reserve, $37.08 unallocated. a plan, not a measured bill._
+_100-dollar study plan · hosted on bedrock · $32.92 planned · $30.00 reserve · $37.08 unallocated · a plan, not a measured bill_
 
 - [bedrock fleet field notes](docs/bedrock-fleet-field-notes.md): measured amazon ergo 1.0 behavior, token budgets, chunking wins, fleet costs, hybrid nova split.
 - [cost and usage projections](docs/cost-and-usage-projections.md): per-month company bills, rental math, training math, teardown steps.
@@ -281,4 +283,4 @@ opening problem: whole-file jobs stalled 24 turns and wrote nothing. closing sta
 
 chunk the file. stage the lines. let tests call pass.
 
-_every visual in this readme is drawn in code from the tables and log rows beside it (`scripts/readme_charts.py`, plus the three study charts in `assets/ergo/` from the blog-image-pipeline proof set)._
+_hero plate finished to a card edge from the image lane · charts drawn in code by `scripts/readme_charts.py` from the log rows beside them · study charts from the blog-image-pipeline proof set_
