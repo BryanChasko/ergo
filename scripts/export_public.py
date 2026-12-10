@@ -1,4 +1,4 @@
-"""write a one-commit public copy of this repo without private log context.
+"""write a public copy of this repo with no private git history or log context.
 
 usage: python3 scripts/export_public.py <output-dir>
 
@@ -180,7 +180,7 @@ def main() -> int:
     shutil.copy2("runs/README.md", target / "runs/README.md")
     (target / "STATUS.md").write_text(
         "# status\n\n## 2026-12-10 public export\n\n"
-        "- one-commit public copy of the amazon ergo field guide and the call "
+        "- public copy of the amazon ergo field guide with no private git history, plus the call "
         "and task rows behind its measured figures.\n"
         "- task prompts, tool transcripts, worktree paths, and project-specific artifacts "
         "are omitted. run logs are evidence, not the starting point.\n"
