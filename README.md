@@ -9,7 +9,7 @@ call bedrock. measured fleet work cost cents per job. one hour of the cheapest s
 |              | bedrock                                                                                             | self-host                                                                                                                             |
 | ------------ | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | price        | $1.00 in / $3.00 out per 1m tokens (`global.amazon.ergo-1.0`); $1.10 / $3.30 (`us.amazon.ergo-1.0`) | ec2 `p5e.48xlarge` (8x h200, 1,128 gb) $63.296/hr; sagemaker `ml.p5en.48xlarge` $72.795/hr (us-west-2 on-demand)                      |
-| 2-hour smoke | metered tokens only                                                                                 | about $126.59 ec2, $145.59 sagemaker, plus storage and transfer                                                                       |
+| 2-hour smoke | metered tokens only                                                                                 | about $126.59 ec2, $145.59 sagemaker, plus storage, transfer, and bedrock token charges                                               |
 | fine-tune    | none run here; aws documents sagemaker only                                                         | sft lora on 4 `ml.p6-b200.48xlarge` nodes (32 b200), bf16, 16,384 sequence, 2 epochs: about $524.09/hr, so $100 buys about 11 minutes |
 | status       | measured in this repo                                                                               | not tested here; vllm and sglang commands are from the model card                                                                     |
 
@@ -32,12 +32,13 @@ sources: [model card](https://huggingface.co/Amazon-FMR/Ergo), [aws product page
 
 ## what bedrock cost and where it stalled
 
-13 fleet coding jobs: 187 turns, $0.9018. 7 finished at $0.0195 to $0.0925 each. 6 stalled and wrote no file, at $0.038 to $0.1737 each. a stalled job costs more and delivers nothing.
+13 fleet coding jobs: 187 turns, $0.9018. 7 finished at $0.0195 to $0.0925 each. 6 ended blocked and delivered nothing, at $0.038 to $0.1737 each. a stalled job costs more and delivers nothing.
 
-- whole-file jobs stalled: one wrote nothing in 24 turns. the same work split into three 220-line shards finished in 5 turns each.
-- `maxTokens` 256 failed 7 of 8 parallel tool-call workers (output capped, no tool call). 1024 is the floor for tool calls. long code needs 16,384 to 32,768; 8,192 truncated mid-task.
+- an unsharded whole-file audit wrote nothing in 24 turns. the same work split into three 220-line shards finished in 5 turns each.
+- `maxTokens` 256 failed 7 of 8 parallel tool-call workers (output capped, no tool call). 1024 is the floor for tool calls. long code needs 16,384 or more; truncation appeared at 8,192 and at 16,384, and a retry that doubled to 32,768 finished in 6 turns.
 - images go to a separate vision model (`us.amazon.nova-pro-v1:0` is the default judge). ergo does not judge pixels.
 - the temperature field is rejected. omit it.
+- the base model id is not directly callable; use an inference profile. bedrock lists knowledge bases as unsupported, so retrieval stays in this repository.
 
 full tables, run folders, and the fleet rules: [bedrock ergo fleet field notes](docs/bedrock-fleet-field-notes.md).
 
@@ -55,13 +56,13 @@ full tables, run folders, and the fleet rules: [bedrock ergo fleet field notes](
 | mxfp8         | `p6-b200.48xlarge`, 8x blackwell, 1,432 gb   |
 | bf16          | p6e-gb200 ultraserver or a multi-node layout |
 
-these are weight-fit candidates, not validated recipes. the model card gives no minimum gpu configuration.
+the model card documents `vllm serve "Amazon-FMR/Ergo"` and `python3 -m sglang.launch_server --model-path "Amazon-FMR/Ergo"`. neither is tested here, and the card gives no minimum gpu configuration. the candidates above are weight-fit guesses, not validated recipes. the local computer is a control plane, not an ergo host.
 
 - bedrock custom model import is ruled out: 200 gb text limit against 626 gb of mxfp4 weights.
 - bedrock marketplace does not list ergo.
-- first candidate: a sagemaker ai real-time endpoint (large model inference container, vllm). container support for ergo is unverified. fallback: a bounded ec2 node with vllm or sglang.
-- a real-time endpoint bills while `InService`, idle or not. delete the endpoint and endpoint configuration, or terminate the instance, in the same run. serverless inference is out: 6 gb memory limit, no gpu.
-- customization: prompt optimization and retrieval first. serverless customization is unverified because the sequence-length table omits ergo. the [100-dollar study](docs/ergo-experiment-plan.md) keeps gpu training out of scope.
+- first candidate: a sagemaker ai real-time endpoint (large model inference container, vllm). container support for ergo is unverified. fallback: a bounded ec2 node with vllm or sglang if quota, container support, or instance fit blocks the managed path. self-hosting is one option, not the goal: run the same fixtures and record startup, serving metrics, and cost.
+- a real-time endpoint bills while `InService`, idle or not. delete the endpoint and endpoint configuration, or terminate the instance, in the same run. for recurring sporadic runs, preflight asynchronous inference with scale-to-zero. serverless inference is out: 6 gb memory limit, no gpu.
+- customization: prompt optimization and retrieval first, then local recipe and dataset validation. serverless customization is unverified because the sequence-length table omits ergo. the [100-dollar study](docs/ergo-experiment-plan.md) keeps gpu training out of scope.
 
 cost tables and the teardown contract: [roadmap](docs/agent-toolbox-roadmap.md#cost-projections-and-teardown).
 
@@ -74,8 +75,6 @@ cost tables and the teardown contract: [roadmap](docs/agent-toolbox-roadmap.md#c
 - building and checking workshop tooling, fixtures, and replay paths.
 
 amazon reports 74.2% on deepswe, 31.5% on frontierswe v2, and 46.2% on terminal-bench 4.0. treat these as vendor-reported results until the local evaluation in `evals/tasks.json` produces its own rows.
-
-amazon reports 74.2% on deepswe, 31.5% on frontierswe v2, and 46.2% on terminal-bench 4.0. treat these as vendor-reported until `evals/tasks.json` produces local rows.
 
 ## when not to
 
