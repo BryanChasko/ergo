@@ -2,7 +2,8 @@
 
 amazon ergo 1.0 is a text-only coding model that amazon released on december 1, 2026. the trained model files (the weights) are public, so ergo can run in three places: amazon bedrock, aws gpu machines, or local hardware. this page covers what ergo is, what makes agent jobs finish, and what each way of running it costs. measured numbers are bedrock runs from the committed logs in `runs/`; estimates and untested plans are labeled.
 
-> **image request:** hero. ergo as a text-only engine at a workbench: code, logs, and test output flowing in and out, a picture held up and turned away. no numbers in the image.
+![text-only engine: code, logs, and test output flowing in and out, a picture held up and turned away](assets/ergo/ergo-text-engine-1076x496.webp)
+_code in · logs out · tests out · pictures turned away_
 
 ## Meet ergo
 
@@ -93,7 +94,8 @@ _task + tools · tool call · tool output · finish or cap_
 
 **let tests decide.** count a job as done only when the target repo's own tests or checks pass.
 
-> **image request:** `maxTokens` as a cup. reasoning fills it from the bottom; at 256 the cup overflows before any tool call; at 1024 a tool call sits on top.
+![maxtokens as a cup: reasoning overflows at 256 before any tool call, a tool call sits on top at 1024](assets/ergo/ergo-maxtokens-cup-1076x743.webp)
+_256 overflows · 1024 seats the call_
 
 ### worked example: animating a sign
 
