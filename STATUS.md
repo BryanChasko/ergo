@@ -1,5 +1,9 @@
 # status
 
+## 2026-12-10 readme figures
+
+- all 8 image requests are filled: r1 hero and r6 token cup as treated plates in assets/ergo/, r2/r3/r4/r5/r7/r8 drawn in code by scripts/ergo_figures.py with tests, rental chart restaged into the same slate language. the 7 orphaned bench-era files are deleted. r1 and r7 reworked after #46 changed their requests (two-path hero, five meters with idle-free zeros).
+
 ## 2026-12-10 references archive
 
 - added docs/references/: 39 published sources (8 official, 31 aws builder center posts) captured by three parallel build-part workers, one file each, merged here. docs/references/README.md holds findings across sources and open conflicts.
