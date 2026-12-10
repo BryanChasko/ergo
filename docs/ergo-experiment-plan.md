@@ -1,5 +1,7 @@
 # 100-dollar ergo study
 
+story told in [readme](../README.md). numbers and plans in this file feed the readme sections.
+
 status: proposed
 date: 2026-12-02
 owner: ergo-lab
@@ -19,7 +21,7 @@ the run-once protocol, task sources, artifact schemas, and visualization pipelin
 - run offline checks first. `bin/check` makes no live calls.
 - complete the task qualification gate in [ergo-study-protocol.md](ergo-study-protocol.md) before any paid call.
 - start with 10 representative tasks, measure, then scale.
-- stop on credential or access failures. do not switch models.
+- stop on credential or access failures. keep the pinned model `us.amazon.ergo-1.0` for the run.
 - mark blocked rows instead of dropping them.
 - report every failed and blocked row.
 - keep the open-weight hosting and training plans separate from this bedrock study.
@@ -74,9 +76,9 @@ aws links an official recipe from the [sagemaker model customization page](https
 
 sources: [recipe](https://github.com/aws/sagemaker-hyperpod-recipes/blob/main/hyperpod_recipes/recipes_src/fine-tuning/ergo-0_9_0/verl-sft-ergo-1-dot-0-p6-b200-48xl-16k-tt-lora.yaml), [resolved recipe](https://raw.githubusercontent.com/aws/sagemaker-hyperpod-recipes/main/recipes_collection/recipes/fine-tuning/ergo-0_9_0/verl-sft-ergo-1-dot-0-p6-b200-48xl-16k-tt-lora.yaml), [model config](https://raw.githubusercontent.com/aws/sagemaker-hyperpod-recipes/main/hyperpod_recipes/recipes_src/fine-tuning/hydra_config/verl-0_9_0/model_config/ergo-1-dot-0.yaml), and [launcher](https://raw.githubusercontent.com/aws/sagemaker-hyperpod-recipes/main/launcher_scripts/ergo-0_9_0/run_verl_sft_ergo_1_dot_0_p6_b200_48xl_16k_tt_lora.sh).
 
-the [serverless sequence-length table](https://docs.aws.amazon.com/sagemaker/latest/dg/customizing-models-sequence-lengths.html) does not list ergo. serverless customization is therefore unverified for ergo, even though the product page advertises sagemaker customization. do not assume token-priced serverless training until the console or api confirms it.
+the [serverless sequence-length table](https://docs.aws.amazon.com/sagemaker/latest/dg/customizing-models-sequence-lengths.html) does not list ergo. serverless customization is therefore unverified for ergo, even though the product page advertises sagemaker customization. require console or api confirmation before planning token-priced serverless training.
 
-### customization budget reality
+### customization budget math
 
 the official topology costs `4 * $131.02272 = $524.09` per hour at the us-west-2 training rate. a 100-dollar budget buys about 11.4 minutes, before storage and data transfer. that is not a useful fine-tune and may not cover startup and one complete step.
 
@@ -106,7 +108,7 @@ question: what does one developer task cost out of the box versus tailored?
 
 - run 6 development tasks through both arms, three repetitions per arm.
 - record calls per task, input and output tokens per call, latency, retries, verifier result, and cost per passed task.
-- compare paired per-task outcomes. do not tune on held-out tasks.
+- compare paired per-task outcomes. tune only on development tasks.
 
 output: measured usage distributions and the first out-of-box versus tailored comparison.
 
@@ -149,7 +151,7 @@ question: do the selected context and retry policies generalize?
 - run the selected policy once on 6 held-out tasks with three repetitions.
 - compare against the no-context baseline on the same tasks.
 
-output: a held-out result that separates a real improvement from prompt tuning on the development set.
+output: a held-out result that separates a held-out improvement from prompt tuning on the development set.
 
 ### 6. team policy simulation
 
@@ -180,7 +182,7 @@ output: a recipe and dataset decision record with a measured data profile and a 
 | unallocated contingency                |  $37.08 |
 | hard ceiling                           | $100.00 |
 
-the planned experiments do not need to spend the full budget. the reserve covers reruns and additional held-out tasks. a run stops before a call that would exceed its configured cap.
+the planned experiments cost only part of the full budget. the reserve covers reruns and additional held-out tasks. a run stops before a call that would exceed its configured cap.
 
 ## deliverables
 

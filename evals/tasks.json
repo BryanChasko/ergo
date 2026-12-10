@@ -80,7 +80,7 @@
       "tasks": ["fixture/hello-world"]
     },
     {
-      "acceptance": "bedrock and the selected open-weight endpoint complete the same real-task context arms with matching context hashes, paired outcomes, and reconciled token and cost totals",
+      "acceptance": "bedrock and the selected open-weight endpoint complete the same logged-task context arms with matching context hashes, paired outcomes, and reconciled token and cost totals",
       "id": "ergo-rag-controlled",
       "metrics": [
         "passed",

@@ -1,5 +1,7 @@
 # cost and usage projections
 
+story told in [readme](../README.md). numbers and plans in this file feed the readme sections.
+
 status: proposed
 date: 2026-12-02
 owner: ergo-lab
@@ -83,7 +85,7 @@ one-time costs are task qualification, prompt work, retrieval setup, and content
 
 ## hosting projection
 
-open-weight hosting is separate from bedrock. the managed-first candidate is a sagemaker ai real-time endpoint with lmi and vllm on `ml.p5en.48xlarge`. the fallback is ec2 `p5e.48xlarge` with vllm or sglang.
+open-weight hosting is separate from bedrock. the managed-first candidate is a sagemaker ai live endpoint with lmi and vllm on `ml.p5en.48xlarge`. the fallback is ec2 `p5e.48xlarge` with vllm or sglang.
 
 | path      | instance           | usd/hour | 1 hour | 2 hours | 4 hours |
 | --------- | ------------------ | -------: | -----: | ------: | ------: |
@@ -93,7 +95,7 @@ open-weight hosting is separate from bedrock. the managed-first candidate is a s
 
 rates come from the public [ec2 price map](https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/US%20West%20%28Oregon%29/Linux/index.json) and [sagemaker us-west-2 offer file](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/current/us-west-2/index.json). the sagemaker offer file lists `ml.p5en.48xlarge` hosting and does not list `ml.p5e.48xlarge` hosting or a p6-b200 hosting rate. confirm the account and region rate in the [aws pricing calculator](https://calculator.aws/) before execution.
 
-a real-time endpoint bills while `InService`, even when idle. the smoke deletes the endpoint and endpoint configuration in the same run. no endpoint is left running between evaluation runs.
+a live endpoint bills while `InService`, even when idle. the smoke deletes the endpoint and endpoint configuration in the same run. no endpoint is left running between evaluation runs.
 
 ## training projection
 
@@ -120,7 +122,7 @@ the official recipe topology costs `4 * $131.02272 = $524.09` per hour. a 100-do
 | ------------------------- | -------: | ---------: | -----: | -------: | --------: |
 | 4 x `ml.p6-b200.48xlarge` |   524.09 |     262.05 | 524.09 | 2,096.36 | 12,578.18 |
 
-the [serverless sequence-length table](https://docs.aws.amazon.com/sagemaker/latest/dg/customizing-models-sequence-lengths.html) does not list ergo. serverless customization is unverified for ergo. do not assume token-priced serverless training until the console or api confirms it.
+the [serverless sequence-length table](https://docs.aws.amazon.com/sagemaker/latest/dg/customizing-models-sequence-lengths.html) does not list ergo. serverless customization is unverified for ergo. confirm token-priced serverless training in the console or api first; treat serverless training as unverified until that confirmation lands.
 
 sagemaker training jobs bill until completion or stop. use `StopTrainingJob` on timeout or failure and verify no job remains `InProgress`. ec2 training instances are terminated in the same run.
 
@@ -136,7 +138,7 @@ there is no typical ergo training time yet. the 4-hour and 24-hour rows are bill
 | continued pretraining      | broad weights  | days to weeks, plus data preparation | low confidence for ergo                                      |
 | pretraining from scratch   | everything     | weeks to months on a large cluster   | high confidence that this is out of scope                    |
 
-the 626 gb mxfp4 artifact is an inference format. training would need a supported higher-precision path, gradient memory, optimizer state, activations, and checkpoints. the 55b active parameters reduce compute per token compared with a dense 1.1t model, but all experts still need memory and communication. a single-node or 4-hour full fine-tune is not a realistic assumption.
+the 626 gb mxfp4 artifact is an inference format. training would need a supported higher-precision path, gradient memory, optimizer state, activations, and checkpoints. the 55b active parameters reduce compute per token compared with a dense 1.1t model, but all experts still need memory and communication. a single-node or 4-hour full fine-tune is not a sound assumption.
 
 ## procedure
 

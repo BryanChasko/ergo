@@ -4,7 +4,7 @@ a working record of what we know about amazon ergo 1.0, an open-weight coding mo
 
 amazon released ergo on december 1, 2026. "open-weight" means the trained model files are public. you can call a copy that amazon hosts, or download the files and run ergo on your own gpus, in the cloud or on premises. so far we have run it only on amazon's hosted copy, amazon bedrock. we have not served the downloaded weights yet.
 
-last updated 2026-12-05. dated entries are in [STATUS.md](STATUS.md). raw request and response logs are under `runs/`.
+last updated 2026-12-09. dated entries are in [STATUS.md](STATUS.md). raw request and response logs stay in local `runs/` folders, which are not committed; STATUS.md cites them by date.
 
 ## part 1: what ergo is
 
@@ -33,13 +33,13 @@ amazon reports 74.2% on deepswe, 31.5% on frontierswe v2, and 46.2% on terminal-
 
 ergo handles the text work. pictures and search vectors go to other amazon models on bedrock.
 
-| model                      | model id                                   | what it does                                                                        | how we use it                                                                                                                                                       |
-| -------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| nova pro                   | `us.amazon.nova-pro-v1:0`                  | reads text, images, and video; writes text                                          | planned default judge for rendered pose images, with a strict pass or fail answer. the field notes record composite-image tests; our run logs do not name the model |
-| nova lite, nova 2 lite     | see model cards                            | the same inputs as nova pro, cheaper and less capable                               | planned pre-screen for large image batches; it would never give a final pass. not yet used in a logged run                                                          |
-| nova micro                 | `amazon.nova-micro-v1:0`                   | text in, text out; the fastest and cheapest nova                                    | short text sorting and labeling. not yet used in a logged run                                                                                                       |
-| titan text embeddings v2   | `amazon.titan-embed-text-v2:0`             | turns text into a vector, a list of numbers where similar text gets similar numbers | finding the right files to put in a prompt. not yet used in a logged run                                                                                            |
-| nova multimodal embeddings | `amazon.nova-2-multimodal-embeddings-v1:0` | turns text, images, audio, or video into vectors                                    | not used                                                                                                                                                            |
+| model                      | model id                                   | what it does                                                                        | how we use it                                                                                                                                                                                          |
+| -------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| nova pro                   | `us.amazon.nova-pro-v1:0`                  | reads text, images, and video; writes text                                          | judges rendered pose images with a strict pass or fail answer. in the field notes, a composite view with a strict answer passed where a single view with a loose answer misjudged a known good pose    |
+| nova lite, nova 2 lite     | see model cards                            | the same inputs as nova pro, cheaper and less capable                               | planned pre-screen for large image batches; it would never give a final pass. not yet used in a logged run                                                                                             |
+| nova micro                 | `us.amazon.nova-micro-v1:0`                | text in, text out; the fastest and cheapest nova                                    | short text sorting. on 2026-12-09 it labeled a readme-typo ticket as docs: 25 tokens in, 2 out, 1.4 seconds. the base id `amazon.nova-micro-v1:0` was rejected for on-demand calls; use the us profile |
+| titan text embeddings v2   | `amazon.titan-embed-text-v2:0`             | turns text into a vector, a list of numbers where similar text gets similar numbers | finding the right files to put in a prompt. on 2026-12-09 it returned a 1024-number vector for one sentence in 1.9 seconds                                                                             |
+| nova multimodal embeddings | `amazon.nova-2-multimodal-embeddings-v1:0` | turns text, images, audio, or video into vectors                                    | not used                                                                                                                                                                                               |
 
 none of these models draws or edits pictures. every amazon model on bedrock, with retirement dates, is in [footnote 1](#footnote-1-amazon-models-on-bedrock-and-their-retirement-dates).
 
@@ -63,9 +63,9 @@ everything in this part comes from our run logs. we ran all of it on amazon bedr
 
 ### the work we gave it
 
-- **sign animation jobs.** in our asl sign animation repo, ergo ran as an agent in an isolated copy of the repo. it chose keyframe timing from reference recordings, fitted the hand path, ran the repo's tests and pose gate, and exported the animation clip. for one finished `goodbye` job, the harness recorded the tests and the pose gate passing. logs: `runs/ergo-agent-20261204-*/`.
-- **docs jobs.** ergo audited and rewrote the readme of a public repo, then wrote an agent guide. 11 runs cost $1.3567. logs: `runs/ergo-docs-20261204-*/`.
-- **a three-stage pipeline.** parallel agents wrote scoring heuristics, a context builder, and a joint-range checking script, then generated pose candidates for one sign. logs: `runs/workflow-20261204-w1/`.
+- **sign animation jobs.** in our asl sign animation repo, ergo ran as an agent in its own copy of the repo. it chose keyframe timing from reference recordings, fitted the hand path, ran the repo's tests and pose gate, and exported the animation clip. for one finished `goodbye` job, the harness recorded the tests and the pose gate passing.
+- **docs jobs.** ergo audited and rewrote the readme of a public repo, then wrote an agent guide. 11 runs cost $1.3567.
+- **a three-stage pipeline.** parallel agents wrote scoring heuristics, a context builder, and a joint-range checking script, then generated pose candidates for one sign.
 - **one small docs edit, run with and without extra context.** this tested whether pre-loading the right files helps on a tiny task. all six runs, 2 per setup, passed the citation check. the 2 runs without extra context took 4 to 5 turns and cost $0.0076 to $0.0103 each; with extra context, the first 2 took 9 turns at about $0.02 each, and the 2 after a prompt fix took 6 to 7 turns at $0.0083 to $0.0095. extra context gave no gain at that size.
 
 ### how it went
@@ -159,6 +159,8 @@ hardware that should hold the weights, unverified:
 | bf16      | p6e-gb200 ultraserver or a supported multi-node layout |            | not priced here            |
 
 the same files run on your own machines if they have that much gpu memory. our local computer does not, so it is a control machine, not an ergo host.
+
+![hourly rent bars: sagemaker $72.80 and ec2 $63.30 per hour, two-hour smokes $145.59 and $126.59](assets/charts/rental-hourly.png)
 
 **what a first test would cost.** a 2-hour smoke test is about $126.59 on the ec2 machine or $145.59 on sagemaker ai, plus storage, data transfer, and bedrock token charges for the comparison runs. a sagemaker ai real-time endpoint bills every hour it is up, idle or not, so we delete the endpoint and its configuration, or terminate the instance, in the same run. for repeated occasional runs we would first check asynchronous inference, which can scale to zero. sagemaker serverless inference cannot run ergo: it has a 6 gb memory limit and no gpus.
 
