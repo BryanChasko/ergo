@@ -45,12 +45,12 @@ python3 -m ergo_lab.runlog scrub runs     # one-time cleanup of logs written bef
 
 ## what the ledger shows today
 
-built 2026-12-10 from 33 run folders:
+built 2026-12-10 from 35 run folders:
 
-- 627 call rows: 617 succeeded, 10 failed. all 10 failures are `[Errno 7] Argument list too long: 'aws'`, from the early harness that passed requests on the command line. the harness now writes each request to a short-lived file.
-- $5.377 in estimated model cost across every logged call.
+- 635 call rows: 621 succeeded, 14 failed. 10 failures are `[Errno 7] Argument list too long: 'aws'`, from the early harness that passed requests on the command line; the harness now writes each request to a short-lived file. the other 4 are the planned temperature rejections in `ergo-temperature-20261210-r1`.
+- $5.4313 in estimated cost across every logged call: $5.377 on bedrock and $0.0539 on nova act, whose rows are billed by agent time, not tokens.
 - 41 agent tasks with reports: 29 done, 12 blocked.
-- 11 run folders, $1.6484 of the total, have calls but no task reports (fleet runs, the hello smoke, and early agent rounds).
+- 13 run folders, $1.7029 of the total, have calls but no task reports (fleet runs, the hello smoke, early agent rounds, the temperature test, and the nova act check).
 - the readme's 13-job figure is the 8 agent runs `ergo-agent-20261204-r4`, `r5`, `r6-hello`, `r8-question`, `r10-question`, `r11-friend`, `r14-friend`, and `r15-friend`. their call rows sum to 187 turns and $0.9018, which matches the field notes.
 
 ## the improvement loop
