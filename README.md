@@ -11,7 +11,7 @@ contents: [one-line fit](#amazon-ergo-10-fits-in-one-line-11-trillion-parameters
 
 ## amazon ergo 1.0 fits in one line: 1.1 trillion parameters, text only
 
-amazon ergo 1.0 is a big computer brain for coding. amazon released amazon ergo 1.0 on december 1, 2026. amazon ergo 1.0 reads text. amazon ergo 1.0 writes text, code, and tool calls. amazon ergo 1.0 thinks hard on every job. thinking time counts toward the bill.
+amazon ergo 1.0 is a big computer brain for coding. amazon released amazon ergo 1.0 on december 1, 2026. amazon ergo 1.0 reads text. amazon ergo 1.0 writes text, code, and tool calls. amazon ergo 1.0 thinks hard on every job. thinking time counts toward the bill. frontier model research launched amazon ergo 1.0 at aws reinvent 2026, priced on amazon bedrock at $1 per million input tokens and $3 per million output tokens, served on trainium3 at over 400 output tokens per second by amazon measure. amazon framed the launch around fastest, most cost-effective practical work and a trusted united states open-weights alternative.
 
 | fact                  | value                                                                     |
 | --------------------- | ------------------------------------------------------------------------- |
@@ -25,7 +25,7 @@ amazon ergo 1.0 is a big computer brain for coding. amazon released amazon ergo 
 | release license       | amazon ergo open-weights license, business use allowed under amazon rules |
 | knowledge cutoff      | june 2026                                                                 |
 
-sources: [ergo model card](https://huggingface.co/Amazon-FMR/Ergo), [aws ergo page](https://aws.amazon.com/products/ergo/), [kiro model list](https://kiro.dev/docs/models/).
+sources: [ergo model card](https://huggingface.co/Amazon-FMR/Ergo), [aws ergo page](https://aws.amazon.com/products/ergo/), [kiro model list](https://kiro.dev/docs/models/). launch sources: [reinvent 2026 ceo keynote](https://www.youtube.com/watch?v=Q4zmoZfJdEs), [amazon launch post](https://www.aboutamazon.com/amazon-ergo), [bedrock model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html).
 
 spec figures in the table come from amazon. sections below carry metered rows from our logs.
 
