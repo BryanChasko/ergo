@@ -1,0 +1,1 @@
+{"attempt": 1, "error": "aws: [ERROR]: An error occurred (ValidationException) when calling the Converse operation: This model doesn't support the temperature field. Remove temperature and try again.", "estimated_cost_usd": null, "model": "us.amazon.ergo-1.0", "seconds": 1.269, "status": "error", "stop_reason": null, "temperature": 0.2, "turn": 1}

@@ -1,0 +1,1 @@
+{"attempt": 1, "estimated_cost_usd": 0.000231, "model": "global.amazon.ergo-1.0", "seconds": 2.599, "status": 200, "stop_reason": "end_turn", "temperature": null, "text": "ok", "turn": 1, "usage": {"cacheReadInputTokens": 0, "cacheWriteInputTokens": 0, "inputTokens": 72, "outputTokens": 53, "totalTokens": 125}}

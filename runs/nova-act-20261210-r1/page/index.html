@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>sign queue</title></head>
+  <body>
+    <h1>sign queue</h1>
+    <label for="sign">sign</label>
+    <select id="sign">
+      <option value="">pick a sign</option>
+      <option value="hello">hello</option>
+      <option value="goodbye">goodbye</option>
+      <option value="friend">friend</option>
+    </select>
+    <label for="frames">frames</label>
+    <input id="frames" type="number" min="1" max="240" value="24" />
+    <button id="queue" type="button">queue render</button>
+    <p id="result" role="status"></p>
+    <script>
+      document.getElementById("queue").addEventListener("click", () => {
+        const sign = document.getElementById("sign").value;
+        const frames = document.getElementById("frames").value;
+        const out = document.getElementById("result");
+        out.textContent = sign ? `queued ${sign} at ${frames} frames, job 7` : "error: pick a sign first";
+      });
+    </script>
+  </body>
+</html>

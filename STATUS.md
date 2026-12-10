@@ -1,5 +1,13 @@
 # status
 
+## 2026-12-10 nova act run and temperature test
+
+- nova act measured: `runs/nova-act-20261210-r1/` drove a local form through the nova act service with iam auth in us-east-1. 2 of 2 tasks verified from the page text, 40.9 seconds of agent work, about $0.054 at $4.75 per agent hour (aws price list api, service NovaAct). two setup attempts failed before any act call: the sdk https precheck on a local http page, and a missing playwright browser. both are in summary.json.
+- nova act dates: research preview 2025-03-31, general availability 2025-12-02, archived in docs/references/official.md (42 sources).
+- temperature settled: `runs/ergo-temperature-20261210-r1/` sent 0.2 and 1.0 on both profiles; all 4 were rejected with a ValidationException, and the calls without the field succeeded. readme, field notes, and references updated.
+- ledger rebuilt: 635 calls, 14 failed, $5.4313 ($5.377 bedrock, $0.0539 nova act).
+- cleanup: the nova act workflow definition ergo-ui-check and the .scratch/novaact-venv virtualenv were deleted after the run.
+
 ## 2026-12-10 real-artifact figures
 
 - hero is now a code-drawn split-vs-unsplit panel (3 numbered 220-line shards at 5 turns each vs the whole readme at 24 turns, 0 words) and billing closes with a code-drawn ladder (bedrock cents and kiro credits per use, hourly rent, owned hardware, hyperpod training). both carry real readme numbers in code, flat full-bleed, no painterly plates. the two-paths hero webp is deleted; the token cup stays until its section gets the same treatment.

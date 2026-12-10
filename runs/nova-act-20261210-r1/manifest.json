@@ -1,0 +1,13 @@
+{
+  "model": "nova-act-latest",
+  "page": "runs/nova-act-20261210-r1/page/index.html",
+  "price": "usd 4.75 per agent hour, per second",
+  "region": "us-east-1",
+  "service": "nova act",
+  "tasks": [
+    "queue-goodbye",
+    "empty-sign-error"
+  ],
+  "verifier": "dom text of #result, read with playwright, compared to expect",
+  "workflow_definition": "ergo-ui-check"
+}

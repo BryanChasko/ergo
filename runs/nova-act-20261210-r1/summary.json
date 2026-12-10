@@ -1,0 +1,31 @@
+{
+  "estimated_cost_usd": 0.053905,
+  "seconds_total": 41.838,
+  "source": "aws nova-act list-workflow-runs, workflow definition ergo-ui-check, us-east-1",
+  "tasks": 2,
+  "time_worked_s": 40.854,
+  "verified": 2,
+  "workflow_runs": [
+    {
+      "estimated_cost_usd": 0.065306,
+      "id": "01a260e8-77c9-77a4-be51-f5e2dcd74af8",
+      "note": "this run; both tasks",
+      "seconds": 49.495,
+      "status": "SUCCEEDED"
+    },
+    {
+      "estimated_cost_usd": 0.013285,
+      "id": "01a260e7-c46c-75ff-8129-6d4754edc979",
+      "note": "setup: playwright browser missing, no act call",
+      "seconds": 10.069,
+      "status": "FAILED"
+    },
+    {
+      "estimated_cost_usd": 0.002875,
+      "id": "01a260e7-7ea3-76b8-b523-539d9e99061b",
+      "note": "setup: sdk https precheck on a local http page, no act call",
+      "seconds": 2.179,
+      "status": "FAILED"
+    }
+  ]
+}
