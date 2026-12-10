@@ -8,7 +8,7 @@
 
 ## 2026-12-10 public guide link
 
-- repo link: https://github.com/BryanChasko/ergo. the repo remains private. making it public exposes every earlier commit, including raw transcripts and the old test fixture, so visibility needs bryan's explicit approval.
+- repo link: https://github.com/BryanChasko/ergo. the repo is public, including its full commit history. older commits contain raw transcripts and the old test fixture; the current tree is sanitized and the public export stays reproducible with `scripts/export_public.py`.
 
 ## 2026-12-10 public-readiness pass
 
