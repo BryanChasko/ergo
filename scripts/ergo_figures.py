@@ -326,28 +326,36 @@ def billing_ladder(out):
     return img
 
 
-BUDGET = {"starve_cap": 256, "floor_cap": 1024, "starved": "7 of 8"}
+BUDGET = {
+    "starve_cap": 256,
+    "floor_cap": 1024,
+    "starved": "7 of 8",
+    "starve_eg": "8-way shard · 7 of 8 capped",
+    "floor_eg": "8-way fleet · 4.3s wall",
+}
 
 
 def maxtokens_budget(out):
     img, d = canvas(W6, H6)
     header(d, "256 chokes · 1024 clears", "reasoning counts against the cap")
     foot(d, "caps exact to scale · fills illustrative · outcomes measured", 692)
-    d.text((460, 400), "caps to scale 1 to 4", font=mreg(18), fill=FAINT, anchor="ma")
-    d.rectangle([180, 530, 300, 650], outline=BONE, width=3)
-    d.rectangle([183, 533, 297, 647], fill=DARK_BLOCK)
-    d.text((240, 540), "maxTokens", font=mreg(15), fill=FAINT, anchor="ma")
-    d.text((240, 556), "256", font=mbold(26), fill=BONE, anchor="ma")
+    d.text((460, 380), "caps to scale 1 to 4", font=mreg(18), fill=FAINT, anchor="ma")
+    d.rectangle([180, 510, 300, 630], outline=BONE, width=3)
+    d.rectangle([183, 513, 297, 627], fill=DARK_BLOCK)
+    d.text((240, 520), "maxTokens", font=mreg(15), fill=FAINT, anchor="ma")
+    d.text((240, 536), "256", font=mbold(26), fill=BONE, anchor="ma")
     for tx in (210, 240, 270):
-        d.line([(tx, 516), (tx, 528)], fill=AMBER, width=4)
-    d.text((240, 662), "7 of 8 · no tool call", font=mbold(20), fill=AMBER, anchor="ma")
-    d.rectangle([620, 170, 740, 650], outline=BONE, width=3)
-    d.rectangle([623, 340, 737, 647], fill=DARK_BLOCK)
-    d.text((680, 288), "maxTokens", font=mreg(15), fill=FAINT, anchor="ma")
-    d.text((680, 304), "1024", font=mbold(26), fill=BONE, anchor="ma")
-    d.rounded_rectangle([630, 196, 730, 258], radius=6, fill=BONE)
-    d.text((680, 214), "tool call", font=mreg(17), fill=GROUND, anchor="ma")
-    d.text((680, 662), "tool call fits · the floor", font=bold(20), fill=BONE, anchor="ma")
+        d.line([(tx, 496), (tx, 508)], fill=AMBER, width=4)
+    d.text((240, 644), "reasoning fills it · no room left", font=mbold(17), fill=AMBER, anchor="ma")
+    d.text((240, 666), "eg 8-way shard · 7 of 8 capped", font=mreg(15), fill=DIM, anchor="ma")
+    d.rectangle([620, 150, 740, 630], outline=BONE, width=3)
+    d.rectangle([623, 320, 737, 627], fill=DARK_BLOCK)
+    d.text((680, 268), "maxTokens", font=mreg(15), fill=FAINT, anchor="ma")
+    d.text((680, 284), "1024", font=mbold(26), fill=BONE, anchor="ma")
+    d.rounded_rectangle([630, 176, 730, 238], radius=6, fill=BONE)
+    d.text((680, 194), "tool call", font=mreg(17), fill=GROUND, anchor="ma")
+    d.text((680, 644), "room left · tool call ships", font=bold(17), fill=BONE, anchor="ma")
+    d.text((680, 666), "eg 8-way fleet · 4.3s wall", font=mreg(15), fill=DIM, anchor="ma")
     img.save(out)
     return img
 
