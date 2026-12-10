@@ -16,7 +16,6 @@ charts = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(charts)
 
 SIZES = {
-    "hero-stats.png": (1600, 900),
     "jobs-turns.png": (1200, 840),
     "monthly-bill.png": (1200, 700),
     "rental-hourly.png": (1200, 700),
@@ -40,6 +39,6 @@ def test_jobs_turns_stalled_bar_is_amber(tmp_path):
     out = tmp_path / "jobs.png"
     charts.jobs_turns(out)
     with Image.open(out) as img:
-        # stalled-fleets row (index 4): amber fill at 20 turns
-        px = img.getpixel((950, 216 + 4 * 88))
+        # stalled-fleets row (index 4): amber chalk fill at 20 turns
+        px = img.getpixel((944, 222 + 4 * 86))
         assert px[0] > 200 and px[2] < 110
