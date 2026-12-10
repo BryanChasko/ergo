@@ -120,7 +120,7 @@ _9 turns · 10 tool calls · $0.022 on bedrock_
 
 ### 7 of 13 jobs finished; blocked jobs cost more
 
-every logged run used amazon bedrock in us-west-2 through `us.amazon.ergo-1.0`. of 13 agent jobs, from the 8 agent runs that wrote task reports, 7 finished at $0.0195 to $0.0925 each and 6 ended blocked at $0.038 to $0.1737 each, with nothing written. together they cost $0.9018 over 187 turns ([field notes](docs/bedrock-fleet-field-notes.md)). blocked jobs tended to cost more than finished ones. all logged bedrock calls, across 34 run folders, total $5.377 ([run logs](docs/run-logs.md)).
+every logged agent run used amazon bedrock in us-west-2 through `us.amazon.ergo-1.0`; only the temperature test also called `global.amazon.ergo-1.0`. of 13 agent jobs, from the 8 agent runs that wrote task reports, 7 finished at $0.0195 to $0.0925 each and 6 ended blocked at $0.038 to $0.1737 each, with nothing written. together they cost $0.9018 over 187 turns ([field notes](docs/bedrock-fleet-field-notes.md)). blocked jobs tended to cost more than finished ones. all logged bedrock calls, across 34 run folders, total $5.377 ([run logs](docs/run-logs.md)).
 
 ![chart of the 13 jobs: one bar per job in turns, finished and blocked in two colors, cost at each bar end](assets/charts/ergo-jobs-1076x743.png)
 _7 finished · 6 blocked · $0.9018 over 187 turns_
