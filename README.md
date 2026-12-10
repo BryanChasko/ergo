@@ -1,6 +1,6 @@
 # Getting to Know the Amazon Ergo Open-Weight Coding Model
 
-amazon ergo 1.0 is a text-only coding model that amazon released on december 1, 2026. the trained model files (the weights) are public, so ergo can run in three places: amazon bedrock, aws gpu machines, or local hardware. this page covers what ergo is, which jobs finished and which stalled, and what each way of running it costs. measured numbers come from our bedrock run logs. everything else is labeled as an estimate or an untested plan.
+amazon ergo 1.0 is a text-only coding model that amazon released on december 1, 2026. the trained model files (the weights) are public, so ergo can run in three places: amazon bedrock, aws gpu machines, or local hardware. this page covers what ergo is, what makes agent jobs finish, and what each way of running it costs. measured numbers are bedrock runs; estimates and untested plans are labeled.
 
 ## part 1: what ergo is
 
@@ -184,7 +184,7 @@ planned first test: the same tasks on sagemaker ai, then ec2 if quota, container
 
 ### local self-hosted
 
-the same files run on owned hardware with enough gpu memory. the smallest weights, 626 gb, need more than four 141 gb h200 cards before any headroom, so a single workstation or personal machine cannot hold ergo. our local machine runs scripts and checks and sends model calls to bedrock.
+the same files run on owned hardware with enough gpu memory. the 8x h200 node above holds 1,128 gb, or 141 gb per card. the smallest weights, 626 gb, need more than four such cards before any headroom, so a single workstation or personal machine cannot hold ergo. our local machine is a control machine, not an ergo host.
 
 ### trainable: sagemaker ai lora
 
