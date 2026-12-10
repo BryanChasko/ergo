@@ -1,5 +1,9 @@
 # status
 
+## 2026-12-09 rich plates
+
+- the seven art figures in assets/ergo/ are re-rendered rich painterly workshop plates (same stems, claims, captions, and placements); the flat vector set read cheap next to the muse image lane in owner review. the hero is now the 1000x420 band (1076x496 with margin); the old 1076x638 hero file is deleted. data charts (budget bar, long-context, fine-tuning timeline) are unchanged code-drawn figures. sources and gate: blog-image-pipeline proof/ergo/ pr 80 (compare sheet on white and dark, meter clean, rerun byte-identical). the ergo-wt-rich worktree was removed and local branch agent/20261209-ergo-rich pruned before merge; the remote branch stays for the owner prune lane.
+
 ## 2026-12-09 readme figures
 
 - the readme is illustrated top to bottom with the ten finished ergo figures from the blog-image-pipeline proof set (assets/ergo/): hero gate at the title, long-context chart at the facts, context lanes at the per-job recipe, loop stations at the fleet split, three hosting paths at weights rental, fine-tuning cost timeline at training math, verifier gate and five steps at the qualification record, budget bar and source register at plans and logs. insertion only: every measured line, table, and link from the prior readme stands verbatim. figures follow the pipeline standards (wordless plates, code-drawn data charts, one card edge for light and dark surfaces), charted and scored in blog-image-pipeline proof/ergo/ (pr 76). the ergo-wt-readme worktree was removed and local branch agent/20261209-ergo-readme pruned before merge; the remote branch stays for the owner prune lane.
