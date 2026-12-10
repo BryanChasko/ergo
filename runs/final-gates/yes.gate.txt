@@ -1,0 +1,1 @@
+GATE sign=yes result=PASS fiona=23.6/205.1 cristine=8.3/202.6 maya=106.7/215.0 grace=101.9/208.0 reasons=none

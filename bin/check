@@ -7,5 +7,6 @@ cd "$repo_root"
 ruff format --check .
 ruff check .
 python3 -m pytest
+python3 -m ergo_lab.runlog check runs
 shellcheck bin/check bin/install-hooks bin/blender-gpu .githooks/pre-push
 shfmt -d bin/check bin/install-hooks bin/blender-gpu .githooks/pre-push

@@ -1,0 +1,14 @@
+   Compiling scorecard v0.1.0 (~/code/bryanchasko/ergo/runs/qualification-20261202/mixed/work/mixed-scorecard-range/backend/scorecard)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.81s
+     Running unittests src/main.rs (target/debug/deps/scorecard-4ffe436020f14e50)
+
+running 6 tests
+test tests::attr_round_trip ... ok
+test tests::bad_entry_rejected ... ok
+test tests::empty_round_rejected ... ok
+test tests::hole_entry_valid ... ok
+test tests::hole_zero_rejected ... ok
+test tests::meta_entry_valid ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

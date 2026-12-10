@@ -1,5 +1,7 @@
 # ergo study protocol
 
+story told in [readme](../README.md). numbers and plans in this file feed the readme sections.
+
 status: proposed; qualification blocked on 2026-12-02 at 10 of 12 tasks; no paid run or frozen manifest
 date: 2026-12-02
 owner: ergo-lab
@@ -77,7 +79,7 @@ both arms use `us.amazon.ergo-1.0`, the same task snapshot, the same verifier, t
 | out-of-box | fixed baseline system prompt  | task prompt only                               |                              1 | measure the base developer experience  |
 | tailored   | prompt-optimized instructions | best development retrieval arm and context cap | retry policy from experiment 4 | measure the tuned developer experience |
 
-arm order is randomized per task with seed 42. the model, region, sampling, and verifier do not change between arms. the tailored arm is frozen before held-out runs.
+arm order is randomized per task with seed 42. the model, region, sampling, and verifier stay identical between arms. the tailored arm is frozen before held-out runs.
 
 a call is one model invocation. an attempt is a verifier cycle. the 20-call figure is a hard cap per task-arm-repetition, not a prediction of actual usage. out-of-box gets one attempt. tailored may use up to three attempts within the same 20-call cap. the repair experiment uses one model call per attempt. reaching the cap fails the task and records the row.
 
@@ -120,12 +122,12 @@ the reserve is for predeclared reruns of failed or blocked rows. it is not for n
 
 ### during the run
 
-- append to logs. do not rewrite prior rows.
+- append to logs. leave prior rows unchanged.
 - checkpoint after each task and arm.
-- on a driver failure, resume from the last complete row. do not restart the study.
-- put new ideas in a follow-up log. do not change prompts, tasks, or policies mid-run.
+- on a driver failure, resume the same study from the last complete row.
+- put new ideas in a follow-up log. keep prompts, tasks, and policies frozen through the run.
 - check the budget guard before every call.
-- stop on credential or access failures. do not switch models.
+- stop on credential or access failures. keep the pinned model `us.amazon.ergo-1.0` for the run.
 
 ### before teardown
 
@@ -284,7 +286,7 @@ break_even_tasks = one_time_setup_cost / savings_per_passed
 
 one-time costs are task qualification, prompt work, retrieval setup, and content preparation. recurring costs are bedrock tokens, optional hosting, and storage. tailored context can increase input tokens while reducing retries. the decision metric is cost per passed task and human review time, not token price alone.
 
-use a paired bootstrap by task with 10,000 resamples and seed 42 for the cost and pass-rate deltas. report exact counts and intervals. do not generalize beyond these projects and task types.
+use a paired bootstrap by task with 10,000 resamples and seed 42 for the cost and pass-rate deltas. report exact counts and intervals. limit claims to these projects and task types.
 
 ## acceptance
 

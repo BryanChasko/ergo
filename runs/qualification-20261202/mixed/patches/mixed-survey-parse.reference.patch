@@ -1,0 +1,22 @@
+diff --git a/dataset/scripts/validate_survey.py b/dataset/scripts/validate_survey.py
+index 2743cca..daabed9 100644
+--- a/dataset/scripts/validate_survey.py
++++ b/dataset/scripts/validate_survey.py
+@@ -35,7 +35,7 @@ EXPECTED = {
+ 
+ NAME_RE = re.compile(r"^(tiki|community)-(tee|basket)-(\d+)$")
+ PAR_RE = re.compile(r"par\s*(\d+)", re.IGNORECASE)
+-DIST_RE = re.compile(r"(\d+(?:\.\d+)?)\s*ft", re.IGNORECASE)
++DIST_RE = re.compile(r"(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*ft", re.IGNORECASE)
+ BRG_RE = re.compile(r"brg\s*(\d+)", re.IGNORECASE)
+ 
+ 
+@@ -47,7 +47,7 @@ def parse_note(note: str) -> dict:
+         out["par"] = int(m.group(1))
+     m = DIST_RE.search(note or "")
+     if m:
+-        out["distance_ft"] = float(m.group(1))
++        out["distance_ft"] = float(m.group(1).replace(",", ""))
+     m = BRG_RE.search(note or "")
+     if m:
+         out["bearing_deg"] = int(m.group(1))

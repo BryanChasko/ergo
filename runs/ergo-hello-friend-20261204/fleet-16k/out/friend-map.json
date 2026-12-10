@@ -1,0 +1,17 @@
+{
+  "estimated_cost_usd": 0.0540716,
+  "id": "friend-map",
+  "metrics": {
+    "latencyMs": 37642
+  },
+  "model": "us.amazon.ergo-1.0",
+  "stop_reason": "max_tokens",
+  "text": "{\n  \"summary\": \"Add --signs-based sign selection without requiring clip discovery, preserve clip-derived behavior otherwise, and add offline build_map tests covering FRIEND exact token/handshape mapping, aliases, and unmapped signs.\",\n  \"patch\": \"diff --git a/scripts/reference/asllvd_map.py b/scripts/reference/asllvd_map.py\\n--- a/scripts/reference/asllvd_map.py\\n+++ b/scripts/reference/asllvd_map.py\\n@@ -7,8 +7,12 @@\\n map references dataset rows by id, per CONTRIBUTING.md rule 2.\\n \\n usage:\\n   python3 scripts/reference/asllvd_map.py --xlsx <gloss.xlsx> \\\\\\n-      --clips <dir with sign-*.glb> --out data/reference/asllvd-map.json\\n+      [--clips <dir with sign-*.glb>] [--signs SIGN[,SIGN...]] \\\\\\n+      --out data/reference/asllvd-map.json\\n \\n-needs pandas and openpyxl (run from a venv, not inside blender).\\n+With --signs, map exactly those comma-separated names without inspecting\\n+clips. Without it, --clips is required and names come from sign-*.glb files.\\n+\\n+needs pandas and openpyxl (run from a venv,",
+  "usage": {
+    "cacheReadInputTokens": 1979,
+    "cacheWriteInputTokens": 0,
+    "inputTokens": 4,
+    "outputTokens": 16384,
+    "totalTokens": 18367
+  }
+}

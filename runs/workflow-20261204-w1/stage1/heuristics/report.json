@@ -1,0 +1,28 @@
+{
+  "estimated_cost_usd": 0.050768036,
+  "finish_summary": "wrote docs/heuristics.jsonl with 10 heuristic cards covering sharding, context staging, turn caps, token and read budgets, max_tokens, environment preflight, parallel fan-out, serial retry, and finish-gate checks. each card cites digest row ids, uses low confidence where a single run supports it, sets content_safe true, and follows lowercase ascii style without the banned words.",
+  "id": "heuristics",
+  "sign": "docs",
+  "state": {
+    "checks_ok": false,
+    "dirty": true,
+    "export": null,
+    "exports": {},
+    "finished": true,
+    "gate_ok": false,
+    "summary": "wrote docs/heuristics.jsonl with 10 heuristic cards covering sharding, context staging, turn caps, token and read budgets, max_tokens, environment preflight, parallel fan-out, serial retry, and finish-gate checks. each card cites digest row ids, uses low confidence where a single run supports it, sets content_safe true, and follows lowercase ascii style without the banned words.",
+    "tests_ok": false,
+    "two_hand": null,
+    "two_hand_ok": false,
+    "verified_hosts": [],
+    "verify_ok": false
+  },
+  "status": "done",
+  "tool_calls": 5,
+  "turns": 3,
+  "usage": {
+    "inputTokens": 772,
+    "outputTokens": 7894,
+    "totalTokens": 35338
+  }
+}

@@ -1,8 +1,90 @@
 # status
 
-## 2026-12-05 strands eval task pack
+## 2026-12-10 strands eval task pack
 
-- added [strands eval task pack](docs/strands-eval-task-pack.md): three frozen tasks (audit shard, small code fix with pinned test, forced tool-use judge call) plus shared rules, baselines from the recorded hand-loop runs, and the deliverable back. executor is the ec2 harness team; this repo supplies the pack and records the outcome.
+- landed [strands eval task pack](docs/strands-eval-task-pack.md) from pr 24, opened 2026-12-05: three frozen tasks (audit shard, small code fix with pinned test, forced tool-use judge call) plus shared rules, baselines from the recorded hand-loop runs, and the deliverable back. executor is the ec2 harness team; this repo supplies the pack and records the outcome.
+- fixed before any harness run: the code-fix task asked for spent and cap numbers in the `BudgetExceeded` message, which `ergo_lab/fleet.py` already carries, so its test could never fail against the unpatched file. the task now asks for `Budget.remaining()`. the judge task pointed at a prompt appendix that did not exist; the appendix is now in the pack. the docs baseline now reads 6 runs, 14 tasks, $2.0389 from the ledger.
+
+## 2026-12-10 nova act and docs cost figure
+
+- added nova act to the readme: a row in the models-next-to-ergo table and an outside bedrock section in the reference tables. it is a separate aws service in us-east-1 with model id `nova-act-latest`, so the bedrock model index never listed it. two sources archived in docs/references/official.md, count now 41. not tested here.
+- corrected the docs fleet figure in README.md and docs/bedrock-fleet-field-notes.md. the old line said 11 runs at $1.3567, but that sum covered only the 9 task rows in runs r1 to r5 and left out the two r1 tasks that have calls and no task row. the ledger gives 6 runs (r1 to r6), 14 tasks, $2.0389 in model calls, and r1 to r5 alone come to 11 tasks at $1.8666. the 2026-12-05 entry below keeps the old figure as written.
+- cleanup: local branches agent/20261210-refs-{official,builder-1,builder-2} were deleted with `git branch -d` from a detached checkout of the pr 48 head, which contains all three tips, so no commit was lost.
+
+## 2026-12-10 readme figures
+
+- all 8 image requests are filled: r1 hero and r6 token cup as treated plates in assets/ergo/, r2/r3/r4/r5/r7/r8 drawn in code by scripts/ergo_figures.py with tests, rental chart restaged into the same slate language. the 7 orphaned bench-era files are deleted. r1 and r7 reworked after #46 changed their requests (two-path hero, five meters with idle-free zeros).
+
+## 2026-12-10 references archive
+
+- added docs/references/: 39 published sources (8 official, 31 aws builder center posts) captured by three parallel build-part workers, one file each, merged here. docs/references/README.md holds findings across sources and open conflicts.
+- corrected the worker entry for the bedrock model card: knowledge bases and count tokens are listed as not supported.
+- readme now carries: cache prices and the measured cache share (82.2% of 12.1 million logged input tokens were cache reads), the reasoning_effort range from the model card (low to max, none rejected), in-region inference not offered, 64-layer attention layout, 400 and 2,200 tokens per second figures, zero data retention, the us$20 million license clause, and palo alto networks security figures.
+- field notes: replaced the fixed-effort claim and the line that called cache reads a defect.
+- open: temperature (logged rejection vs a community sample) needs a logged run with and without the field.
+- cleanup: worktrees ergo-wt-refs-{official,builder-1,builder-2} and .scratch/refs removed. prune-merged deleted agent/20261205-bedrock-fleet-notes (pr 23). local branches agent/20261210-refs-{official,builder-1,builder-2} stay: their one file each landed on main through pr 48, but they had no pr of their own, so prune-merged keeps them and branch -d reports not fully merged. agent/20261205-strands-eval-pack stays: no merged pr, not made in this session.
+
+## 2026-12-10 readme lead and limits
+
+- README opens on the cost and stall contrast instead of the release date. headings state the takeaway (model size vs active size, small tasks finish while unsplit tasks stall, billing units). model facts are one table of decision numbers; general definitions cut.
+- every billing section states its unit, idle behavior, and whether its numbers are measured, estimated, or published. the lora recipe is labeled sagemaker hyperpod, which bills while the cluster exists.
+- block rules (images, temperature, fixed reasoning, inference profiles, knowledge bases, serverless inference, custom model import, fine-tune cost) live once, in the hard limits table.
+
+## 2026-12-10 readme limits
+
+- replaced the readme plans list with a limits section that gives a workaround per limit. the planned study, self-hosted smoke, and comparison runs stay in docs/ergo-experiment-plan.md, docs/ergo-study-protocol.md, and docs/agent-toolbox-roadmap.md.
+
+## 2026-12-10 readme guide voice
+
+- README reads as a general guide: the jobs section is now using ergo as a coding agent (agent loop, settings that decide whether a job finishes, a worked sign animation example, other job types, cost and finish rate). removed first-person and team-status wording from tables and prose.
+
+## 2026-12-10 readme for outside readers
+
+- README sections are named for what they hold (meet ergo, what ergo did for us, running ergo, plans and limits, for contributors, reference) instead of part numbers, each with a one-line tagline and image requests for the image team.
+- the model facts table became paragraphs. the sign animation work is introduced with the project, the harness loop, the tools, and a turn-by-turn table of the finished goodbye job from its transcript.
+- the base model id line now explains the inference profiles. the benchmark line now says this repo measures cost and finish rate instead of rerunning benchmarks.
+- removed the promotional credits footnote, the unlisted-models paragraph, the other-providers paragraph, and the retirement column from the active model table. retired amazon models keep their own table.
+- bedrock custom model import has its own section with price list api prices and the three limits ergo fails.
+
+## 2026-12-10 committed run logs and ledger
+
+- run logs are now committed. `.gitignore` keeps text under `runs/` (json, jsonl, log, txt, md, patch, sh, py, kv, env) and leaves images, clips, and pid files local. 458 text files, about 5.3 mb.
+- added `ergo_lab/runlog.py`: `redact` runs inside every agent and fleet log writer; `check` (in `bin/check`) fails on secrets, unredacted home paths or arn account ids, or a stale ledger; `ledger` writes `runs/ledger/calls.jsonl` and `tasks.jsonl`; `summary` prints per-run cost and cost per done task. tests in `tests/test_runlog.py`.
+- scrubbed the existing logs once: 98 files had home paths, no secrets found. a normalized diff against a pre-scrub tar showed no other change. the tar and its extract in `.scratch/` were deleted after the check.
+- ledger 2026-12-10: 627 calls (10 failed, all `Argument list too long` from the early harness), $5.377 total, 41 tasks (29 done, 12 blocked). the 13-job figure reproduces from its 8 runs: 187 turns, $0.9018.
+- bedrock custom model import pricing checked with the aws price list api (profile `jitsi-video-hosting`, region us-east-1 endpoint, filter us-west-2): $0.05718 per cmu-minute inference, $1.95 per cmu-month storage, no import fee. ergo also fails the import architecture and 128k context limits, not only the 200 gb size limit. readme updated.
+- the aws mcp proxy was reported stale by `check-sso-status`; the price list api via the aws cli gave the same data.
+
+## 2026-12-10 readme run paths
+
+- README now names five ways to run ergo (aws serverless on amazon bedrock, kiro subscription, aws self-hosted on ec2 or sagemaker ai, local self-hosted, sagemaker ai lora training) in one table, adds gpu memory headroom per precision, minutes per $100 for each rental, and kiro credit, multiplier, and add-on pricing from kiro.dev/docs/billing. cut the run-log and work-history lines from the intro. title set to the owner's wording. github about line set to the owner's wording.
+- not verified: bedrock custom model import pricing; the readme says so.
+
+## 2026-12-09 readme rewrite
+
+- rewrote the README for a first-time reader: open-weight framing first, then what ergo is and the companion models, what we tried and what made jobs finish, ways to run it with measured and estimated costs kept apart, plans, and checks. defined mixture of experts, maxTokens, and the weight precisions where they first appear. dropped the bedrock marketplace line (ergo is not listed there; the roadmap keeps it). replaced the readme from #26 to #41 on main after review: the title framed ergo as a bedrock model, and terms like company bill, rental fallback, and pillar picks went unexplained. kept the rental-hourly chart. left the hero, jobs-turns, monthly-bill, fleet-split, and study charts out of the readme: their labels use the wording the owner flagged (stalled, coding fleets, summaries count zero, 20 jobs a day for what are model calls). the files and scripts/readme_charts.py stay in place; relabeling them is open.
+- added a section on the other amazon models (nova pro, lite, micro, titan and nova embeddings), a footnote of every first-party bedrock model with launch and end-of-life dates (checked against aws docs 2026-12-05), and a footnote on promotional credits. no official credit-eligible model list exists; the note says so. nova premier does not appear in the current aws index, so the field notes tie-break model is unconfirmed.
+- rewrote the README as a living record (know, tried, want to try, wish we could try) and reordered it decision first: bedrock vs self-host table, measured fleet costs and failure modes, then hosting needs. content kept after review-diff found drops, which were restored. no files created and replaced.
+
+## 2026-12-09 bench-style visuals
+
+- owner review against the bench figure set: the typographic hero and slate charts still read underworked next to the bench world (desert bench hero, clay laptop screen, blueprint kit menu, lamp-room chalkboards). the readme visuals are rebuilt to that bar: hero is a bench-world desert plate from the image lane (laptop screen reading $ ergo-ok, logbook reading 13 jobs and $0.90, finished to a card edge) captioned our first ergo experiment; jobs, monthly, and rental charts are chalkboards in Cabin Sketch (the lamp-room costs language) with insight headlines, direct labels, and footnotes; the fleet diagram is a blueprint wireframe in the kit-menu language. owner wording applied throughout: no sentences or periods in graphics or captions, fragments with middots only, and every cost states its hosting path (bedrock token fees vs self-hosted hourly rental). scripts/readme_charts.py rewritten; hero source plate preserved in the blog-image-pipeline runs area with its finish sidecar. the ergo-wt-benchstyle worktree was removed and local branch agent/20261209-benchstyle pruned before merge; the remote branch stays for the owner prune lane.
+
+## 2026-12-09 designed charts
+
+- owner review: deleting the decorative plates left bare charts, and bare charts are not the best work either. the readme visuals are rebuilt as designed graphics drawn in code from the same log rows: a typographic hero (13 jobs, 187 turns, $0.90, 7 of 13 finished), insight-headed charts with direct labels and source footnotes (chunking is the whole game; idle bills $0; renting bills by the hour), and a fleet-split diagram (ergo takes text jobs, nova takes picture jobs, verifier tests pass or fail, humans approve, one shared budget). scripts/readme_charts.py rewritten to the design system; tests cover all five outputs, determinism, sizes, and the stalled-row amber. captions under charts now only point at sources. the ergo-wt-designed worktree was removed and local branch agent/20261209-designed pruned before merge; the remote branch stays for the owner prune lane.
+
+## 2026-12-09 charts, not decoration
+
+- owner review: the seven workshop art plates in the readme communicated nothing about amazon ergo and their captions were slop. all seven deleted from assets/ergo/ (hero gate, verifier conveyor, loop stations, three paths, context lanes, source register, five steps) with their readme blocks. kept visuals are code-drawn charts of numbers already in this readme: the three study charts (budget bar, empty long-context chart, fine-tuning timeline) with plain factual captions, plus three new charts from the readme's own log rows (scripts/readme_charts.py: turns and cost per job shape, monthly bills, hourly rental and two-hour smokes). every caption now states its source rows. tests cover chart determinism, size, and the stalled-row amber fill. the ergo-wt-charts worktree was removed and local branch agent/20261209-charts pruned before merge; the remote branch stays for the owner prune lane.
+
+## 2026-12-09 rich plates
+
+- the seven art figures in assets/ergo/ are re-rendered rich painterly workshop plates (same stems, claims, captions, and placements); the flat vector set read cheap next to the muse image lane in owner review. the hero is now the 1000x420 band (1076x496 with margin); the old 1076x638 hero file is deleted. data charts (budget bar, long-context, fine-tuning timeline) are unchanged code-drawn figures. sources and gate: blog-image-pipeline proof/ergo/ pr 80 (compare sheet on white and dark, meter clean, rerun byte-identical). the ergo-wt-rich worktree was removed and local branch agent/20261209-ergo-rich pruned before merge; the remote branch stays for the owner prune lane.
+
+## 2026-12-09 readme figures
+
+- the readme is illustrated top to bottom with the ten finished ergo figures from the blog-image-pipeline proof set (assets/ergo/): hero gate at the title, long-context chart at the facts, context lanes at the per-job recipe, loop stations at the fleet split, three hosting paths at weights rental, fine-tuning cost timeline at training math, verifier gate and five steps at the qualification record, budget bar and source register at plans and logs. insertion only: every measured line, table, and link from the prior readme stands verbatim. figures follow the pipeline standards (wordless plates, code-drawn data charts, one card edge for light and dark surfaces), charted and scored in blog-image-pipeline proof/ergo/ (pr 76). the ergo-wt-readme worktree was removed and local branch agent/20261209-ergo-readme pruned before merge; the remote branch stays for the owner prune lane.
 
 ## 2026-12-05 bedrock fleet notes
 
@@ -49,8 +131,8 @@
 - `python3 -m ergo_lab smoke` exited 0 in 10.975 seconds. stdout was `ergo-ok`; the command used `--trust-tools=` and granted no tools.
 - fixed `bin/install-hooks` after it followed global `core.hooksPath` and overwrote the host pre-push hook. it now installs only under the repository common git directory. the regression test fails against the old installer and passes against the fix. the restored host hook checksum stayed `9bbe8c5ee7183148386439b6f636ddebce3edff0c03192157e65eaa35f836f04`.
 - `docs/agent-toolbox-roadmap.md` now covers the hosted bedrock baseline, open-weight hosting options, retrieval, runtime, compute profiles, and phase gates.
-- `docs/rag-eval-plan.md` now covers the fixture hello world, the open-weight hosting smoke, and the real-task controlled matrix.
-- open weights are the first milestone after the hosted fixture hello world. preflight a sagemaker ai real-time endpoint with lmi and vllm first, then fall back to a bounded ec2 smoke. self-hosting is one option, not the goal.
+- `docs/rag-eval-plan.md` now covers the fixture hello world, the open-weight hosting smoke, and the logged-task controlled matrix.
+- open weights are the first milestone after the hosted fixture hello world. preflight a sagemaker ai live endpoint with lmi and vllm first, then fall back to a bounded ec2 smoke. self-hosting is one option, not the goal.
 - bedrock custom model import is ruled out for the current artifact: the text-model limit is 200 gb and mxfp4 is 626 gb. ergo is not in the current bedrock marketplace compatibility table.
 - added [cost and usage projections](docs/cost-and-usage-projections.md): bedrock developer usage patterns, agent-loop examples, hosting and training scenarios, duration expectations, the training procedure, and zero-compute teardown. all figures are scenarios, not measured usage or a training recipe.
 - added [ergo study protocol](docs/ergo-study-protocol.md): 12 candidate tasks across python, typescript, and rust projects, a base-fail/reference-pass qualification gate, paired out-of-box and tailored arms, run-once capture, generated charts, heuristic cards, samples, and blog/video storyboards. planned model spend is 32.92 dollars with a 100-dollar hard ceiling.
@@ -63,8 +145,8 @@
 1. resolve the two typescript qualification inputs and run a new offline qualification gate. the live study stays blocked until all 12 tasks pass; no task manifest is frozen.
 2. implement phase 1: the offline fixture pipeline with tiny seed/reference/verifier fixtures, corpus, retrieval, context artifacts, prompt builder, output parser, verifier adapter, result rows, and report.
 3. implement phase 2: the bedrock client, dry run, and hosted fixture hello world. preflight with `--profile jitsi-video-hosting --region us-west-2`; stop on expired sso.
-4. implement phase 3: the open-weight hosting smoke. preflight sagemaker ai with lmi and vllm on `ml.p5en.48xlarge` first, then ec2 `p5e.48xlarge` with vllm or sglang. use the same fixtures and context hashes, record startup and serving metrics and cost, and delete the endpoint and endpoint configuration or terminate the instance in the same run. a real-time endpoint bills while `InService`, even when idle. planning rates for a 2-hour smoke are $145.59 on sagemaker and $126.59 on ec2, plus storage and token charges.
-5. implement phase 4: real tasks with pinned snapshots and verifiers, comparing bedrock and the selected open-weight endpoint on identical context artifacts.
+4. implement phase 3: the open-weight hosting smoke. preflight sagemaker ai with lmi and vllm on `ml.p5en.48xlarge` first, then ec2 `p5e.48xlarge` with vllm or sglang. use the same fixtures and context hashes, record startup and serving metrics and cost, and delete the endpoint and endpoint configuration or terminate the instance in the same run. a live endpoint bills while `InService`, even when idle. planning rates for a 2-hour smoke are $145.59 on sagemaker and $126.59 on ec2, plus storage and token charges.
+5. implement phase 4: logged tasks with pinned snapshots and verifiers, comparing bedrock and the selected open-weight endpoint on identical context artifacts.
 6. keep the december 17 ember workshop meta-only. use ergo for preparation and checks, not image judging.
 
 ## not done
@@ -74,3 +156,13 @@
 - no coding-harness integration or edits.
 - no changes to the restored global hook, `meta-ember-make-my-cat`, either coding harness, the moodle extension, or the cloud del norte website.
 - no live attendee path, image evaluation, lora training, trainium work, or deployment.
+- 2026-12-09 banned-word correction: standalone banned adjective removed from README.md, STATUS.md, docs, evals/tasks.json. the sagemaker service name with hyphen stays untouched. scratch clone /tmp/ergo-fix removed after merge.
+- 2026-12-09 banned-word correction round two: last hyphenated form removed from STATUS.md and docs, replaced with live endpoint wording. raw standalone grep over this repo returns zero hits with no exclusion filter. scratch clone /tmp/ergo-fix2 removed after merge.
+- 2026-12-09 storytelling presentation pass: readme experiments and fleet architecture rebuilt cookbook-style from fleet logs, closing section answers the opening stall, fleet notes link back to readme. gaps stated plainly: widest fan-out 8 workers, zero 16-worker runs, zero agreement percent. scratch clone /tmp/ergo-story removed after merge.
+- 2026-12-09 story debt: 7 of 8 docs still lack readme backlinks, old docs carry do-not lines outside readme. checker in storytelling pipeline/story_check.py reports both under --strict. sweep split into crew follow-up shards.
+- 2026-12-09 strict story sweep: 35 do-not lines rewritten positively across docs and contributing, 7 docs gained readme backlinks, generic readme headings retitled with named numbers. checker in storytelling pipeline reports strict zero. generic-headings debt recorded: other docs headings stay as written until audited.
+- 2026-12-09 model pillars recorded: titan embeddings, nova embeddings, nova micro, nova pro, nova premier, amazon ergo 1.0 in climb order by job class. pro and amazon ergo 1.0 rows measured, other rows labelled picks with zero measured runs here.
+- 2026-12-09 pillar rows measured: titan text embeddings v2 returned 1024-dimension vector in 1.9 seconds cli wall. nova micro us profile classified readme-typo ticket, 25 tokens in 2 out, 1.4 seconds cli wall. nova embeddings: zero models in amazon foundation list for us-west-2 checked 2026-12-09. premier stays pick-only.
+- 2026-12-09 opening line fixed: title now carries the stall-versus-shard hook, story paragraph sits before contents, loop-closes back link follows the new title anchor.
+- 2026-12-09 opening screen rebuilt: title carries scale and cents-per-job, first paragraph states trillion-parameter scale, ergo job list, nova picture split, titan retrieval split, then logged numbers. stall anecdote stays as evidence, stops carrying the whole intro.
+- 2026-12-09 reinvent big picture lines added to facts section: frontier model research launch at reinvent 2026, bedrock pricing, trainium3 speed by amazon measure, trusted united states open-weights framing. sources linked. count now 57.

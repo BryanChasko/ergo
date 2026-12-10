@@ -1,0 +1,38 @@
+{
+  "sign": "friend",
+  "occurrence": "ASL_2011_06_14_Brady/s23/2547-2575",
+  "reference": "tests/.ergo-friend/ref.json",
+  "hands": {
+    "relationship": "two-handed asymmetric",
+    "dominant_handshape": "1",
+    "non_dominant_handshape": "1",
+    "passive_arm": "N"
+  },
+  "hosts": ["fiona", "cristine", "maya", "grace"],
+  "checkpoints": [
+    {"id": "right_handshape_start", "phase": "start", "category": "handshape", "pass": "index handshape matches the reference still"},
+    {"id": "right_handshape_end", "phase": "end", "category": "handshape", "pass": "index handshape matches the reference still"},
+    {"id": "left_handshape_start", "phase": "start", "category": "handshape", "pass": "index handshape matches the reference still"},
+    {"id": "left_handshape_end", "phase": "end", "category": "handshape", "pass": "index handshape matches the reference still"},
+    {"id": "right_palm_start", "phase": "start", "category": "palm", "pass": "palm orientation matches the reference still"},
+    {"id": "right_palm_end", "phase": "end", "category": "palm", "pass": "palm orientation matches the reference still"},
+    {"id": "left_palm_start", "phase": "start", "category": "palm", "pass": "palm orientation matches the reference still"},
+    {"id": "left_palm_end", "phase": "end", "category": "palm", "pass": "palm orientation matches the reference still"},
+    {"id": "wrist_spacing_start", "phase": "start", "category": "inter_hand", "target": 0.6747, "unit": "shoulder_widths", "pass": "clip wrist distance matches the reference within the measured tolerance"},
+    {"id": "wrist_spacing_end", "phase": "end", "category": "inter_hand", "target": 0.6943, "unit": "shoulder_widths", "pass": "clip wrist distance matches the reference within the measured tolerance"},
+    {"id": "index_gap_start", "phase": "start", "category": "inter_hand", "target": 0.2424, "unit": "shoulder_widths", "pass": "clip index-tip distance matches the reference within the measured tolerance"},
+    {"id": "index_gap_end", "phase": "end", "category": "inter_hand", "target": 0.2824, "unit": "shoulder_widths", "pass": "clip index-tip distance matches the reference within the measured tolerance"},
+    {"id": "left_position_start", "phase": "start", "category": "inter_hand", "pass": "left wrist and index tip match the reference body-frame position, not a mirror of the right"},
+    {"id": "left_position_end", "phase": "end", "category": "inter_hand", "pass": "left wrist and index tip match the reference body-frame position, not a mirror of the right"},
+    {"id": "right_clearance", "phase": "path", "category": "clearance", "pass": "right arm clears the torso at every gate sample on every host"},
+    {"id": "left_clearance", "phase": "path", "category": "clearance", "pass": "left arm clears the torso at every gate sample on every host"},
+    {"id": "right_path", "phase": "path", "category": "path", "pass": "right wrist and index tip follow the reference phases"},
+    {"id": "left_path", "phase": "path", "category": "path", "pass": "left wrist and index tip follow the reference phases"},
+    {"id": "no_limb_intersection", "phase": "path", "category": "clearance", "pass": "neither arm passes through the torso or the other arm in the playback sheets"}
+  ],
+  "measured_before_repair": {
+    "start": {"wrist_distance": 0.7859, "index_tip_distance": 0.1603, "mirror_error": 0.0001},
+    "end": {"wrist_distance": 0.9026, "index_tip_distance": 0.5534, "mirror_error": 0.0},
+    "verdict": "fail: left arm is a mirror of the right; reference is asymmetric"
+  }
+}

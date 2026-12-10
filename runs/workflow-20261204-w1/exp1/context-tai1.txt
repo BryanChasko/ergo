@@ -1,0 +1,1 @@
+read the staged context files first, in this order: 1. 1-docs-motion-guardrails.md.md, 2. facts.md. they are in the context directory.

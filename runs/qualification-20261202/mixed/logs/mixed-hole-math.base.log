@@ -1,0 +1,14 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________________ test_plays_like_branches ___________________________
+
+    def test_plays_like_branches():
+        assert build_holes.plays_like_ft(100, 10) == 110
+        assert build_holes.plays_like_ft(100, -10) == 95
+        assert build_holes.plays_like_ft(100, 0) == 100
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+dataset/scripts/tests/test_build_holes.py:26: Failed
+=========================== short test summary info ============================
+FAILED dataset/scripts/tests/test_build_holes.py::test_plays_like_branches - ...

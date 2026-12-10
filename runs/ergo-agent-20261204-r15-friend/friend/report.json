@@ -1,0 +1,79 @@
+{
+  "estimated_cost_usd": 0.13995017299999998,
+  "id": "friend",
+  "sign": "friend",
+  "state": {
+    "checks_ok": true,
+    "dirty": false,
+    "export": ".ergo/export/sign-friend-fiona.glb",
+    "exports": {
+      "fiona": ".ergo/export/sign-friend-fiona.glb"
+    },
+    "finished": false,
+    "gate_ok": true,
+    "tests_ok": true,
+    "two_hand": {
+      "end": {
+        "frame": 23,
+        "index_tip_distance": {
+          "clip": 0.2978,
+          "delta": 0.0154,
+          "reference": 0.2824
+        },
+        "mirror_error": {
+          "clip": 0.1267,
+          "reference": 0.2259
+        },
+        "ok": false,
+        "position_error": {
+          "l_index_tip": 0.2315,
+          "l_wrist": 0.2593,
+          "r_index_tip": 0.3762,
+          "r_wrist": 0.246
+        },
+        "wrist_distance": {
+          "clip": 0.7925,
+          "delta": 0.0982,
+          "reference": 0.6943
+        }
+      },
+      "start": {
+        "frame": 8,
+        "index_tip_distance": {
+          "clip": 0.4138,
+          "delta": 0.1714,
+          "reference": 0.2424
+        },
+        "mirror_error": {
+          "clip": 0.1771,
+          "reference": 0.1581
+        },
+        "ok": false,
+        "position_error": {
+          "l_index_tip": 0.2856,
+          "l_wrist": 0.276,
+          "r_index_tip": 0.1588,
+          "r_wrist": 0.2539
+        },
+        "wrist_distance": {
+          "clip": 0.6514,
+          "delta": -0.0233,
+          "reference": 0.6747
+        }
+      }
+    },
+    "two_hand_ok": false,
+    "verified_hosts": [
+      "fiona"
+    ],
+    "verify_ok": true
+  },
+  "status": "blocked",
+  "tool_calls": 21,
+  "turns": 20,
+  "usage": {
+    "inputTokens": 80,
+    "outputTokens": 17796,
+    "totalTokens": 503743
+  }
+}

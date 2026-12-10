@@ -1,0 +1,46 @@
+data/reinvent26/editorial.json format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Formatter would have printed the following content:
+  
+     30  30 │         "label": "Thursday — MGM Grand, Wynn, Caesars Palace, re:Play",
+     31  31 │         "route": "MGM Grand morning, Wynn at 12:00, Caesars Palace at 15:30, then bus from Venetian Expo Hall C to re:Play in the evening.",
+     32     │ - → → → "topics":·["open-weight·models",·"amazon·leo",·"lambda·microvms·+·web·functions"],
+         32 │ + → → → "topics":·[
+         33 │ + → → → → "open-weight·models",
+         34 │ + → → → → "amazon·leo",
+         35 │ + → → → → "lambda·microvms·+·web·functions"
+         36 │ + → → → ],
+     33  37 │         "learn": "What breaks at scale: storage bottlenecks, networks under attack, licensing lock-in?"
+     34  38 │       },
+    ······· │ 
+    229 233 │                 "head": ["From and to", "Walk", "Notes"],
+    230 234 │                 "rows": [
+    231     │ - → → → → → → → → ["Venetian·to·Caesars·Palace",·"5·to·10·min",·"Pedestrian·bridge"],
+        235 │ + → → → → → → → → [
+        236 │ + → → → → → → → → → "Venetian·to·Caesars·Palace",
+        237 │ + → → → → → → → → → "5·to·10·min",
+        238 │ + → → → → → → → → → "Pedestrian·bridge"
+        239 │ + → → → → → → → → ],
+    232 240 │                   ["Wynn to Encore", "5 min", "Same complex, connected"],
+    233 241 │                   [
+    ······· │ 
+    623 631 │                   ],
+    624 632 │                   ["MGM Grand", "10am to 8pm", "6:30am to 9pm", "6:30am to 8pm"],
+    625     │ - → → → → → → → → ["Mandalay·Bay",·"10am·to·8pm",·"6:30am·to·9pm",·"6:30am·to·8pm"]
+        633 │ + → → → → → → → → [
+        634 │ + → → → → → → → → → "Mandalay·Bay",
+        635 │ + → → → → → → → → → "10am·to·8pm",
+        636 │ + → → → → → → → → → "6:30am·to·9pm",
+        637 │ + → → → → → → → → → "6:30am·to·8pm"
+        638 │ + → → → → → → → → ]
+    626 639 │                 ]
+    627 640 │               }
+  
+
+Checked 1 file in 26ms. No fixes applied.
+Found 1 error.
+check ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Some errors were emitted while running checks.
+  
+

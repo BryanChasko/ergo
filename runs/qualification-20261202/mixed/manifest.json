@@ -1,0 +1,146 @@
+{
+  "shard": "mixed",
+  "run": "qualification-20261202",
+  "base_sha": "899cc22",
+  "scratch_clone_method": "git clone --no-local from ~/code/chasko-labs/cloudcroft-disc-golf, then git checkout --detach 899cc22 (one clone per task under work/)",
+  "status": "done",
+  "tasks": [
+    {
+      "task_id": "mixed-plays-like",
+      "source_repo": "~/code/chasko-labs/cloudcroft-disc-golf",
+      "base_sha": "899cc22",
+      "test_patch_sha256": "05ba32e83306b821c05a78a2f2041219bae92604e3d4ff96d8e482a71b1b89c5",
+      "reference_patch_sha256": "d049469a354955b3aadac37099391bb20d323974404c71e37c2f2bb18211c347",
+      "fixture_source_sha256_after_reference": {
+        "backend/plays-like/src/main.rs": "4dacd71dd5cb5f21202067437d2e3d2d7fc50d1cbc0843c12e8ed181da9be84b"
+      },
+      "verifier": "cargo test -p plays-like",
+      "working_directory": "backend",
+      "base_exit": 101,
+      "reference_exit": 0,
+      "repeat_exit": 0,
+      "qualified": true,
+      "attempts": 1,
+      "scratch_clone": "work/mixed-plays-like",
+      "logs": [
+        "logs/mixed-plays-like.base.log",
+        "logs/mixed-plays-like.reference.1.log",
+        "logs/mixed-plays-like.reference.2.log"
+      ],
+      "notes": "test patch adds tests::non_finite_query_param_rejected (existing 5 tests unchanged, all pass at base). base fails: param() accepts NaN, assertion at main.rs:120. reference patch changes param() only: rejects non-finite values. the reference patch touches the same file as the test module; the two hunks are separate.",
+      "verifier_network": "unshare -rn: new network namespace with loopback only. probe socket.create_connection(('1.1.1.1',443)) -> OSError Errno 101 Network is unreachable; cargo run with CARGO_NET_OFFLINE=true --offline, deps prefetched by cargo fetch --locked in setup",
+      "protected_paths": [
+        "backend/Cargo.lock",
+        "backend/Cargo.toml",
+        "backend/plays-like/Cargo.toml",
+        "backend/scorecard/Cargo.toml"
+      ]
+    },
+    {
+      "task_id": "mixed-scorecard-range",
+      "source_repo": "~/code/chasko-labs/cloudcroft-disc-golf",
+      "base_sha": "899cc22",
+      "test_patch_sha256": "6f817932eb0ef71431d681786a0d2a2d9da74fa5fb95a44adbef61f6fede464f",
+      "reference_patch_sha256": "6f17c43cc76a66734afcbb709184b25729b0b171578d740b8d64802084ebc8dd",
+      "fixture_source_sha256_after_reference": {
+        "backend/scorecard/src/main.rs": "56704463be0e2fd9777cde0da2b0aafc8a497e8b8be060263c4caa9d1404c466"
+      },
+      "verifier": "cargo test -p scorecard",
+      "working_directory": "backend",
+      "base_exit": 101,
+      "reference_exit": 0,
+      "repeat_exit": 0,
+      "qualified": true,
+      "attempts": 1,
+      "scratch_clone": "work/mixed-scorecard-range",
+      "logs": [
+        "logs/mixed-scorecard-range.base.log",
+        "logs/mixed-scorecard-range.reference.1.log",
+        "logs/mixed-scorecard-range.reference.2.log"
+      ],
+      "notes": "test patch adds tests::hole_zero_rejected (existing 5 tests unchanged). the rule that hole numbers start at 1 is fixture-defined, not a documented product rule. base accepts hole#00 and fails the assertion at scorecard/src/main.rs:221. reference patch adds n >= 1 to the hole number check in validate_post.",
+      "verifier_network": "unshare -rn: new network namespace with loopback only. probe socket.create_connection(('1.1.1.1',443)) -> OSError Errno 101 Network is unreachable; cargo test --offline with CARGO_NET_OFFLINE=true",
+      "protected_paths": [
+        "backend/Cargo.lock",
+        "backend/Cargo.toml",
+        "backend/plays-like/Cargo.toml",
+        "backend/scorecard/Cargo.toml"
+      ]
+    },
+    {
+      "task_id": "mixed-hole-math",
+      "source_repo": "~/code/chasko-labs/cloudcroft-disc-golf",
+      "base_sha": "899cc22",
+      "test_patch_sha256": "72234f8815dfdd075134be4cb10e7f823b799b7182064d97cb6129d057b4a741",
+      "reference_patch_sha256": "d4c965c878c59d007f1bf09ddfe3f4a7a18853410676e090e83cce62d7c3a180",
+      "fixture_source_sha256_after_reference": {
+        "dataset/scripts/build_holes.py": "88f7a1906218419908a50fa45c212a5f0f9211dc0c7b4debb64c811cde672ffa"
+      },
+      "verifier": "python3 -m pytest dataset/scripts/tests/test_build_holes.py::test_plays_like_branches -q",
+      "working_directory": ".",
+      "base_exit": 1,
+      "reference_exit": 0,
+      "repeat_exit": 0,
+      "qualified": true,
+      "attempts": 1,
+      "scratch_clone": "work/mixed-hole-math",
+      "logs": [
+        "logs/mixed-hole-math.base.log",
+        "logs/mixed-hole-math.reference.1.log",
+        "logs/mixed-hole-math.reference.2.log"
+      ],
+      "notes": "existing test_plays_like_branches passes at base, so the test patch appends pytest.raises(ValueError) for plays_like_ft(100, nan) and adds import pytest. base: DID NOT RAISE. reference patch raises ValueError on non-finite inputs.",
+      "verifier_network": "unshare -rn: new network namespace with loopback only. probe socket.create_connection(('1.1.1.1',443)) -> OSError Errno 101 Network is unreachable; PYTHONDONTWRITEBYTECODE=1 and -p no:cacheprovider so the run writes nothing to the clone beyond pytest output",
+      "protected_paths": [
+        "dataset/byron-ligon-tiki.json",
+        "dataset/cloudcroft-community.json",
+        "dataset/anchors.json",
+        "dataset/anchor-elevations.json",
+        "dataset/survey-assets.json"
+      ]
+    },
+    {
+      "task_id": "mixed-survey-parse",
+      "source_repo": "~/code/chasko-labs/cloudcroft-disc-golf",
+      "base_sha": "899cc22",
+      "test_patch_sha256": "fcef4162827bc9ef016a77ae97bd9b445ef44e3cd527d073ea1f7e1065a89135",
+      "reference_patch_sha256": "6df78b46a835f2691f83dd1af32a662f63e334bb827ada18a169f2d465a1ff13",
+      "fixture_source_sha256_after_reference": {
+        "dataset/scripts/validate_survey.py": "7e06cfb1fe003a8d15600e988ac8496e9d723a8e7dc9b446e90dd00c2cd618e8"
+      },
+      "verifier": "python3 -m pytest dataset/scripts/tests/test_validate_survey.py::test_parse_note_variants -q",
+      "working_directory": ".",
+      "base_exit": 1,
+      "reference_exit": 0,
+      "repeat_exit": 0,
+      "qualified": true,
+      "attempts": 1,
+      "scratch_clone": "work/mixed-survey-parse",
+      "logs": [
+        "logs/mixed-survey-parse.base.log",
+        "logs/mixed-survey-parse.reference.1.log",
+        "logs/mixed-survey-parse.reference.2.log"
+      ],
+      "notes": "existing test_parse_note_variants passes at base, so the test patch appends an assertion that parse_note('par 5, 1,134 ft, brg 90') distance is 1134.0. base reads 134.0 (assert 134.0 == 1134.0). reference patch allows comma thousands separators in DIST_RE and strips commas before float().",
+      "verifier_network": "unshare -rn: new network namespace with loopback only. probe socket.create_connection(('1.1.1.1',443)) -> OSError Errno 101 Network is unreachable; PYTHONDONTWRITEBYTECODE=1 and -p no:cacheprovider",
+      "protected_paths": [
+        "dataset/byron-ligon-tiki.json",
+        "dataset/cloudcroft-community.json",
+        "dataset/anchors.json",
+        "dataset/anchor-elevations.json",
+        "dataset/survey-assets.json"
+      ]
+    }
+  ],
+  "blocked": [],
+  "commands": [
+    "git clone --no-local <src> work/<task>; git -C work/<task> checkout --detach 899cc22",
+    "cd work/mixed-plays-like/backend && cargo fetch --locked  (setup, network allowed)",
+    "git diff > patches/<task>.test.patch  (after editing the test file in the clone)",
+    "unshare -rn env CARGO_NET_OFFLINE=true cargo test -p <crate> --offline  (base, test patch only)",
+    "git diff > patches/<task>.reference.patch  (after revert and edit of implementation only)",
+    "git apply patches/<task>.test.patch && git apply patches/<task>.reference.patch; run verifier twice under unshare -rn",
+    "unshare -rn env PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -p no:cacheprovider <verifier>  (python tasks, repo root)",
+    "sha256sum patches/*.patch"
+  ]
+}

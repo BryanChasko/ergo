@@ -1,0 +1,11 @@
+{"estimated_cost_usd": 0.00213015, "metrics": {"latencyMs": 1381}, "seconds": 2.8092410329845734, "status": 200, "stop_reason": "tool_use", "turn": 1, "usage": {"cacheReadInputTokens": 0, "cacheWriteInputTokens": 1378, "inputTokens": 4, "outputTokens": 70, "totalTokens": 1452}}
+{"estimated_cost_usd": 0.017579199, "metrics": {"latencyMs": 2334}, "seconds": 3.7079775750171393, "status": 200, "stop_reason": "tool_use", "turn": 2, "usage": {"cacheReadInputTokens": 1378, "cacheWriteInputTokens": 12103, "inputTokens": 4, "outputTokens": 269, "totalTokens": 13754}}
+{"estimated_cost_usd": 0.012490148, "metrics": {"latencyMs": 1869}, "seconds": 3.3008252730360255, "status": 200, "stop_reason": "tool_use", "turn": 3, "usage": {"cacheReadInputTokens": 13481, "cacheWriteInputTokens": 8565, "inputTokens": 4, "outputTokens": 80, "totalTokens": 22130}}
+{"estimated_cost_usd": 0.007918768, "metrics": {"latencyMs": 1798}, "seconds": 3.23912427702453, "status": 200, "stop_reason": "tool_use", "turn": 4, "usage": {"cacheReadInputTokens": 22046, "cacheWriteInputTokens": 5102, "inputTokens": 4, "outputTokens": 52, "totalTokens": 27204}}
+{"estimated_cost_usd": 0.009423359, "metrics": {"latencyMs": 1711}, "seconds": 3.2102680040406995, "status": 200, "stop_reason": "tool_use", "turn": 5, "usage": {"cacheReadInputTokens": 27148, "cacheWriteInputTokens": 6081, "inputTokens": 4, "outputTokens": 49, "totalTokens": 33282}}
+{"estimated_cost_usd": 0.009165607000000001, "metrics": {"latencyMs": 2123}, "seconds": 3.602558462996967, "status": 200, "stop_reason": "tool_use", "turn": 6, "usage": {"cacheReadInputTokens": 33229, "cacheWriteInputTokens": 5738, "inputTokens": 4, "outputTokens": 53, "totalTokens": 39024}}
+{"attempt": 1, "error": "[Errno 7] Argument list too long: 'aws'", "retryable": true, "status": "error", "turn": 7}
+{"attempt": 2, "error": "[Errno 7] Argument list too long: 'aws'", "retryable": true, "status": "error", "turn": 7}
+{"attempt": 3, "error": "[Errno 7] Argument list too long: 'aws'", "retryable": true, "status": "error", "turn": 7}
+{"attempt": 4, "error": "[Errno 7] Argument list too long: 'aws'", "retryable": true, "status": "error", "turn": 7}
+{"attempt": 5, "error": "[Errno 7] Argument list too long: 'aws'", "retryable": true, "status": "error", "turn": 7}

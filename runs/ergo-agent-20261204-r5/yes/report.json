@@ -1,0 +1,24 @@
+{
+  "estimated_cost_usd": 0.024200483999999998,
+  "finish_summary": "Sign `yes` solved and verified end-to-end.\n\nPace: first token ASL_2011_07_22_Brady/s35/2313-2330 (#YES, clip_frames_24fps=6.8 -> movement=7). Layout: start/rise=8, start_hold=12, end=19, end_hold=23, rest=35.\n\nFit: run_fit host=cristine keys=auto -> exit 0, path_ok=true, path_min_clear_mm=8.08, clear_by_host fiona=23.63/cristine=8.08/maya=106.7/grace=101.91, no contacts. apply_fit wrote keys=[4,7].\n\nTests: 171 passed. Gate: GATE sign=yes result=PASS fiona=23.6/205.1 cristine=8.3/202.6 maya=106.7/215.0 grace=101.9/208.0 reasons=none.\n\nrun_checks: pytest 171 passed; LEXICON PASS 61 entries, 0 failures; GLOSS PASS 30 tokens, 0 failures (strict).\n\nExport: CLIP_OK sign-yes.glb action=yes (host fiona). Bake verify: BAKE_OK worst=0.0000 rad (tol 0.020), all sampled frames f1/f8/f12/f19/f23/f35 match source pose tables exactly on shoulder/elbow/wrist/neck bones.",
+  "id": "yes",
+  "sign": "yes",
+  "state": {
+    "checks_ok": true,
+    "dirty": false,
+    "export": ".ergo/export/sign-yes.glb",
+    "finished": true,
+    "gate_ok": true,
+    "summary": "Sign `yes` solved and verified end-to-end.\n\nPace: first token ASL_2011_07_22_Brady/s35/2313-2330 (#YES, clip_frames_24fps=6.8 -> movement=7). Layout: start/rise=8, start_hold=12, end=19, end_hold=23, rest=35.\n\nFit: run_fit host=cristine keys=auto -> exit 0, path_ok=true, path_min_clear_mm=8.08, clear_by_host fiona=23.63/cristine=8.08/maya=106.7/grace=101.91, no contacts. apply_fit wrote keys=[4,7].\n\nTests: 171 passed. Gate: GATE sign=yes result=PASS fiona=23.6/205.1 cristine=8.3/202.6 maya=106.7/215.0 grace=101.9/208.0 reasons=none.\n\nrun_checks: pytest 171 passed; LEXICON PASS 61 entries, 0 failures; GLOSS PASS 30 tokens, 0 failures (strict).\n\nExport: CLIP_OK sign-yes.glb action=yes (host fiona). Bake verify: BAKE_OK worst=0.0000 rad (tol 0.020), all sampled frames f1/f8/f12/f19/f23/f35 match source pose tables exactly on shoulder/elbow/wrist/neck bones.",
+    "tests_ok": true,
+    "verify_ok": true
+  },
+  "status": "done",
+  "tool_calls": 10,
+  "turns": 9,
+  "usage": {
+    "inputTokens": 36,
+    "outputTokens": 1520,
+    "totalTokens": 64912
+  }
+}

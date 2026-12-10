@@ -1,0 +1,79 @@
+command 4e8b72ca-1a9c-4d63-97f4-b4be1ac091aa
+APPLIED friend keys=removed
+16:46:25 | INFO: Data are loaded, start creating Blender stuff
+16:46:25 | INFO: Blender create Mesh node char:earringsShape
+16:46:25 | INFO: Draco Decoder: Decode primitive char:earringsShape
+16:46:25 | INFO: Blender create Mesh node char:bead_necklaceShape
+16:46:25 | INFO: Draco Decoder: Decode primitive char:bead_necklaceShape
+16:46:25 | INFO: Blender create Mesh node char:eyes_innerShape
+16:46:25 | INFO: Draco Decoder: Decode primitive char:eyes_innerShape
+16:46:25 | INFO: Blender create Mesh node char:eyes_outerShape
+16:46:25 | INFO: Draco Decoder: Decode primitive char:eyes_outerShape
+16:46:25 | INFO: Blender create Mesh node char:eyebrowsShape
+16:46:25 | INFO: Draco Decoder: Decode primitive char:eyebrowsShape
+16:46:25 | INFO: Blender create Mesh node char:eyelashesShape
+16:46:25 | INFO: Draco Decoder: Decode primitive char:eyelashesShape
+16:46:25 | INFO: Blender create Mesh node char:headShape
+16:46:25 | INFO: Draco Decoder: Decode primitive char:headShape
+16:46:25 | INFO: Blender create Mesh node char:mouthShape
+16:46:25 | INFO: Draco Decoder: Decode primitive char:mouthShape
+16:46:25 | INFO: Blender create Mesh node char:feet_skinShape
+16:46:25 | INFO: Draco Decoder: Decode primitive char:feet_skinShape
+16:46:25 | INFO: Blender create Mesh node char:shoesShape
+16:46:25 | INFO: Draco Decoder: Decode primitive char:shoesShape
+16:46:25 | INFO: Blender create Mesh node char:hairShape
+16:46:25 | INFO: Draco Decoder: Decode primitive char:hairShape
+16:46:25 | INFO: Blender create Mesh node char:hair_cardsShape
+16:46:25 | INFO: Draco Decoder: Decode primitive char:hair_cardsShape
+16:46:25 | INFO: Blender create Mesh node char:hairbandShape
+16:46:25 | INFO: Draco Decoder: Decode primitive char:hairbandShape
+16:46:25 | INFO: Blender create Mesh node char:hairtieShape
+16:46:25 | INFO: Draco Decoder: Decode primitive char:hairtieShape
+16:46:25 | INFO: Blender create Mesh node char:legs_skinShape
+16:46:25 | INFO: Draco Decoder: Decode primitive char:legs_skinShape
+16:46:25 | INFO: Blender create Mesh node char:pantsShape
+16:46:25 | INFO: Draco Decoder: Decode primitive char:pantsShape
+16:46:25 | INFO: Blender create Mesh node char:camiShape
+16:46:25 | INFO: Draco Decoder: Decode primitive char:camiShape
+16:46:25 | INFO: Blender create Mesh node char:shirtShape
+16:46:25 | INFO: Draco Decoder: Decode primitive char:shirtShape
+16:46:25 | INFO: Blender create Mesh node char:torso_skinShape
+16:46:25 | INFO: Draco Decoder: Decode primitive char:torso_skinShape
+16:46:25 | INFO: glTF import finished in 0.27s
+INFO Draco is available, use library at /root/blender-5.2.5-linux-x64/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /root/blender-5.2.5-linux-x64/lib/libbf_intern_meshopt_bridge.so
+16:46:25 | INFO: Starting glTF 2.0 export
+16:46:25 | INFO: Finished glTF 2.0 export in 0.3014507293701172 s
+
+CLIP_OK /root/blender/friend-left-ik-export/out/sign-friend-left.glb action=friend
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+DracoDecoder | Decoded 414 vertices, 2064 indices
+DracoDecoder | Decoded 1368 vertices, 6912 indices
+DracoDecoder | Decoded 1962 vertices, 4560 indices
+DracoDecoder | Decoded 1962 vertices, 4560 indices
+DracoDecoder | Decoded 224 vertices, 1062 indices
+DracoDecoder | Decoded 718 vertices, 3348 indices
+DracoDecoder | Decoded 2411 vertices, 13530 indices
+DracoDecoder | Decoded 3129 vertices, 14181 indices
+DracoDecoder | Decoded 86 vertices, 312 indices
+DracoDecoder | Decoded 3116 vertices, 6720 indices
+DracoDecoder | Decoded 1141 vertices, 5955 indices
+DracoDecoder | Decoded 2785 vertices, 11106 indices
+DracoDecoder | Decoded 444 vertices, 1983 indices
+DracoDecoder | Decoded 650 vertices, 2928 indices
+DracoDecoder | Decoded 78 vertices, 288 indices
+DracoDecoder | Decoded 569 vertices, 2736 indices
+DracoDecoder | Decoded 180 vertices, 396 indices
+DracoDecoder | Decoded 648 vertices, 3252 indices
+DracoDecoder | Decoded 3040 vertices, 15318 indices
+
+Blender quit
+16:46:29 | INFO: Data are loaded, start creating Blender stuff
+16:46:29 | INFO: glTF import finished in 0.08s
+TWO_HAND_JSON {"clip": "/root/blender/friend-left-ik-export/out/sign-friend-left.glb", "frames": [{"frame": 8, "shoulder_width_m": 0.28916, "l_wrist": [0.2609, 0.8409, -0.5625], "l_index_tip": [-0.0475, 1.0259, -0.64], "r_wrist": [-0.3929, 0.7071, -0.5107], "r_index_tip": [-0.0801, 0.7568, -0.3235], "wrist_distance": 0.6694, "index_tip_distance": 0.4167}, {"frame": 12, "shoulder_width_m": 0.28916, "l_wrist": [0.2609, 0.8409, -0.5625], "l_index_tip": [-0.0475, 1.0259, -0.64], "r_wrist": [-0.3929, 0.7071, -0.5107], "r_index_tip": [-0.0801, 0.7568, -0.3235], "wrist_distance": 0.6694, "index_tip_distance": 0.4167}, {"frame": 23, "shoulder_width_m": 0.28916, "l_wrist": [0.2255, 0.8143, -0.5026], "l_index_tip": [-0.1146, 0.9036, -0.3943], "r_wrist": [-0.4513, 0.6859, -0.4737], "r_index_tip": [-0.2767, 0.9845, -0.3483], "wrist_distance": 0.6895, "index_tip_distance": 0.1869}, {"frame": 27, "shoulder_width_m": 0.28916, "l_wrist": [0.2255, 0.8143, -0.5026], "l_index_tip": [-0.1146, 0.9036, -0.3943], "r_wrist": [-0.4513, 0.6859, -0.4737], "r_index_tip": [-0.2767, 0.9845, -0.3483], "wrist_distance": 0.6895, "index_tip_distance": 0.1869}]}
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+
+Blender quit
+CMD_EXIT 0
+status Success
+local copy: /tmp/blender-friend-left-ik-export/

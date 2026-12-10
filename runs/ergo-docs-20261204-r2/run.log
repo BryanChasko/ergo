@@ -1,0 +1,62 @@
+{
+  "estimated_cost_usd": 0.7114902190000001,
+  "failures": [],
+  "ok": false,
+  "reports": [
+    {
+      "estimated_cost_usd": 0.398242537,
+      "finish_summary": "wrote .ergo/asset-audit.md and .ergo/third-party-assets.txt. the audit covers every image path under docs and assets with cited evidence. eight studio galt mocap video stills (docs/assets/ref-*.png) are class third-party-person and listed for removal. host renders, ui captures, site-audit shots, and project graphics are host-only. synthetic non-host people from the image api are class unknown and flagged for an owner decision, since the text does not settle that part of the rule.",
+      "id": "asset-audit",
+      "sign": "docs",
+      "state": {
+        "checks_ok": false,
+        "dirty": true,
+        "export": null,
+        "exports": {},
+        "finished": true,
+        "gate_ok": false,
+        "summary": "wrote .ergo/asset-audit.md and .ergo/third-party-assets.txt. the audit covers every image path under docs and assets with cited evidence. eight studio galt mocap video stills (docs/assets/ref-*.png) are class third-party-person and listed for removal. host renders, ui captures, site-audit shots, and project graphics are host-only. synthetic non-host people from the image api are class unknown and flagged for an owner decision, since the text does not settle that part of the rule.",
+        "tests_ok": false,
+        "two_hand": null,
+        "two_hand_ok": false,
+        "verified_hosts": [],
+        "verify_ok": false
+      },
+      "status": "done",
+      "tool_calls": 48,
+      "turns": 17,
+      "usage": {
+        "inputTokens": 969,
+        "outputTokens": 33731,
+        "totalTokens": 933013
+      }
+    },
+    {
+      "estimated_cost_usd": 0.313247682,
+      "id": "readme-audit",
+      "sign": "docs",
+      "state": {
+        "checks_ok": false,
+        "dirty": true,
+        "export": null,
+        "exports": {},
+        "finished": false,
+        "gate_ok": false,
+        "tests_ok": false,
+        "two_hand": null,
+        "two_hand_ok": false,
+        "verified_hosts": [],
+        "verify_ok": false
+      },
+      "status": "blocked",
+      "tool_calls": 53,
+      "turns": 24,
+      "usage": {
+        "inputTokens": 1008,
+        "outputTokens": 11558,
+        "totalTokens": 1020530
+      }
+    }
+  ],
+  "tokens_used": 1953543
+}

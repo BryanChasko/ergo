@@ -1,0 +1,28 @@
+{
+  "estimated_cost_usd": 0.046092871,
+  "finish_summary": "wrote docs/ergo-agents.md (95 lines) covering what ergo does, the agent loop and tools table, the finish gate, a 13-row parallel fleets table from the runs summary, totals with the uncounted-runs note, the serial friend repair and gpu lock, next changes (batched blender passes, docs mode, fan-out), and the no-image-judging acceptance model. verified lowercase ascii, no banned words, and all numbers cross-checked against the two sources.",
+  "id": "ergo-doc",
+  "sign": "docs",
+  "state": {
+    "checks_ok": false,
+    "dirty": true,
+    "export": null,
+    "exports": {},
+    "finished": true,
+    "gate_ok": false,
+    "summary": "wrote docs/ergo-agents.md (95 lines) covering what ergo does, the agent loop and tools table, the finish gate, a 13-row parallel fleets table from the runs summary, totals with the uncounted-runs note, the serial friend repair and gpu lock, next changes (batched blender passes, docs mode, fan-out), and the no-image-judging acceptance model. verified lowercase ascii, no banned words, and all numbers cross-checked against the two sources.",
+    "tests_ok": false,
+    "two_hand": null,
+    "two_hand_ok": false,
+    "verified_hosts": [],
+    "verify_ok": false
+  },
+  "status": "done",
+  "tool_calls": 6,
+  "turns": 4,
+  "usage": {
+    "inputTokens": 805,
+    "outputTokens": 5644,
+    "totalTokens": 29380
+  }
+}

@@ -1,0 +1,4 @@
+[fiona] thank-you: 127.7s 
+[cristine] thank-you: 196.1s 
+[maya] thank-you: 239.7s 
+[grace] thank-you: 227s 

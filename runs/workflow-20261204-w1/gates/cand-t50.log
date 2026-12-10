@@ -1,0 +1,4 @@
+
+aws: [ERROR]: An error occurred (InvalidInstanceId) when calling the SendCommand operation: Instances not in a valid state for account
+local copy: /tmp/blender-gate-cand-t50/
+exit=254

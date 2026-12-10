@@ -1,0 +1,34 @@
+✔ valid owner token passes (8.059361ms)
+✔ rejects wrong email, aud, issuer, token_use, expiry (23.622514ms)
+✔ rejects token signed by another key and malformed input (144.06781ms)
+✔ handler returns 401 without or with garbage bearer, never the request (1.870675ms)
+✔ owner token rewrites exact paths and prefixes into private/ (3.753864ms)
+✔ path allowlist rejects traversal, encoding, bare prefix and other keys (0.627677ms)
+✔ owner token on a non-allowed path gets 404, no token gets 401 (1.187876ms)
+✔ rejects alg none, HS256 and a missing kid (4.318511ms)
+✔ rejects unknown kid when the override key set lacks it (3.738114ms)
+✔ email_verified must be exactly true (15.921409ms)
+✔ email is matched case-insensitively (3.273156ms)
+✔ baked-in subs: a verified allowlisted email with another sub is refused (10.128672ms)
+✔ empty allowedSubs fails closed: rejects an allowlisted verified email, 403 through the handler (23.453424ms)
+✔ the sentinel is matched by identity: a claim named forbidden does not turn a valid token into a 403 (4.429521ms)
+✔ FORBIDDEN is frozen and non-owner tokens return it by identity (3.77252ms)
+✔ wrong audience and access-token token_use are refused on the new prefixes (7.072787ms)
+✔ success path rewrites the uri and strips the authorization header (0.916562ms)
+✔ valid token for a non-allowlisted user gets 403 on every gated path (3.932312ms)
+✔ a path outside the allowlist is 404 for an allowed user (0.779082ms)
+✔ /writing/issues.json is allowed and rewritten into private/; near-miss paths are not (2.915941ms)
+✔ fetchJwks accepts only 200 with a keys array (4.808247ms)
+✔ writing-data-auth: fetchJwks rejects a body one character over the cap (2.030788ms)
+✔ writing-data-auth: fetchJwks accepts a body exactly at the cap (0.896815ms)
+✔ writing-data-auth: an oversize refresh leaves the cached key set in place (8.358126ms)
+✔ writing-data-auth: a second unknown-kid refresh inside the window is suppressed (4.63495ms)
+✔ writing-data-auth: an unknown-kid refresh is allowed again once the window has passed (6.3658ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 552.867871

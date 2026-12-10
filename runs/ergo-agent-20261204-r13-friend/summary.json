@@ -1,0 +1,9 @@
+{
+  "estimated_cost_usd": 0,
+  "failures": [
+    "friend: friend: increase max_tokens above 8192"
+  ],
+  "ok": false,
+  "reports": [],
+  "tokens_used": 456972
+}

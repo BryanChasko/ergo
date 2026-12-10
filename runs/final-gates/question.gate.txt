@@ -1,0 +1,1 @@
+GATE sign=question result=PASS fiona=31.3/- cristine=17.5/- maya=170.7/- grace=176.3/- reasons=none

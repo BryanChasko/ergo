@@ -1,0 +1,22 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________________ test_parse_note_variants ___________________________
+
+    def test_parse_note_variants():
+        assert validate_survey.parse_note("par 3, 134 ft, brg 215") == {
+            "par": 3,
+            "distance_ft": 134.0,
+            "bearing_deg": 215,
+        }
+        assert validate_survey.parse_note("Par4 320ft brg7") == {
+            "par": 4,
+            "distance_ft": 320.0,
+            "bearing_deg": 7,
+        }
+        assert validate_survey.parse_note("muddy, fence left") == {}
+>       assert validate_survey.parse_note("par 5, 1,134 ft, brg 90")["distance_ft"] == 1134.0
+E       assert 134.0 == 1134.0
+
+dataset/scripts/tests/test_validate_survey.py:104: AssertionError
+=========================== short test summary info ============================
+FAILED dataset/scripts/tests/test_validate_survey.py::test_parse_note_variants

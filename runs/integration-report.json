@@ -1,0 +1,90 @@
+{
+  "friend": {
+    "keys": [
+      4,
+      7
+    ],
+    "layout": {
+      "end": 23,
+      "end_hold": 27,
+      "rest": 39,
+      "start": 8,
+      "start_hold": 12
+    }
+  },
+  "goodbye": {
+    "keys": [
+      4,
+      7
+    ],
+    "layout": {
+      "end": 28,
+      "end_hold": 32,
+      "rest": 44,
+      "start": 8,
+      "start_hold": 12
+    }
+  },
+  "hello": {
+    "keys": [
+      4,
+      7
+    ],
+    "layout": {
+      "end": 20,
+      "end_hold": 24,
+      "rest": 36,
+      "start": 8,
+      "start_hold": 12
+    }
+  },
+  "no": {
+    "keys": [
+      4,
+      7
+    ],
+    "layout": {
+      "end": 16,
+      "end_hold": 20,
+      "rest": 32,
+      "start": 8,
+      "start_hold": 12
+    }
+  },
+  "question": {
+    "keys": [
+      4,
+      7
+    ],
+    "layout": {
+      "end": 26,
+      "end_hold": 30,
+      "rest": 42,
+      "start": 8,
+      "start_hold": 12
+    }
+  },
+  "thank-you": {
+    "keys": [],
+    "layout": {
+      "end": 16,
+      "end_hold": 19,
+      "rest": 36,
+      "start": 7,
+      "start_hold": 8
+    }
+  },
+  "yes": {
+    "keys": [
+      4,
+      7
+    ],
+    "layout": {
+      "end": 19,
+      "end_hold": 23,
+      "rest": 35,
+      "start": 8,
+      "start_hold": 12
+    }
+  }
+}

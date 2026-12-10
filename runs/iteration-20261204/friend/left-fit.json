@@ -1,0 +1,214 @@
+{
+  "sign": "friend",
+  "side": "l",
+  "host": "fiona",
+  "start": {
+    "lsh": [
+      0.073,
+      -0.438,
+      -0.32
+    ],
+    "lel": [
+      0.9067,
+      -0.6199,
+      -1.4118
+    ],
+    "lwr": [
+      -0.7982,
+      0.2375,
+      0.1242
+    ]
+  },
+  "end": {
+    "lsh": [
+      0.1337,
+      -0.3778,
+      -0.354
+    ],
+    "lel": [
+      1.0542,
+      -0.8543,
+      -1.3314
+    ],
+    "lwr": [
+      -1.4033,
+      -0.0767,
+      -0.4622
+    ]
+  },
+  "keys": [],
+  "residual": {
+    "start_mm": 54.84,
+    "end_mm": 97.66
+  },
+  "clear_mm": {
+    "start": 20.14,
+    "end": 20.14,
+    "path_min": 20.16
+  },
+  "clear_by_host": {
+    "path_min": {
+      "fiona": 20.16,
+      "cristine": 21.08,
+      "maya": 33.87,
+      "grace": 34.07
+    }
+  },
+  "contact_mm": {
+    "start": null,
+    "end": null
+  },
+  "before": {
+    "start": {
+      "row": {
+        "lsh": [
+          0.0168,
+          -0.2896,
+          -0.1153
+        ],
+        "lel": [
+          0.7801,
+          -0.7996,
+          -1.6727
+        ],
+        "lwr": [
+          -1.0091,
+          0.0125,
+          0.2773
+        ]
+      },
+      "residual_mm": 253.02,
+      "clear_mm": 7.54,
+      "contact_mm": null
+    },
+    "end": {
+      "row": {
+        "lsh": [
+          0.0072,
+          -0.0518,
+          -0.2756
+        ],
+        "lel": [
+          1.425,
+          -0.9985,
+          -1.6509
+        ],
+        "lwr": [
+          2.3631,
+          -0.9131,
+          -0.3425
+        ]
+      },
+      "residual_mm": 250.72,
+      "clear_mm": 5.12,
+      "contact_mm": null
+    }
+  },
+  "fit": {
+    "reference": "tests/.ergo-friend/ref.json",
+    "rig": "/root/rigs/hosts/fiona/fiona.glb",
+    "path_hosts": [
+      "fiona",
+      "cristine",
+      "maya",
+      "grace"
+    ],
+    "path_offsets_m": {
+      "fiona": 0.0,
+      "cristine": 2.0,
+      "maya": 4.0,
+      "grace": 6.0
+    },
+    "path_floor_mm": 20.0,
+    "shoulder_width_m": 0.28916,
+    "seed": 7,
+    "max_evals": 800,
+    "penalty": "20 x max(0, 8 - clear_mm)",
+    "keys": [],
+    "start_phase": 0.387755,
+    "contact_mode": "off",
+    "targets": "anchored",
+    "targets_world": {
+      "start": {
+        "el": [
+          0.21073,
+          0.00244,
+          1.15177
+        ],
+        "wr": [
+          0.07545,
+          -0.12422,
+          1.25135
+        ],
+        "tip": [
+          -0.00429,
+          -0.1694,
+          1.25137
+        ]
+      },
+      "end": {
+        "el": [
+          0.18118,
+          0.0226,
+          1.14202
+        ],
+        "wr": [
+          0.06518,
+          -0.11652,
+          1.26865
+        ],
+        "tip": [
+          0.00216,
+          -0.14776,
+          1.29799
+        ]
+      }
+    },
+    "aim_seed": {
+      "start": {
+        "row": {
+          "lsh": [
+            0.1528,
+            -0.3616,
+            -0.5347
+          ],
+          "lel": [
+            0.473,
+            -0.6741,
+            -1.2208
+          ],
+          "lwr": [
+            -0.295,
+            0.4002,
+            -0.0463
+          ]
+        },
+        "residual_mm": 91.71,
+        "clear_mm": -1.25,
+        "contact_mm": null
+      },
+      "end": {
+        "row": {
+          "lsh": [
+            0.0587,
+            -0.2559,
+            -0.6071
+          ],
+          "lel": [
+            1.1792,
+            -0.7261,
+            -1.3314
+          ],
+          "lwr": [
+            -1.272,
+            -0.1017,
+            -0.3154
+          ]
+        },
+        "residual_mm": 94.72,
+        "clear_mm": -26.01,
+        "contact_mm": null
+      }
+    }
+  }
+}

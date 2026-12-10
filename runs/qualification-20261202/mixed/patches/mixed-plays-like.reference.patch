@@ -1,0 +1,23 @@
+diff --git a/backend/plays-like/src/main.rs b/backend/plays-like/src/main.rs
+index 5a5e6f1..7770477 100644
+--- a/backend/plays-like/src/main.rs
++++ b/backend/plays-like/src/main.rs
+@@ -40,11 +40,16 @@ fn param(
+     query: &lambda_http::aws_lambda_events::query_map::QueryMap,
+     key: &str,
+ ) -> Result<f64, String> {
+-    query
++    let value = query
+         .first(key)
+         .ok_or_else(|| format!("missing query param: {key}"))?
+         .parse::<f64>()
+-        .map_err(|_| format!("bad number for query param: {key}"))
++        .map_err(|_| format!("bad number for query param: {key}"))?;
++    if value.is_finite() {
++        Ok(value)
++    } else {
++        Err(format!("non-finite query param: {key}"))
++    }
+ }
+ 
+ async fn handler(event: Request) -> Result<Response<Body>, Error> {

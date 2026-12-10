@@ -6,8 +6,9 @@ write paths, and acceptance may not.
 
 owner: ergo-lab. executor: ec2 harness team. reference baseline: the
 hand-rolled `ergo_lab` loop rows under `runs/ergo-docs-20261204-*/`
-and `runs/ergo-agent-20261204*/` (11 docs runs at 1.3567 usd; 13 agent
-tasks at 187 turns, 7 done and 6 blocked, at 0.9018 usd).
+and `runs/ergo-agent-20261204*/` (6 docs runs over 14 tasks at
+2.0389 usd in logged calls; 13 agent tasks at 187 turns, 7 done and
+6 blocked, at 0.9018 usd).
 
 ## rules both arms share
 
@@ -41,11 +42,12 @@ tasks at 187 turns, 7 done and 6 blocked, at 0.9018 usd).
 - id: `code-fix-small`
 - context (staged, read-only): `ergo_lab/fleet.py`,
   `tests/test_bedrock_fleet.py`.
-- prompt: in `ergo_lab/fleet.py`, make `BudgetExceeded` carry
-  the spent and cap numbers in its message while keeping the
-  existing exception type and every existing call site
-  unchanged. add one focused test for the message in
-  `tests/test_bedrock_fleet.py`. do not edit any other file.
+- prompt: in `ergo_lab/fleet.py`, add a `remaining()` method to
+  `Budget` that returns the tokens left before the cap, never
+  below 0, and returns `None` when the cap is 0 or less (no cap).
+  keep every existing method and call site unchanged. add one
+  focused test for the three cases in `tests/test_bedrock_fleet.py`.
+  do not edit any other file.
 - write paths: `ergo_lab/fleet.py`, `tests/test_bedrock_fleet.py`.
 - max turns: 16.
 - acceptance: `python3 -m pytest tests/test_bedrock_fleet.py`
@@ -59,12 +61,42 @@ tasks at 187 turns, 7 done and 6 blocked, at 0.9018 usd).
 - prompt: call bedrock converse once on `us.amazon.ergo-1.0`
   with a forced tool use that records a pose verdict with a
   strict pass or fail enum for the fixed candidate text in
-  the prompt appendix. budget maxTokens at 1024. record the
+  the appendix below. budget maxTokens at 1024. record the
   request and response json, tokens, seconds, and cost.
 - write paths: `.ergo/judge-pack.json` only.
 - max turns: 6.
 - acceptance: stop reason is tool use, the verdict block is
   present and schema-valid, and usage reconciles with cost.
+
+## appendix: judge task input
+
+candidate text, sent verbatim as the user message:
+
+```text
+sign: hello. right hand open and flat, palm facing out, fingertips
+touching the right temple. the hand moves outward and away from the
+head about 15 cm, then stops. the left arm hangs relaxed at the side.
+the right elbow stays outside the torso outline in every frame.
+```
+
+tool schema, forced with `toolChoice` set to this tool:
+
+```json
+{
+  "name": "record_verdict",
+  "inputSchema": {
+    "json": {
+      "type": "object",
+      "properties": {
+        "verdict": { "type": "string", "enum": ["pass", "fail"] },
+        "reason": { "type": "string" }
+      },
+      "required": ["verdict", "reason"],
+      "additionalProperties": false
+    }
+  }
+}
+```
 
 ## out of scope
 

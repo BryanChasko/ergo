@@ -1,0 +1,1 @@
+GATE sign=goodbye result=PASS fiona=11.1/- cristine=10.8/- maya=71.1/- grace=72.7/- reasons=none

@@ -1,0 +1,62 @@
+{
+  "estimated_cost_usd": 0.15859517299999998,
+  "failures": [],
+  "ok": false,
+  "reports": [
+    {
+      "estimated_cost_usd": 0.09917436099999999,
+      "id": "retry-policy",
+      "sign": "docs",
+      "state": {
+        "checks_ok": false,
+        "dirty": true,
+        "export": null,
+        "exports": {},
+        "finished": false,
+        "gate_ok": false,
+        "tests_ok": false,
+        "two_hand": null,
+        "two_hand_ok": false,
+        "verified_hosts": [],
+        "verify_ok": false
+      },
+      "status": "blocked",
+      "tool_calls": 19,
+      "turns": 10,
+      "usage": {
+        "inputTokens": 1767,
+        "outputTokens": 16745,
+        "totalTokens": 123059
+      }
+    },
+    {
+      "estimated_cost_usd": 0.059420812,
+      "finish_summary": "Added scripts/qa/sign_rotation_budget.py, which parses render_host_shots.py with ast, extracts SIGNS/SIGNS_END literal entries, and checks shared arm keys via joint_range.check_transition with --sign/--all output and exit codes 0/1/2. Added tests/test_sign_rotation_budget.py with a fake source covering a 176 deg wrist failure, a small passing change, and a missing sign.",
+      "id": "rotation-budget",
+      "sign": "docs",
+      "state": {
+        "checks_ok": false,
+        "dirty": true,
+        "export": null,
+        "exports": {},
+        "finished": true,
+        "gate_ok": false,
+        "summary": "Added scripts/qa/sign_rotation_budget.py, which parses render_host_shots.py with ast, extracts SIGNS/SIGNS_END literal entries, and checks shared arm keys via joint_range.check_transition with --sign/--all output and exit codes 0/1/2. Added tests/test_sign_rotation_budget.py with a fake source covering a 176 deg wrist failure, a small passing change, and a missing sign.",
+        "tests_ok": false,
+        "two_hand": null,
+        "two_hand_ok": false,
+        "verified_hosts": [],
+        "verify_ok": false
+      },
+      "status": "done",
+      "tool_calls": 14,
+      "turns": 7,
+      "usage": {
+        "inputTokens": 892,
+        "outputTokens": 9151,
+        "totalTokens": 66659
+      }
+    }
+  ],
+  "tokens_used": 189718
+}

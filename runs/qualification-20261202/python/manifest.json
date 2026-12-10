@@ -1,0 +1,72 @@
+{
+  "shard": "python",
+  "run": "qualification-20261202",
+  "scratch_clone_method": "git clone --no-local from source, detached checkout at base sha",
+  "tasks": [
+    {
+      "task_id": "py-catalog-fallback",
+      "source_repo": "~/code/chasko-labs/reinvent26-planner",
+      "base_sha": "426f65d",
+      "reference_sha": "804e837",
+      "test_patch_sha256": "8d94b53c36bb11180073c5e66a75cd59d873c82ce30ac2aadaec3ff5e9e7b569",
+      "verifier": "python3 -m pytest -q tests/test_fill.py::test_resolve_catalog_path_prefers_catalog_json",
+      "base_exit": 1,
+      "reference_exit": 0,
+      "repeat_exit": 0,
+      "qualified": true,
+      "attempts": 1,
+      "notes": "test patch = reference test diff for tests/test_fill.py (adds the test). base fails with AttributeError (resolve_catalog_path missing). reference patch = cli/ (fill.py, newevents.py)."
+    },
+    {
+      "task_id": "py-daymaps-label",
+      "source_repo": "~/code/chasko-labs/reinvent26-planner",
+      "base_sha": "629f852",
+      "reference_sha": "4a2565b",
+      "test_patch_sha256": "3dba4cb7fa7ea3faf214fe4c5bfa873cec73d2a3d83a6cce6755b5a5c2171035",
+      "verifier": "python3 -m pytest -q tests/test_daymaps.py::test_single_venue_dot_label_collapses_to_count",
+      "base_exit": 1,
+      "reference_exit": 0,
+      "repeat_exit": 0,
+      "qualified": true,
+      "attempts": 1,
+      "notes": "test patch = reference test diff plus scratch branch assertion (fixtures/daymaps_branch.py): records ImageDraw.text calls and asserts '3 sessions, numbered at right' was drawn. base fails on that assertion. reference patch = cli/daymaps.py."
+    },
+    {
+      "task_id": "py-near-venue-gap",
+      "source_repo": "~/code/chasko-labs/reinvent26-planner",
+      "base_sha": "4a2565b",
+      "reference_sha": "ed0d921",
+      "test_patch_sha256": "07ec2a74a2c3cc32d079174f46bf4bd9109ddd308385fe9655501edda31537bc",
+      "verifier": "python3 -m pytest -q tests/test_mapper.py::test_venue_gap_compatibility",
+      "base_exit": 1,
+      "reference_exit": 0,
+      "repeat_exit": 0,
+      "qualified": true,
+      "attempts": 1,
+      "notes": "scratch fixture adds default-value assertion: _gap_needed with no near_venue_gap key == 45 and NEAR_VENUE_GAP == 45 (added by fixtures/near_default.py). base fails 30 == 45. reference test-file change (docstring only) is not in the test patch."
+    },
+    {
+      "task_id": "py-shortlist-type",
+      "source_repo": "~/code/chasko-labs/reinvent26-planner",
+      "base_sha": "20cfd3f",
+      "reference_sha": "d264fa5",
+      "test_patch_sha256": "347e6e71b0854c0d14aafaec8d757a361f1ea990dbde2df8ff1416de0abd6864",
+      "verifier": "python3 -m pytest -q tests/test_cache.py::test_type_keeps_only_that_format",
+      "base_exit": 4,
+      "reference_exit": 0,
+      "repeat_exit": 0,
+      "qualified": true,
+      "attempts": 1,
+      "notes": "test patch = reference test diff for tests/test_cache.py (adds the test). reference patch = cli/ only. base exit 4 is a collection ImportError (filter_by_type missing), not an assertion failure."
+    }
+  ],
+  "blocked": [],
+  "commands": [
+    "bash qualify.sh (driver; full log in qualification.log)",
+    "git clone --no-local <source> scratch/<task>; git checkout --detach <base>",
+    "git diff <base> -- tests/ > patches/<task>.test.patch (fixture built by checkout of reference tests, plus fixtures/*.py for near-venue and daymaps)",
+    "git apply patches/<task>.test.patch; python3 -m pytest -q <verifier node>  (base run)",
+    "git diff <base> <ref> -- . ':(exclude)tests' > patches/<task>.reference.patch; git apply; verifier run; verifier repeat run",
+    "sha256sum patches/<task>.test.patch"
+  ]
+}

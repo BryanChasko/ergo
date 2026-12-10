@@ -1,0 +1,5 @@
+~/code/bryanchasko/ergo/runs/workflow-20261204-w1/stage3/cand-t25/sheets2/friend-fiona.png
+~/code/bryanchasko/ergo/runs/workflow-20261204-w1/stage3/cand-t25/sheets2/friend-cristine.png
+~/code/bryanchasko/ergo/runs/workflow-20261204-w1/stage3/cand-t25/sheets2/friend-maya.png
+~/code/bryanchasko/ergo/runs/workflow-20261204-w1/stage3/cand-t25/sheets2/friend-grace.png
+~/code/bryanchasko/ergo/runs/workflow-20261204-w1/stage3/cand-t25/sheets2/index-01.png
