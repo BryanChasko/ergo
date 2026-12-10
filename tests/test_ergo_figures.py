@@ -48,13 +48,15 @@ def test_figure_committed(name):
         assert img.size == SIZES[name]
 
 
-def test_jobs_blocked_bar_is_amber(tmp_path):
+def test_jobs_blocked_signal_is_end_cap(tmp_path):
     out = tmp_path / "jobs.png"
     figures.jobs(out)
     with Image.open(out) as img:
-        blocked = img.getpixel((450, 168 + 7 * 38))
-        assert blocked == (255, 153, 0)
-        finished = img.getpixel((350, 168))
+        body = img.getpixel((450, 168 + 7 * 38))
+        assert body == (45, 55, 70)
+        cap = img.getpixel((585, 168 + 7 * 38))
+        assert cap == (255, 153, 0)
+        finished = img.getpixel((320, 160))
         assert finished == (233, 230, 220)
 
 
