@@ -4,6 +4,14 @@
 
 - all 8 image requests are filled: r1 hero and r6 token cup as treated plates in assets/ergo/, r2/r3/r4/r5/r7/r8 drawn in code by scripts/ergo_figures.py with tests, rental chart restaged into the same slate language. the 7 orphaned bench-era files are deleted. r1 and r7 reworked after #46 changed their requests (two-path hero, five meters with idle-free zeros).
 
+## 2026-12-10 references archive
+
+- added docs/references/: 39 published sources (8 official, 31 aws builder center posts) captured by three parallel build-part workers, one file each, merged here. docs/references/README.md holds findings across sources and open conflicts.
+- corrected the worker entry for the bedrock model card: knowledge bases and count tokens are listed as not supported.
+- readme now carries: cache prices and the measured cache share (82.2% of 12.1 million logged input tokens were cache reads), the reasoning_effort range from the model card (low to max, none rejected), in-region inference not offered, 64-layer attention layout, 400 and 2,200 tokens per second figures, zero data retention, the us$20 million license clause, and palo alto networks security figures.
+- field notes: replaced the fixed-effort claim and the line that called cache reads a defect.
+- open: temperature (logged rejection vs a community sample) needs a logged run with and without the field.
+
 ## 2026-12-10 readme lead and limits
 
 - README opens on the cost and stall contrast instead of the release date. headings state the takeaway (model size vs active size, small tasks finish while unsplit tasks stall, billing units). model facts are one table of decision numbers; general definitions cut.

@@ -1,6 +1,6 @@
 # Getting to Know the Amazon Ergo Open-Weight Coding Model
 
-a finished agent job on amazon ergo 1.0 costs 2 to 9 cents on amazon bedrock. the same model, handed an unsplit readme, burned 24 turns and wrote nothing, and self-hosting its public weights starts at 8 h200 gpus for $63.296 an hour. task size, output budget, and billing unit decide which of those outcomes a team gets. measured numbers on this page come from the bedrock run logs committed in `runs/`; estimates and published prices are labeled as such.
+a finished agent job on amazon ergo 1.0 costs 2 to 9 cents on amazon bedrock. the same model, handed an unsplit readme, burned 24 turns and wrote nothing, and self-hosting its public weights starts at 8 h200 gpus for $63.296 an hour. task size, output budget, and billing unit decide which of those outcomes a team gets. measured numbers on this page come from the bedrock run logs committed in `runs/`; estimates and published prices are labeled as such, and [references](docs/references/README.md) archives 39 published sources with what each adds.
 
 ![two paths on one slab: a short shard stack with a green test bar and coins against a looping tangled slab with an empty page, gpu rack, and running meter](assets/ergo/ergo-two-paths-hero-1076x496.webp)
 _chunked pays coins · unsplit loops the meter_
@@ -9,20 +9,22 @@ _chunked pays coins · unsplit loops the meter_
 
 _full size sets the memory bill; active size sets the per-token cost._
 
-| fact             | value                                                                 |
-| ---------------- | --------------------------------------------------------------------- |
-| total parameters | 1.1 trillion                                                          |
-| experts          | 256 routed, 8 chosen per token, plus 1 shared expert that always runs |
-| active per token | about 55 billion                                                      |
-| input context    | 1,048,576 tokens                                                      |
-| maximum reply    | 128k tokens, reasoning included                                       |
-| weights          | 626 gb (mxfp4), 1.17 tb (mxfp8), 2.22 tb (bf16)                       |
-| input            | text only                                                             |
-| reasoning        | always on, billed as output tokens                                    |
+| fact             | value                                                                                              |
+| ---------------- | -------------------------------------------------------------------------------------------------- |
+| total parameters | 1.1 trillion                                                                                       |
+| experts          | 256 routed, 8 chosen per token, plus 1 shared expert that always runs                              |
+| active per token | about 55 billion                                                                                   |
+| input context    | 1,048,576 tokens                                                                                   |
+| maximum reply    | 128k tokens, reasoning included                                                                    |
+| weights          | 626 gb (mxfp4), 1.17 tb (mxfp8), 2.22 tb (bf16)                                                    |
+| input            | text only                                                                                          |
+| layers           | 64: 48 attend to the last 512 tokens, 16 attend to the full context                                |
+| speed on bedrock | over 400 output tokens per second (aws figure); turbo mode about 2,200, limited preview            |
+| reasoning        | always on and billed as output tokens; `reasoning_effort` goes as low as `low` on chat completions |
 
 the mixture-of-experts layout splits the cost in two. compute per token tracks the 55 billion active parameters, which keeps hosted calls cheap. memory tracks all 1.1 trillion, because every expert has to stay loaded, which is why self-hosting needs a multi-gpu node.
 
-knowledge cutoff: may 2026 per the [aws bedrock model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html), june 2026 per the [hugging face model card](https://huggingface.co/Amazon-FMR/Ergo). license: the amazon ergo open-weights license, with commercial use under amazon's acceptable use policy ([aws product page](https://aws.amazon.com/products/ergo/)).
+knowledge cutoff: may 2026 per the [aws bedrock model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html), june 2026 per the [hugging face model card](https://huggingface.co/Amazon-FMR/Ergo). license: the amazon ergo open-weights license, free for commercial use under amazon's acceptable use policy; a separate agreement applies only to model-as-a-service businesses above us$20 million in revenue over any 12 months ([aws product page](https://aws.amazon.com/products/ergo/)). on bedrock, ergo runs with zero data retention and zero operator access.
 
 ![mixture of experts: one token through a router, 8 of 256 blocks lit plus 1 always-on](assets/charts/ergo-moe-1076x743.png)
 _one token in · 8 of 256 lit · 1 shared always on · 247 dark in memory_
@@ -31,7 +33,7 @@ _one token in · 8 of 256 lit · 1 shared always on · 247 dark in memory_
 
 strong fits are code work that a test can check: feature work, refactors, migrations, debugging, test generation, and review where the agent runs the check itself. the million-token context also suits whole-repository changes and long trace, log, and json analysis.
 
-weak fits are merges without review (amazon says first-try accuracy trails the strongest closed models and recommends verifying output), simple high-volume calls where fixed reasoning adds cost and no value, and general-knowledge or scientific questions that need the strongest available model.
+weak fits are merges without review (amazon says first-try accuracy trails the strongest closed models and recommends verifying output; palo alto networks measured credential leaks in 7.9% and installs of packages that do not exist in 9.5% of its security tests), simple high-volume calls where fixed reasoning adds cost and no value, and general-knowledge or scientific questions that need the strongest available model.
 
 ### pictures, short-text sorting, and vectors go to other amazon models
 
@@ -76,6 +78,8 @@ _task + tools · tool call · tool output · finish or cap_
 | tool call           | 1024             | works; the floor for any tool call            |
 | long code or report | 8,192 and 16,384 | cut off mid-task                              |
 | long code or report | 32,768           | a retry finished in 6 turns                   |
+
+**reuse the prompt prefix.** bedrock caches repeated input automatically, and cache reads cost $0.033 per million tokens on the us profile instead of $1.10. across all 627 logged calls, 82.2% of input tokens (9.95 million of 12.1 million) were cache reads, which cost about $0.33 instead of $10.95 uncached. keeping the system prompt, tool list, and staged files stable between turns keeps the prefix cacheable.
 
 **name the files.** listing the exact files to read keeps turns off search. on a tiny one-file edit, naming files made no difference.
 
@@ -141,10 +145,12 @@ _five meters · two idle-free · zero at rest_
 
 **billing unit:** input and output tokens. **idle:** no charge.
 
-| profile                  | where requests run             | input, per 1m tokens | output, per 1m tokens |
-| ------------------------ | ------------------------------ | -------------------- | --------------------- |
-| `global.amazon.ergo-1.0` | any supported region worldwide | $1.00                | $3.00                 |
-| `us.amazon.ergo-1.0`     | us regions only                | $1.10                | $3.30                 |
+| profile                  | where requests run             | input | output | cache read | cache write (30-minute ttl) |
+| ------------------------ | ------------------------------ | ----- | ------ | ---------- | --------------------------- |
+| `global.amazon.ergo-1.0` | any supported region worldwide | $1.00 | $3.00  | $0.03      | $1.25                       |
+| `us.amazon.ergo-1.0`     | us regions only                | $1.10 | $3.30  | $0.033     | $1.375                      |
+
+prices are per million tokens, from the [aws model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html). standard, flex, and batch tiers cost the same. published posts that quote "$1 and $3" are quoting the global profile. bedrock serves ergo through four apis: converse, invokemodel, responses, and openai-compatible chat completions.
 
 measured, from `runs/`:
 
@@ -244,9 +250,9 @@ _every block rule in one place._
 | limit                             | detail                                                                                                                                                                                                                                                                                                                                       | workaround                                                                     |
 | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | no image input                    | bedrock rejects requests with an image block                                                                                                                                                                                                                                                                                                 | send pictures to nova pro                                                      |
-| fixed reasoning                   | every call pays for full reasoning as output tokens; no effort setting                                                                                                                                                                                                                                                                       | send simple, high-volume calls to nova micro                                   |
-| no temperature                    | bedrock rejects the setting for ergo                                                                                                                                                                                                                                                                                                         | leave it out of the request                                                    |
-| inference profile required        | on-demand calls must name `us.amazon.ergo-1.0` or `global.amazon.ergo-1.0`; the plain model id `amazon.ergo-1.0` appears in the bedrock catalog, but the aws model card prices only the two profiles                                                                                                                                         | use a profile id                                                               |
+| reasoning always on               | `reasoning_effort` (chat completions) accepts low to max; `none` returns http 400, and reasoning always bills as output                                                                                                                                                                                                                      | set `reasoning_effort` to low for simple calls, or send them to nova micro     |
+| no temperature                    | a logged converse call with a temperature setting was rejected; one community sample sets it, unverified                                                                                                                                                                                                                                     | leave it out of the request                                                    |
+| inference profile required        | in-region inference is not offered, so on-demand calls must name `us.amazon.ergo-1.0` or `global.amazon.ergo-1.0`; the plain catalog id `amazon.ergo-1.0` is not called directly                                                                                                                                                             | use a profile id                                                               |
 | no bedrock knowledge bases        | the managed retrieval feature does not support ergo                                                                                                                                                                                                                                                                                          | build retrieval in the application, for example with titan text embeddings v2  |
 | no sagemaker serverless inference | 6 gb memory limit, no gpus                                                                                                                                                                                                                                                                                                                   | a gpu endpoint, ideally asynchronous so it can scale to zero                   |
 | no bedrock custom model import    | fails all three [import limits](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html): weights under 200 gb (ergo's smallest are 626 gb), a supported architecture (mistral, mixtral, flan, llama, gptbigcode, qwen, gpt-oss; ergo is `ErgoForCausalLM`), and context under 128k (ergo's is 1,048,576) | the bedrock profiles above, or self-hosting                                    |
@@ -290,6 +296,7 @@ the december 17 ember workshop stays meta-only. behind the scenes, lab-pack test
 
 ### deeper docs by topic
 
+- [references](docs/references/README.md): 39 published sources on ergo, summarized, with findings across them and open conflicts.
 - [bedrock fleet field notes](docs/bedrock-fleet-field-notes.md): every measured bedrock number.
 - [run logs](docs/run-logs.md): what each run records, the ledger, and the improvement loop.
 - [cost and usage projections](docs/cost-and-usage-projections.md): monthly bedrock estimates, hosting and training scenarios, teardown.

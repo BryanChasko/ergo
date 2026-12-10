@@ -13,13 +13,13 @@ no private paths or account ids appear here. the call and task rows behind every
 - model ids: `us.amazon.ergo-1.0` or `global.amazon.ergo-1.0`. the base id is not directly callable. always name the inference profile on every call and record the profile and region.
 - input and output: text in and text out only. an image content block is rejected. a negative test with an image block proves the limit from observed error, not from a doc claim.
 - api: `bedrock-runtime` converse with explicit `maxTokens` on every call. the cli invocation uses a named profile and region on every call. no credential is read, written, or placed in the request.
-- parameters: the temperature field is rejected. omit it. omit any effort knob; the model reasons on a fixed setting.
+- parameters: the temperature field is rejected. omit it. the converse runs here set no reasoning effort; the aws model card shows `reasoning_effort` from low to max on chat completions, and `none` returns http 400.
 - structured output and tool use: both work. a forced tool use that requires a named tool returns a tool use block with the arguments, instead of free text to parse.
 - streaming, cache counters, and metering: the converse response carries usage, metrics, and stop reason. every attempt logs status, tokens, seconds, and image count or the text equivalent when no images exist.
 
 ## why api-only performance is prompt and tooling work
 
-the hosted endpoint fixes the weights, sampler, and reasoning setting. we cannot change any of them without moving to open-weight hosting. there is no local sampler to tune, no logit edit, and no attempt to disable reasoning.
+the hosted endpoint fixes the weights and sampler, and reasoning cannot be turned off. we cannot change any of them without moving to open-weight hosting. there is no local sampler to tune, no logit edit, and no attempt to disable reasoning.
 
 that leaves five levers, and measured runs hit all five:
 
@@ -96,7 +96,7 @@ for image judging, composite views plus a strict pass or fail enum beat a single
 ## context hygiene for fixed reasoning
 
 - cap retrieved context and record actual usage. a planned cap of 6000 tokens per task held in this work. context increases input cost on every turn, even when the model ignores it.
-- reuse staged context files across turns instead of resending a full discovery trace. promptcache counters show cache read and cache write tokens; treat a cache read hit as a prompt defect to fix when the context is static.
+- reuse staged context files across turns instead of resending a full discovery trace. promptcache counters show cache read and cache write tokens. a high cache read share is the goal: across all 627 logged calls, 82.2% of input tokens were cache reads.
 - keep tool transcripts short. tool calls grow past a single argument string quickly, so the client writes the request json to a short lived file rather than a command line argument. this is a harness constraint, not a model setting.
 - make microvm or worktree isolation the default for runs that can edit. the verifier, not the agent summary, is the acceptance boundary.
 
