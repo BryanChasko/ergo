@@ -180,7 +180,7 @@ output: a recipe and dataset decision record with a measured data profile and a 
 | planned experiments                    |  $32.92 |
 | replication and failure reruns, capped |  $30.00 |
 | unallocated contingency                |  $37.08 |
-| hard ceiling                           | $100.00 |
+| ceiling                                | $100.00 |
 
 the planned experiments cost only part of the full budget. the reserve covers reruns and additional held-out tasks. a run stops before a call that would exceed its configured cap.
 

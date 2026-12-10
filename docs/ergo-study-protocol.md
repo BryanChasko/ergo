@@ -104,7 +104,7 @@ budget:
 | planned experiments                    |  $32.92 |
 | replication and failure reruns, capped |  $30.00 |
 | unallocated contingency                |  $37.08 |
-| hard ceiling                           | $100.00 |
+| ceiling                                | $100.00 |
 
 the reserve is for predeclared reruns of failed or blocked rows. it is not for new tasks, new prompts, or extra repetitions.
 

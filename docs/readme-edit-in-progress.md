@@ -68,7 +68,7 @@ working on: frame type runs small in the 9-frame grid at phone
 widths; the t9 wave glyph reads as a glitch, not a wave; the t5
 run_gate footnote sits crammed under the grid. plan: verify the task
 was a blender animation run and what the 9 turns built, then rework
-with recorded frames from the goodbye pipeline, larger type, a real wave
+with recorded frames from the goodbye pipeline, larger type, a legible wave
 mark, footnote breathing room.
 
 ## aws self-hosted: ec2 or sagemaker ai
