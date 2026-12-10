@@ -1,5 +1,9 @@
 # status
 
+## 2026-12-10 readme limits
+
+- replaced the readme plans list with a limits section that gives a workaround per limit. the planned study, self-hosted smoke, and comparison runs stay in docs/ergo-experiment-plan.md, docs/ergo-study-protocol.md, and docs/agent-toolbox-roadmap.md.
+
 ## 2026-12-10 readme guide voice
 
 - README reads as a general guide: the jobs section is now using ergo as a coding agent (agent loop, settings that decide whether a job finishes, a worked sign animation example, other job types, cost and finish rate). removed first-person and team-status wording from tables and prose.

@@ -87,7 +87,7 @@ _task + tools · tool call · tool output · finish or cap_
 | long code or report | 8,192 and 16,384 | cut off mid-task                              |
 | long code or report | 32,768           | a retry finished in 6 turns                   |
 
-**split big files.** an agent asked to audit a whole readme used 24 turns and wrote nothing. the same audit split into three 220-line pieces finished in 5 turns per piece.
+**split big files.** an agent asked to audit a whole readme used 24 turns and wrote nothing. the same audit split into three 220-line pieces finished in 5 turns per piece. this rests on one logged comparison.
 
 **name the files.** a prompt that lists the exact files to read keeps the agent from spending turns on search. on a tiny one-file edit, naming files made no difference.
 
@@ -258,26 +258,16 @@ the same files run on owned hardware with enough gpu memory. the 8x h200 node ab
 
 aws confirms ergo can be fine-tuned on sagemaker ai and publishes a lora recipe. lora trains a small add-on layer instead of changing all 1.1 trillion parameters. the recipe uses 4 `ml.p6-b200.48xlarge` nodes (32 b200 gpus), bf16 base weights, 16,384-token training examples, and 2 passes over the data. the cluster costs about $524.09 an hour, so $100 covers about 11.4 minutes, far short of a useful run. serverless customization does not list ergo. better prompts and retrieval come first, then a local check of the recipe and dataset.
 
-## Plans and limits
+## Limits
 
-_what runs next, and what ergo cannot do today._
+_what ergo cannot do today, and the workaround for each._
 
-### next
-
-1. a paid bedrock study: 12 tasks in python, typescript, and rust, each with and without tailored context. 2 typescript tasks still fail the qualification gate ([study plan](docs/ergo-experiment-plan.md), [protocol](docs/ergo-study-protocol.md)).
-2. a first aws self-hosted smoke test on the mxfp4 weights.
-3. the same tasks on bedrock and on the self-hosted copy, with identical context, to compare cost and quality directly.
-4. more piece-size and `maxTokens` measurements. the split-file result rests on one comparison.
-5. raw bedrock calls against a hosted agent runtime, to see whether the runtime changes token cost.
-
-### current limits
-
-- **no images.** ergo reads text only, so pictures go to nova pro.
-- **fixed reasoning.** simple calls pay for full reasoning.
-- **no temperature on bedrock.** bedrock rejects the setting.
-- **no bedrock import.** ergo exceeds the import size, architecture, and context limits.
-- **no bedrock knowledge bases.** they do not support ergo.
-- **no small-budget fine-tune.** the official recipe runs about $524 an hour.
+- **no images.** ergo reads text only. send pictures to nova pro.
+- **fixed reasoning.** every call pays for full reasoning. send simple, high-volume calls to nova micro.
+- **no temperature on bedrock.** bedrock rejects the setting. leave it out of the request.
+- **no bedrock custom model import.** ergo exceeds the import size, architecture, and context limits. use bedrock's own ergo profiles or self-host the weights.
+- **no bedrock knowledge bases.** they do not support ergo. build retrieval in the application, for example with titan text embeddings v2.
+- **no small-budget fine-tune.** the official lora recipe runs about $524 an hour. improve prompts and retrieval first.
 
 ## For contributors: logs, checks, and docs
 
