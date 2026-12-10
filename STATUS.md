@@ -16,7 +16,7 @@
 - public export: `scripts/export_public.py` writes a copy with no private git history, with call and task rows but no task prompts, tool transcripts, worktree paths, or project-specific artifacts. `scripts/check_public.py` and gitleaks both pass on the export, and its ledger matches the working ledger (635 calls, 41 tasks, $5.4313).
 - readme now starts with the hosting bill and agent loop, states the monthly self-host estimate, and points students to the guide before `runs/README.md`. the run guide maps each published figure to its evidence.
 - filler removed: the limits heading and the spending tables drop empty intensifiers, staging prose drops the banned adjective, and the first-person heading is gone.
-- the existing private repo cannot be flipped public: its history still carries raw transcripts and the old test fixture. the public link must use the fresh export.
+- visibility: bryan approved public access on 2026-12-10 after the history warning. the repo is public with older raw transcripts in history; the current tree is sanitized.
 
 ## 2026-12-10 meters go loud on idle
 
