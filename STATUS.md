@@ -1,5 +1,10 @@
 # status
 
+## 2026-12-10 strands eval task pack
+
+- landed [strands eval task pack](docs/strands-eval-task-pack.md) from pr 24, opened 2026-12-05: three frozen tasks (audit shard, small code fix with pinned test, forced tool-use judge call) plus shared rules, baselines from the recorded hand-loop runs, and the deliverable back. executor is the ec2 harness team; this repo supplies the pack and records the outcome.
+- fixed before any harness run: the code-fix task asked for spent and cap numbers in the `BudgetExceeded` message, which `ergo_lab/fleet.py` already carries, so its test could never fail against the unpatched file. the task now asks for `Budget.remaining()`. the judge task pointed at a prompt appendix that did not exist; the appendix is now in the pack. the docs baseline now reads 6 runs, 14 tasks, $2.0389 from the ledger.
+
 ## 2026-12-10 nova act and docs cost figure
 
 - added nova act to the readme: a row in the models-next-to-ergo table and an outside bedrock section in the reference tables. it is a separate aws service in us-east-1 with model id `nova-act-latest`, so the bedrock model index never listed it. two sources archived in docs/references/official.md, count now 41. not tested here.
