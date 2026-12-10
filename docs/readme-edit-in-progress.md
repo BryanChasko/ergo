@@ -40,21 +40,6 @@ working on (less urgent): the "nothing billed here" foot confuses.
 plan: say what it means, that routing carries no per-expert charge
 and the per-token price covers it.
 
-## each turn is one tool call, and the budget decides
-
-claim: a 256-token cap starves the tool call in 7 of 8 parallel runs
-while 1024 seats it. section carries the measured token budget table;
-the figure is the at-a-glance version.
-
-![maxtokens budget at 256 and 1024 to scale: reasoning fills the small cap with no room for a tool call, the tall cap seats one](../assets/charts/ergo-maxtokens-budget-1076x743.png)
-_256 chokes 7 of 8 | 1024 seats the call_
-
-working on: the figure never says what chokes (reasoning spends the
-whole reply budget, so the tool call never arrives) or what clears
-(reasoning leaves room, so the tool call ships). plan: explain both
-in the figure and add one logged example of each, the 256-starved
-run and the 1024 floor run, named by run folder.
-
 ## worked example: a sign animation job finished in 9 turns for $0.022
 
 claim: one goodbye clip through 9 typed tool turns for $0.022 on

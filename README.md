@@ -92,6 +92,9 @@ _task + tools · tool call · tool output · finish or cap_
 
 at 256 the hidden reasoning spends the whole reply budget, so the tool call never arrives and 7 of 8 parallel workers return nothing. at 1024 the same reasoning leaves room, so the tool call ships: 1024 is the floor for any tool use.
 
+![two maxtokens caps to scale: 256 filled by reasoning with no tool call, 1024 with room to ship one, each with a measured example](assets/charts/ergo-maxtokens-budget-1076x743.png)
+_256 chokes · 1024 clears · one measured example each_
+
 ### worked example: a sign animation job finished in 9 turns for $0.022
 
 blender-asl-cheremes animates american sign language signs on 3d characters for a website (public mirror: `BryanChasko/blender-asl-cheremes-public`). each sign needs keyframe timing, a hand path that clears the body, and an exported animation clip. reference timing comes from a research dataset of recorded signs.

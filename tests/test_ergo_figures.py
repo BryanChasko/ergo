@@ -81,7 +81,13 @@ def test_ladder_rungs_match_readme():
 
 
 def test_budget_matches_measured_rows():
-    assert figures.BUDGET == {"starve_cap": 256, "floor_cap": 1024, "starved": "7 of 8"}
+    assert figures.BUDGET == {
+        "starve_cap": 256,
+        "floor_cap": 1024,
+        "starved": "7 of 8",
+        "starve_eg": "8-way shard · 7 of 8 capped",
+        "floor_eg": "8-way fleet · 4.3s wall",
+    }
 
 
 def test_meters_idle_free_two_read_zero():
