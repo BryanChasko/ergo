@@ -7,6 +7,7 @@
 - readme now carries: cache prices and the measured cache share (82.2% of 12.1 million logged input tokens were cache reads), the reasoning_effort range from the model card (low to max, none rejected), in-region inference not offered, 64-layer attention layout, 400 and 2,200 tokens per second figures, zero data retention, the us$20 million license clause, and palo alto networks security figures.
 - field notes: replaced the fixed-effort claim and the line that called cache reads a defect.
 - open: temperature (logged rejection vs a community sample) needs a logged run with and without the field.
+- cleanup: worktrees ergo-wt-refs-{official,builder-1,builder-2} and .scratch/refs removed. prune-merged deleted agent/20261205-bedrock-fleet-notes (pr 23). local branches agent/20261210-refs-{official,builder-1,builder-2} stay: their one file each landed on main through pr 48, but they had no pr of their own, so prune-merged keeps them and branch -d reports not fully merged. agent/20261205-strands-eval-pack stays: no merged pr, not made in this session.
 
 ## 2026-12-10 readme lead and limits
 
