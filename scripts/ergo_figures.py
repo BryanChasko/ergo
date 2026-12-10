@@ -439,8 +439,8 @@ def five_meters(out):
 
 
 TRAYS = [
-    ("8x h200 · 1128 gb", 1128),
-    ("8x b200 · 1432 gb", 1432),
+    ("8-gpu h200 node · 1128 gb", 1128),
+    ("8-gpu b200 node · 1432 gb", 1432),
 ]
 WEIGHTS = [
     ("mxfp4", 626),
@@ -451,35 +451,30 @@ WEIGHTS = [
 
 def weight_trays(out):
     img, d = canvas(W6, H6)
-    header(d, "three weights · two trays", "memory math · not tested serving")
+    header(d, "three weights · two 8-gpu nodes", "memory math · zero self-hosted runs")
     foot(d, "fit = weights in gpu memory · plus room for cache", 686)
     base, col_h = 600, 380
     scale = col_h / 2220.0
     groups = [(84, TRAYS[0]), (576, TRAYS[1])]
-    headroom = {(0, 0): "502 free", (1, 0): "806 free", (1, 1): "262 free"}
-    short = {(0, 1): "42 short", (0, 2): "1092 short", (1, 2): "788 short"}
-    for gi, (gx, (title, cap)) in enumerate(groups):
-        rim = base - cap * scale
+    for gx, (title, cap) in groups:
         d.text((gx + 185, 168), title, font=bold(22), fill=BONE, anchor="ma")
         for wi, (wname, wgb) in enumerate(WEIGHTS):
             cx = gx + wi * 130
             top = base - wgb * scale
             fits = wgb <= cap
+            gap = cap - wgb
+            outcome = f"{gap} free" if fits else f"{-gap} short"
             d.rectangle([cx, top, cx + 110, base], fill=BONE if fits else DARK_BLOCK)
             d.rectangle([cx, base - 2, cx + 110, base], fill=BONE)
             d.text((cx + 55, base + 8), wname, font=mbold(19), fill=BONE, anchor="ma")
             d.text((cx + 55, base + 32), str(wgb), font=mreg(18), fill=DIM, anchor="ma")
-            if (gi, wi) in headroom:
-                mid = (rim + top) / 2
-                d.text(
-                    (cx + 55, mid - 12), headroom[(gi, wi)], font=mbold(16), fill=AMBER, anchor="ma"
-                )
-            else:
-                d.text((cx + 55, rim - 34), short[(gi, wi)], font=mbold(16), fill=DIM, anchor="ma")
-        d.line([(gx - 14, rim), (gx - 14, base)], fill=BONE, width=4)
-        d.line([(gx + 384, rim), (gx + 384, base)], fill=BONE, width=4)
-        d.line([(gx - 14, base), (gx + 384, base)], fill=BONE, width=4)
-        d.text((gx + 398, rim - 12), "rim", font=reg(16), fill=FAINT, anchor="la")
+            d.text(
+                (cx + 55, base + 56),
+                outcome,
+                font=mbold(16),
+                fill=AMBER if fits else BONE,
+                anchor="ma",
+            )
     img.save(out)
     return img
 

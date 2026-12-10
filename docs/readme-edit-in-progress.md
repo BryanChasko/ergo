@@ -55,18 +55,3 @@ run_gate footnote sits crammed under the grid. plan: verify the task
 was a blender animation run and what the 9 turns built, then rework
 with recorded frames from the goodbye pipeline, larger type, a legible wave
 mark, footnote breathing room.
-
-## aws self-hosted: ec2 or sagemaker ai
-
-claim: three weight blocks against two gpu trays, fit and headroom
-from the memory math table. section carries the precision and fit
-tables; the figure is the at-a-glance version.
-
-![three weight blocks set into two gpu trays, showing which fit and the headroom left in each](../assets/charts/ergo-weight-trays-1076x743.png)
-_626 / 1170 / 2220 gb | trays 1128 / 1432 gb | math, not serving_
-
-working on: cold readers ask what the two trays are and what "not
-tested serving" means. plan: name the trays in plain words (two
-rentable 8-gpu nodes), say the figure is memory math with zero
-self-hosted runs behind it, drop the rim rails, seat annotations
-inside or below the bars.
