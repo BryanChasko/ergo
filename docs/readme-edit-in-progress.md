@@ -70,18 +70,3 @@ tested serving" means. plan: name the trays in plain words (two
 rentable 8-gpu nodes), say the figure is memory math with zero
 self-hosted runs behind it, drop the rim rails, seat annotations
 inside or below the bars.
-
-## billing close: trainable sagemaker hyperpod lora
-
-claim: per-use bedrock cents and kiro credits against hourly gpu
-rent, owned hardware, and hyperpod training. section carries the
-billing table; the figure is the at-a-glance ladder.
-
-![billing ladder: bedrock cents and kiro credits per use above, hourly gpu rent, owned hardware, and hyperpod training per hour below](../assets/charts/ergo-billing-ladder-1076x743.png)
-_cents per use | dollars per hour | units labeled_
-
-working on: prices never name their currency on a page the whole
-world reads. plan: state us dollars once and use it everywhere, drop
-"published prices" filler where the price already shows, name the
-source list (aws and kiro price lists, sagemaker docs) once in the
-foot.
