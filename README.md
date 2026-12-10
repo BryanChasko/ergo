@@ -114,7 +114,7 @@ bedrock's managed retrieval feature, knowledge bases, does not support ergo, so 
 
 ### hosted: kiro cli
 
-kiro is an ai coding assistant that can use ergo as its model. kiro lists ergo as `amazon-ergo`: experimental, us-only, not on the free tier, with a 1.2x credit multiplier.
+kiro is an ai coding assistant that can use ergo as its model. the kiro cli lists ergo as `amazon-ergo`, an experimental preview with a 1.2x credit multiplier. the [kiro model table](https://kiro.dev/docs/models/) lists it as us-only and not on the free tier.
 
 ```bash
 kiro-cli chat --list-models --format json
