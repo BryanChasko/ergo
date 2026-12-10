@@ -21,19 +21,17 @@ _full size sets the memory bill; active size sets the per-token cost._
 
 the mixture-of-experts layout splits the cost in two. compute per token tracks the 55 billion active parameters, which keeps hosted calls cheap. memory tracks all 1.1 trillion, because every expert has to stay loaded, which is why self-hosting needs a multi-gpu node.
 
-fixed reasoning is the other cost driver. a two-line answer can carry thousands of billed output tokens of hidden reasoning, and no setting turns it down.
-
 knowledge cutoff: may 2026 per the [aws bedrock model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html), june 2026 per the [hugging face model card](https://huggingface.co/Amazon-FMR/Ergo). license: the amazon ergo open-weights license, with commercial use under amazon's acceptable use policy ([aws product page](https://aws.amazon.com/products/ergo/)).
 
 > **image request:** mixture of experts diagram. one token entering a router, 8 of 256 expert blocks lit plus 1 always-on block, the other blocks dark but still present in memory.
 
-### where ergo fits
+### test-checked code work fits; unreviewed merges do not
 
 strong fits are code work that a test can check: feature work, refactors, migrations, debugging, test generation, and review where the agent runs the check itself. the million-token context also suits whole-repository changes and long trace, log, and json analysis.
 
 weak fits are merges without review (amazon says first-try accuracy trails the strongest closed models and recommends verifying output), simple high-volume calls where fixed reasoning adds cost and no value, and general-knowledge or scientific questions that need the strongest available model.
 
-### companion amazon models
+### pictures, short-text sorting, and vectors go to other amazon models
 
 pictures, cheap text sorting, and search vectors go to other amazon models on bedrock.
 
@@ -51,9 +49,9 @@ none of these models draws or edits pictures. every amazon model on bedrock is i
 
 _in the logged runs, splitting the task and raising `maxTokens` turned stalls into finishes; tests decide what counts as done._
 
-### the agent loop
+### each turn is one tool call and one tool result
 
-a coding agent is a loop around the model. the harness in this repo, `ergo_lab/agent.py`, gives each job its own git worktree (a second checkout of the target repo) and repeats three steps:
+a coding agent is a loop around the model. `ergo_lab/agent.py`, the harness in this repo, gives each job its own git worktree (a second checkout of the target repo) and repeats three steps:
 
 1. send the task, the conversation so far, and a tool list through the bedrock converse api (`aws bedrock-runtime converse`).
 2. receive a tool call back: a tool name and its arguments, such as `read_file` with a path, or `run_tests`.
@@ -63,7 +61,7 @@ one round is a turn. a job ends when the model calls `finish`, or blocks at its 
 
 > **image request:** the agent loop. harness and model passing three things in a circle: task plus tools, a tool call, the tool output. a turn counter beside the loop.
 
-### settings that decide whether a job finishes
+### four settings decide whether a job finishes
 
 **split big files.** an agent asked to audit a whole readme used 24 turns and wrote nothing. split into three 220-line pieces, the same audit finished in 5 turns per piece. this rests on one logged comparison.
 
@@ -82,7 +80,7 @@ one round is a turn. a job ends when the model calls `finish`, or blocks at its 
 
 > **image request:** `maxTokens` as a cup. reasoning fills it from the bottom; at 256 the cup overflows before any tool call; at 1024 a tool call sits on top.
 
-### worked example: animating a sign
+### worked example: a sign animation job finished in 9 turns for $0.022
 
 blender-asl-cheremes animates american sign language signs on 3d characters for a website (public mirror: `BryanChasko/blender-asl-cheremes-public`). each sign needs keyframe timing, a hand path that clears the body, and an exported animation clip. reference timing comes from asllvd, a research dataset of recorded signs.
 
@@ -104,13 +102,13 @@ total: 9 turns, 10 tool calls, $0.022 in model fees.
 
 > **image request:** the goodbye job as a strip of 9 frames, one per turn, each showing the tool name and a one-word result. last frame: the exported character mid-wave.
 
-### other logged job types
+### docs and pipeline jobs, and a context test that found no gain
 
 - **docs.** audit and rewrite a repo readme, then write an agent guide for it, with writes limited to named files. 11 runs cost $1.3567.
 - **pipeline.** parallel agents write scoring heuristics, a context builder, and a joint-range checking script, then generate candidate hand poses for one sign.
 - **one small edit, with and without extra context.** six runs, 2 per setup, all passed the citation check. without extra context: 4 to 5 turns, $0.0076 to $0.0103 each. with extra context: 9 turns at about $0.02 each, then 6 to 7 turns at $0.0083 to $0.0095 after a prompt fix. at this size, extra context gave no gain.
 
-### cost and finish rate
+### 7 of 13 jobs finished; blocked jobs cost more
 
 every logged run used amazon bedrock in us-west-2 through `us.amazon.ergo-1.0`. of 13 agent jobs, from the 8 agent runs that wrote task reports, 7 finished at $0.0195 to $0.0925 each and 6 ended blocked at $0.038 to $0.1737 each, with nothing written. together they cost $0.9018 over 187 turns ([field notes](docs/bedrock-fleet-field-notes.md)). blocked jobs tended to cost more than finished ones. all logged bedrock calls, across 33 run folders, total $5.377 ([run logs](docs/run-logs.md)).
 
@@ -141,8 +139,6 @@ a per-hour machine costs the same whether it serves one request or a thousand, s
 | `global.amazon.ergo-1.0` | any supported region worldwide | $1.00                | $3.00                 |
 | `us.amazon.ergo-1.0`     | us regions only                | $1.10                | $3.30                 |
 
-on-demand calls must name one of these two cross-region inference profiles. the plain model id `amazon.ergo-1.0` appears in the bedrock catalog, but the aws model card prices only the two profiles.
-
 measured, from `runs/`:
 
 - one hello message: 68 tokens in, 67 out, 841 ms, about $0.0003.
@@ -168,7 +164,7 @@ kiro-cli chat --list-models --format json
 kiro-cli chat --v3 --model amazon-ergo
 ```
 
-inside a session, `/model` switches models; `--effort` does not apply. a headless run with no tools:
+inside a session, `/model` switches models. a headless run with no tools:
 
 ```bash
 kiro-cli chat --v3 --no-interactive --model amazon-ergo \
@@ -223,15 +219,15 @@ for a first smoke test, run the same tasks on sagemaker ai, then on ec2 if quota
 
 ### local self-hosted
 
-**billing unit:** owned hardware and power. **numbers:** memory math.
+**billing unit:** owned hardware and power. **idle:** power only. **numbers:** memory math.
 
 at 141 gb per card (1,128 gb across the 8 h200 cards above), the 626 gb mxfp4 weights need more than four cards before any headroom. a single workstation or personal machine cannot hold ergo.
 
 ### trainable: sagemaker hyperpod lora
 
-**billing unit:** cluster instance hours. **idle:** billed while the cluster exists. **numbers:** the published aws recipe and price, not a measured run.
+**billing unit:** cluster instance hours. **idle:** cluster instances bill while they run ([sagemaker ai pricing](https://aws.amazon.com/sagemaker/ai/pricing/)). **numbers:** the published aws recipe and price, not a measured run.
 
-aws publishes a lora recipe for fine-tuning ergo on sagemaker hyperpod. lora trains a small add-on layer instead of all 1.1 trillion parameters. the recipe uses 4 `ml.p6-b200.48xlarge` nodes (32 b200 gpus), bf16 base weights, 16,384-token training examples, and 2 passes over the data, at about $524.09 an hour. $100 covers about 11.4 minutes. serverless customization does not list ergo.
+aws publishes a lora recipe for fine-tuning ergo on sagemaker hyperpod. lora trains a small add-on layer instead of all 1.1 trillion parameters. the recipe uses 4 `ml.p6-b200.48xlarge` nodes (32 b200 gpus), bf16 base weights, 16,384-token training examples, and 2 passes over the data, at about $524.09 an hour. serverless customization does not list ergo.
 
 ## Hard limits and workarounds
 
@@ -248,17 +244,17 @@ _every block rule in one place._
 | no bedrock custom model import    | fails all three [import limits](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html): weights under 200 gb (ergo's smallest are 626 gb), a supported architecture (mistral, mixtral, flan, llama, gptbigcode, qwen, gpt-oss; ergo is `ErgoForCausalLM`), and context under 128k (ergo's is 1,048,576) | the bedrock profiles above, or self-hosting                                   |
 | no small-budget fine-tune         | the lora recipe runs about $524 an hour                                                                                                                                                                                                                                                                                                      | improve prompts and retrieval first                                           |
 
-custom model import would bill per custom model unit (cmu), a slice of serving capacity that bedrock sizes at import time. in us-west-2, inference is $0.05718 per cmu per minute, metered in 5-minute windows from the first call and scaling to zero after 5 idle minutes; storage is $1.95 per cmu per month; importing is free. aws sizes a llama 3.1 70b model with 128k context at 8 cmus, or about $27.45 an hour while active. prices: aws price list api (service `AmazonBedrock`, us-west-2, checked 2026-12-10) and the [bedrock pricing page](https://aws.amazon.com/bedrock/pricing/).
+custom model import would bill per custom model unit (cmu), a slice of serving capacity; bedrock sets the cmu count at import time from the model's architecture, size, and context length. in us-west-2, inference is $0.05718 per cmu per minute, metered in 5-minute windows from the first call and scaling to zero after 5 idle minutes, with a cold start of tens of seconds; storage is $1.95 per cmu per month; importing is free. aws sizes a llama 3.1 70b model with 128k context at 8 cmus: $0.457 a minute, about $27.45 an hour while active. prices: aws price list api (service `AmazonBedrock`, us-west-2, checked 2026-12-10) and the [bedrock pricing page](https://aws.amazon.com/bedrock/pricing/).
 
-## For contributors: logs, checks, and docs
+## For contributors: every number traces to a committed log
 
 _how runs are recorded, checked, and compared._
 
-### run logs
+### runs are logged, redacted, and rolled into a ledger
 
 every run writes text logs under `runs/`, committed with the code. writers redact local paths and account ids, `bin/check` blocks secrets, and `python3 -m ergo_lab.runlog ledger runs` rolls every call and task into `runs/ledger/`. [run logs](docs/run-logs.md) covers the fields, the rules, and the loop for comparing one change at a time.
 
-### checks
+### bin/check gates every push
 
 ```bash
 bin/check
@@ -276,15 +272,15 @@ python3 -m ergo_lab smoke
 
 `smoke` prints the exit code, elapsed time, stdout, and stderr as json. it returns 1 when the model command fails and 2 when the probe fails.
 
-### evaluation tracks
+### three evaluation tracks share one fixture pipeline
 
 `evals/tasks.json` defines three tracks: a small fixture test on bedrock, the aws self-hosted smoke test on mxfp4 weights, and a task comparison of the two. the fixture test checks the pipeline end to end: retrieval, prompt building, patch application, verification, and result rows.
 
-### ember workshop
+### the ember workshop uses ergo only behind the scenes
 
-the december 17 ember workshop stays meta-only. ergo can help behind the scenes with lab-pack tests, trace checks, and code review. ergo does not judge the comparison images, generate art, or become an attendee prerequisite.
+the december 17 ember workshop stays meta-only. behind the scenes, lab-pack tests, trace checks, and code review can use ergo. comparison image judging, art, and attendee prerequisites stay off it.
 
-### docs
+### deeper docs by topic
 
 - [bedrock fleet field notes](docs/bedrock-fleet-field-notes.md): every measured bedrock number.
 - [run logs](docs/run-logs.md): what each run records, the ledger, and the improvement loop.
