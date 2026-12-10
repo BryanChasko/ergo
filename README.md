@@ -1,11 +1,11 @@
-# amazon ergo 1.0: a whole file stalled 24 turns, shards finished in 5
+# amazon ergo 1.0: a trillion-parameter coder on amazon bedrock, cents per job
 
 ![a lidded stone cube waits beside a timber gate frame, one blank card stopped at the bar](assets/ergo/ergo-model-gate-workbench-1076x496.webp)
 
 _the gate first, the bill second. every number below comes from a run
 log, and every source sits in [plans and logs](#plans-and-logs-behind-every-number-above)._
 
-amazon ergo 1.0 read code, wrote code, ran tests, fixed bugs for us. 13 logged jobs took 187 turns and cost $0.90 in model fees. small jobs finished in 7 to 17 turns for 2 to 9 cents each. big jobs split into small chunks finished in 5 turns each. whole-file jobs stalled for 24 turns and wrote nothing. numbers below come from our run logs. links point at every log.
+amazon frontier model research built amazon ergo 1.0 at trillion scale: 1.1 trillion parameters, 55 billion working per word across 256 experts, reading room of 1,048,576 tokens. amazon ergo 1.0 writes features, refactors with tests, fixes bugs, generates tests, reviews code, and reads whole repos, traces, logs, and json as text. nova pro judges pictures. titan embeddings rank retrieval text. amazon ergo 1.0 read code, wrote code, ran tests, fixed bugs for us: 13 logged jobs took 187 turns and cost $0.90 in model fees. small jobs finished in 7 to 17 turns for 2 to 9 cents each. whole-file jobs stalled for 24 turns and wrote nothing, shards finished in 5 turns each. numbers below come from our run logs. links point at every log.
 
 contents: [one-line fit](#amazon-ergo-10-fits-in-one-line-11-trillion-parameters-text-only) · [three logged jobs](#three-logged-jobs-pennies-spent-stalls-counted-zero-files-from-blocked-runs) · [finished job cents](#finished-coding-job-2-to-9-cents-on-amazon-bedrock) · [company bill](#company-bill-532-a-month-light-1052-heavy-zero-idle-fees) · [kiro cli](#run-amazon-ergo-10-in-kiro-cli) · [bedrock](#run-amazon-ergo-10-on-amazon-bedrock) · [pictures to nova](#pictures-go-to-nova-text-goes-to-amazon-ergo-10) · [rent gpus](#renting-8-h200-gpus-bills-6330-an-hour) · [training math](#training-amazon-ergo-10-524-an-hour-100-buys-11-minutes) · [known-answer batches](#known-answer-batches-10-of-12-tasks-passed-gates) · [checks](#bincheck-guards-amazon-ergo-10-code-offline) · [plans and logs](#plans-and-logs-behind-every-number-above) · [the loop closes](#the-loop-closes)
 
@@ -301,7 +301,7 @@ under the $100 ceiling. a plan, not a measured bill._
 
 ## the loop closes
 
-opening problem: whole-file jobs stalled 24 turns and wrote nothing. closing state: split into 220-line shards, stage exact lines, five turns per shard, three finished files. blocked jobs still spend more than finished jobs and deliver zero files, so chunking plus verifier tests guard every run. every candidate counts exactly once in the audit. full counts sit in [bedrock fleet field notes](docs/bedrock-fleet-field-notes.md). story from the top: [back to the opening](#amazon-ergo-10-a-whole-file-stalled-24-turns-shards-finished-in-5).
+opening problem: whole-file jobs stalled 24 turns and wrote nothing. closing state: split into 220-line shards, stage exact lines, five turns per shard, three finished files. blocked jobs still spend more than finished jobs and deliver zero files, so chunking plus verifier tests guard every run. every candidate counts exactly once in the audit. full counts sit in [bedrock fleet field notes](docs/bedrock-fleet-field-notes.md). story from the top: [back to the opening](#amazon-ergo-10-a-trillion-parameter-coder-on-amazon-bedrock-cents-per-job).
 
 chunk the file. stage the lines. let tests call pass.
 
