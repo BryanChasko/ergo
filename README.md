@@ -43,7 +43,7 @@ open-weights, text-only mixture-of-experts model for software engineering and ag
 | reasoning            | fixed, always on; thinking tokens bill as output                                      |
 | input                | text only; an image block is rejected                                                 |
 | license              | amazon ergo open-weights license; commercial use subject to the acceptable use policy |
-| knowledge cutoff     | june 2026                                                                             |
+| knowledge cutoff     | may 2026 (aws model card)                                                             |
 
 sources: [model card](https://huggingface.co/Amazon-FMR/Ergo), [aws product page](https://aws.amazon.com/products/ergo/), [kiro model table](https://kiro.dev/docs/models/).
 
@@ -111,7 +111,7 @@ the model card documents `vllm serve "Amazon-FMR/Ergo"` and `python3 -m sglang.l
 - bedrock marketplace does not list ergo.
 - open weights are the first milestone after the hosted fixture hello world. first candidate: a sagemaker ai real-time endpoint (large model inference container, vllm). container support for ergo is unverified. fallback: a bounded ec2 node with vllm or sglang if quota, container support, or instance fit blocks the managed path. self-hosting is one option, not the goal: run the same fixtures and record startup, serving metrics, and cost.
 - a real-time endpoint bills while `InService`, idle or not. no endpoint is left running between evaluation runs: delete the endpoint and endpoint configuration, or terminate the instance, in the same run. for recurring sporadic runs, preflight asynchronous inference with scale-to-zero. serverless inference is out: 6 gb memory limit, no gpu.
-- customization: prompt optimization and retrieval first, then local recipe and dataset validation. serverless customization is unverified because the sequence-length table omits ergo. the [100-dollar study](docs/ergo-experiment-plan.md) keeps gpu training out of scope.
+- customization: aws confirms that ergo can be customized on sagemaker ai and ships an official sft lora recipe. prompt optimization and retrieval first, then local recipe and dataset validation. serverless customization is unverified because the sequence-length table omits ergo. the [100-dollar study](docs/ergo-experiment-plan.md) keeps gpu training out of scope.
 
 cost tables and the teardown contract: [roadmap](docs/agent-toolbox-roadmap.md#cost-projections-and-teardown).
 
@@ -125,7 +125,7 @@ ergo reads and writes text. everything else goes to a different amazon model on 
 | pre-screen pictures in bulk                 | nova lite, nova 2 lite     | `us.amazon.nova-lite-v1:0`, `us.amazon.nova-2-lite-v1:0` | text, image, video        | text       | named in the field notes; filters only, never clears a sign                                       |
 | cheap text triage                           | nova micro                 | see model card                                           | text only                 | text       | no logged run in this repo yet                                                                    |
 | embeddings for retrieval text               | titan text embeddings v2   | `amazon.titan-embed-text-v2:0`                           | text                      | vector     | no logged run in this repo yet                                                                    |
-| embeddings across text, image, audio, video | nova multimodal embeddings | see the model card                                       | text, image, audio, video | vector     | not used                                                                                          |
+| embeddings across text, image, audio, video | nova multimodal embeddings | `amazon.nova-2-multimodal-embeddings-v1:0`               | text, image, audio, video | vector     | not used                                                                                          |
 
 nova micro cannot see images. send it text only. nova pro, nova lite, and nova 2 lite take images and video but return only text, so none of them draws or edits pictures.
 
@@ -235,7 +235,7 @@ status and open gaps: [STATUS.md](STATUS.md).
 
 ## footnote 1: amazon models on bedrock and their end-of-life dates
 
-checked 2026-12-05 against the aws [models at a glance](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html) index, each model card, and the [model lifecycle (legacy)](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html) page. every model has one state: active, legacy (scheduled for retirement, at least 6 months of notice for models launched before september 7, 2026), or end-of-life (removed, requests fail). "no sooner than" is a floor, not a schedule. on the checked date, no active amazon model had an announced end-of-life date.
+checked 2026-12-05 against the aws [models at a glance](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html) index, each model card, and the [model lifecycle (legacy)](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html) page. every model has one state: active, legacy (scheduled for retirement; for models launched before september 7, 2026, a model stays legacy at least 6 months before end-of-life), or end-of-life (removed, requests fail). "no sooner than" is a floor, not a schedule. on the checked date, no active amazon model had an announced end-of-life date.
 
 **active**
 
@@ -244,16 +244,16 @@ checked 2026-12-05 against the aws [models at a glance](https://docs.aws.amazon.
 | ergo-1.0                       | profiles `us.amazon.ergo-1.0` and `global.amazon.ergo-1.0` | text to text, agentic coding                               | 2026-12-01 | none announced; at least 45 days notice promised |
 | nova pro                       | `amazon.nova-pro-v1:0`                                     | text, image, video to text; 300k context                   | 2024-12-05 | none announced; floor 2025-12-05 passed          |
 | nova lite                      | see model card                                             | text, image, video to text; 300k context                   | 2024-12-05 | none announced; floor 2025-12-05 passed          |
-| nova micro                     | see model card                                             | text to text; 128k context                                 | 2024-12-05 | none announced; floor 2025-12-05 passed          |
+| nova micro                     | `amazon.nova-micro-v1:0`                                   | text to text; 128k context                                 | 2024-12-05 | none announced; floor 2025-12-05 passed          |
 | nova 2 lite                    | see model card                                             | text, image, video to text; 1m context; optional reasoning | 2025-12-02 | none announced; no sooner than 2026-12-02        |
-| nova multimodal embeddings     | see model card                                             | text, image, audio, video to vector                        | 2025-10-28 | none announced; no sooner than 2026-10-28        |
+| nova multimodal embeddings     | `amazon.nova-2-multimodal-embeddings-v1:0`                 | text, image, audio, video to vector                        | 2025-10-28 | none announced; no sooner than 2026-10-28        |
 | nova 2 sonic                   | see model card                                             | speech to speech                                           | 2025-12-02 | none announced; no sooner than 2026-12-02        |
 | nova 2.5 sonic                 | see model card                                             | speech to speech, tool calling                             | 2026-10-05 | none announced; no sooner than 2027-10-05        |
 | titan text embeddings v2       | `amazon.titan-embed-text-v2:0`                             | text to vector; 8k context                                 | 2024-04-30 | none announced; floor 2025-04-30 passed          |
 | titan embeddings g1 text       | `amazon.titan-embed-text-v1`                               | text to vector; 8k context                                 | 2023-09-28 | none announced; floor 2024-09-28 passed          |
 | titan multimodal embeddings g1 | `amazon.titan-embed-image-v1`                              | text, image to vector                                      | 2023-11-29 | none announced; floor 2024-11-29 passed          |
 
-the index also lists "titan embeddings g1 - text v2". its card returned no readable lifecycle text, so its dates are unverified.
+the index also lists titan embeddings g1 - text v2 (`amazon.titan-embed-g1-text-02`, text to vector, 8k context). its card says active, end-of-life date n/a, and gives no launch date.
 
 **reached end-of-life** (removed from the listed regions; requests fail)
 
@@ -275,7 +275,7 @@ lifecycle state differs by region. nova canvas and nova reel still have cards in
 this is separate from aws activate credits. we found no official list of which bedrock models promotional credits cover. here is what the sources say.
 
 - promotional credits offset eligible aws service fees under the [aws promotional credit terms](https://aws.amazon.com/awscredits/). [pioneer credits](https://aws.amazon.com/pioneer-credits/) say aws marketplace purchases are not eligible, and say credits work on amazon bedrock.
-- some third-party bedrock models bill through aws marketplace. an aws re:post answer says marketplace charges go to the default payment method, not to promotional credits ([re:post](https://repost.aws/questions/QULMmXNMRwRvGSYm6OGt6e3Q/aws-credits-for-bedrock)). a 2025 thread reports claude opus 4.5 billing under marketplace while other anthropic models drew credits ([re:post](https://repost.aws/questions/QUrl2nATrQRWi1g2CV5ra5eA/claude-opus-4-5-is-being-billed-under-aws-marketplace)). so coverage can differ model by model.
+- some third-party bedrock models bill through aws marketplace, and promotional credits do not cover marketplace charges. forum reports describe the split (aws re:post threads on [bedrock credits](https://repost.aws/questions/QULMmXNMRwRvGSYm6OGt6e3Q/aws-credits-for-bedrock) and [claude opus 4.5 billed under marketplace](https://repost.aws/questions/QUrl2nATrQRWi1g2CV5ra5eA/claude-opus-4-5-is-being-billed-under-aws-marketplace)). we read only search snippets; our fetch could not open the threads, so treat them as unverified user reports. coverage can differ model by model.
 - activate credits are an exception that aws spells out. the [activate terms](https://aws.amazon.com/activate/terms/) let them offset marketplace charges for third-party bedrock models ("bedrock 3p model spend").
 - amazon first-party models (ergo, nova, titan) are sold by aws itself. ergo's model card says it runs under your existing aws agreement, not a marketplace agreement. our inference, not a statement from aws: promotional credits should cover first-party models. we have not tested it.
 
