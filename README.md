@@ -33,13 +33,13 @@ amazon reports 74.2% on deepswe, 31.5% on frontierswe v2, and 46.2% on terminal-
 
 ergo handles the text work. pictures and search vectors go to other amazon models on bedrock.
 
-| model                      | model id                                                 | what it does                                                                        | how we use it                                                                    |
-| -------------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| nova pro                   | `us.amazon.nova-pro-v1:0`                                | reads text, images, and video; writes text                                          | judges rendered pose images with a strict pass or fail answer                    |
-| nova lite, nova 2 lite     | `us.amazon.nova-lite-v1:0`, `us.amazon.nova-2-lite-v1:0` | the same inputs as nova pro, cheaper and less capable                               | sorts large image batches before nova pro sees them. it never gives a final pass |
-| nova micro                 | `amazon.nova-micro-v1:0`                                 | text in, text out; the fastest and cheapest nova                                    | short text sorting and labeling. not yet used in a logged run                    |
-| titan text embeddings v2   | `amazon.titan-embed-text-v2:0`                           | turns text into a vector, a list of numbers where similar text gets similar numbers | finding the right files to put in a prompt. not yet used in a logged run         |
-| nova multimodal embeddings | `amazon.nova-2-multimodal-embeddings-v1:0`               | turns text, images, audio, or video into vectors                                    | not used                                                                         |
+| model                      | model id                                   | what it does                                                                        | how we use it                                                                                                                                                       |
+| -------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| nova pro                   | `us.amazon.nova-pro-v1:0`                  | reads text, images, and video; writes text                                          | planned default judge for rendered pose images, with a strict pass or fail answer. the field notes record composite-image tests; our run logs do not name the model |
+| nova lite, nova 2 lite     | see model cards                            | the same inputs as nova pro, cheaper and less capable                               | planned pre-screen for large image batches; it would never give a final pass. not yet used in a logged run                                                          |
+| nova micro                 | `amazon.nova-micro-v1:0`                   | text in, text out; the fastest and cheapest nova                                    | short text sorting and labeling. not yet used in a logged run                                                                                                       |
+| titan text embeddings v2   | `amazon.titan-embed-text-v2:0`             | turns text into a vector, a list of numbers where similar text gets similar numbers | finding the right files to put in a prompt. not yet used in a logged run                                                                                            |
+| nova multimodal embeddings | `amazon.nova-2-multimodal-embeddings-v1:0` | turns text, images, audio, or video into vectors                                    | not used                                                                                                                                                            |
 
 none of these models draws or edits pictures. every amazon model on bedrock, with retirement dates, is in [footnote 1](#footnote-1-amazon-models-on-bedrock-and-their-retirement-dates).
 
@@ -66,7 +66,7 @@ everything in this part comes from our run logs. we ran all of it on amazon bedr
 - **sign animation jobs.** in our asl sign animation repo, ergo ran as an agent in an isolated copy of the repo. it chose keyframe timing from reference recordings, fitted the hand path, ran the repo's tests and pose gate, and exported the animation clip. for one finished `goodbye` job, the harness recorded the tests and the pose gate passing. logs: `runs/ergo-agent-20261204-*/`.
 - **docs jobs.** ergo audited and rewrote the readme of a public repo, then wrote an agent guide. 11 runs cost $1.3567. logs: `runs/ergo-docs-20261204-*/`.
 - **a three-stage pipeline.** parallel agents wrote scoring heuristics, a context builder, and a joint-range checking script, then generated pose candidates for one sign. logs: `runs/workflow-20261204-w1/`.
-- **one small docs edit, run with and without extra context.** this tested whether pre-loading the right files helps on a tiny task. all six runs passed the citation check, at $0.0076 to $0.0103 per run without the extra context. it gave no gain at that size.
+- **one small docs edit, run with and without extra context.** this tested whether pre-loading the right files helps on a tiny task. all six runs, 2 per setup, passed the citation check. the 2 runs without extra context took 4 to 5 turns and cost $0.0076 to $0.0103 each; with extra context, the first 2 took 9 turns at about $0.02 each, and the 2 after a prompt fix took 6 to 7 turns at $0.0083 to $0.0095. extra context gave no gain at that size.
 
 ### how it went
 
@@ -235,20 +235,20 @@ a bedrock model is in one of three states. active models work normally. legacy m
 
 **active**
 
-| model                          | model id                                                | does                                                       | launched   | retirement                                       |
-| ------------------------------ | ------------------------------------------------------- | ---------------------------------------------------------- | ---------- | ------------------------------------------------ |
-| ergo 1.0                       | profiles `us.amazon.ergo-1.0`, `global.amazon.ergo-1.0` | text to text, agentic coding                               | 2026-12-01 | none announced; at least 45 days notice promised |
-| nova pro                       | `amazon.nova-pro-v1:0`                                  | text, image, video to text; 300k context                   | 2024-12-05 | none announced                                   |
-| nova lite                      | see model card                                          | text, image, video to text; 300k context                   | 2024-12-05 | none announced                                   |
-| nova micro                     | `amazon.nova-micro-v1:0`                                | text to text; 128k context                                 | 2024-12-05 | none announced                                   |
-| nova 2 lite                    | see model card                                          | text, image, video to text; 1m context; optional reasoning | 2025-12-02 | none announced; no sooner than 2026-12-02        |
-| nova multimodal embeddings     | `amazon.nova-2-multimodal-embeddings-v1:0`              | text, image, audio, video to vector                        | 2025-10-28 | none announced; no sooner than 2026-10-28        |
-| nova 2 sonic                   | see model card                                          | speech to speech                                           | 2025-12-02 | none announced; no sooner than 2026-12-02        |
-| nova 2.5 sonic                 | see model card                                          | speech to speech, with tool calling                        | 2026-10-05 | none announced; no sooner than 2027-10-05        |
-| titan text embeddings v2       | `amazon.titan-embed-text-v2:0`                          | text to vector; 8k context                                 | 2024-04-30 | none announced                                   |
-| titan embeddings g1 - text     | `amazon.titan-embed-text-v1`                            | text to vector; 8k context                                 | 2023-09-28 | none announced                                   |
-| titan embeddings g1 - text v2  | `amazon.titan-embed-g1-text-02`                         | text to vector; 8k context                                 | not given  | none announced                                   |
-| titan multimodal embeddings g1 | `amazon.titan-embed-image-v1`                           | text and image to vector                                   | 2023-11-29 | none announced                                   |
+| model                          | model id                                                     | does                                                       | launched   | retirement                                       |
+| ------------------------------ | ------------------------------------------------------------ | ---------------------------------------------------------- | ---------- | ------------------------------------------------ |
+| ergo 1.0                       | profiles `us.amazon.ergo-1.0`, `global.amazon.ergo-1.0`      | text to text, agentic coding                               | 2026-12-01 | none announced; at least 45 days notice promised |
+| nova pro                       | `amazon.nova-pro-v1:0`; us profile `us.amazon.nova-pro-v1:0` | text, image, video to text; 300k context                   | 2024-12-05 | none announced                                   |
+| nova lite                      | see model card                                               | text, image, video to text; 300k context                   | 2024-12-05 | none announced                                   |
+| nova micro                     | `amazon.nova-micro-v1:0`                                     | text to text; 128k context                                 | 2024-12-05 | none announced                                   |
+| nova 2 lite                    | see model card                                               | text, image, video to text; 1m context; optional reasoning | 2025-12-02 | none announced; no sooner than 2026-12-02        |
+| nova multimodal embeddings     | `amazon.nova-2-multimodal-embeddings-v1:0`                   | text, image, audio, video to vector                        | 2025-10-28 | none announced; no sooner than 2026-10-28        |
+| nova 2 sonic                   | see model card                                               | speech to speech                                           | 2025-12-02 | none announced; no sooner than 2026-12-02        |
+| nova 2.5 sonic                 | see model card                                               | speech to speech, with tool calling                        | 2026-10-05 | none announced; no sooner than 2027-10-05        |
+| titan text embeddings v2       | `amazon.titan-embed-text-v2:0`                               | text to vector; 8k context                                 | 2024-04-30 | none announced                                   |
+| titan embeddings g1 - text     | `amazon.titan-embed-text-v1`                                 | text to vector; 8k context                                 | 2023-09-28 | none announced                                   |
+| titan embeddings g1 - text v2  | `amazon.titan-embed-g1-text-02`                              | text to vector; 8k context                                 | not given  | none announced                                   |
+| titan multimodal embeddings g1 | `amazon.titan-embed-image-v1`                                | text and image to vector                                   | 2023-11-29 | none announced                                   |
 
 **retired** (removed from the listed regions; ids from the legacy page)
 
