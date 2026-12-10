@@ -1,5 +1,10 @@
 # status
 
+## 2026-12-10 readme run paths
+
+- README now names five ways to run ergo (aws serverless on amazon bedrock, kiro subscription, aws self-hosted on ec2 or sagemaker ai, local self-hosted, sagemaker ai lora training) in one table, adds gpu memory headroom per precision, minutes per $100 for each rental, and kiro credit, multiplier, and add-on pricing from kiro.dev/docs/billing. cut the run-log and work-history lines from the intro. title set to the owner's wording. github about line set to the owner's wording.
+- not verified: bedrock custom model import pricing; the readme says so.
+
 ## 2026-12-09 readme rewrite
 
 - rewrote the README for a first-time reader: open-weight framing first, then what ergo is and the companion models, what we tried and what made jobs finish, ways to run it with measured and estimated costs kept apart, plans, and checks. defined mixture of experts, maxTokens, and the weight precisions where they first appear. dropped the bedrock marketplace line (ergo is not listed there; the roadmap keeps it). replaced the readme from #26 to #41 on main after review: the title framed ergo as a bedrock model, and terms like company bill, rental fallback, and pillar picks went unexplained. kept the rental-hourly chart. left the hero, jobs-turns, monthly-bill, fleet-split, and study charts out of the readme: their labels use the wording the owner flagged (stalled, coding fleets, summaries count zero, 20 jobs a day for what are model calls). the files and scripts/readme_charts.py stay in place; relabeling them is open.
