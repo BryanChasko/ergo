@@ -14,19 +14,6 @@ a figure leaves this file in the same pr that wires it back into the
 readme. assets stay committed under `../assets/charts/` either way, so
 no test or path changes ride along.
 
-## opening: split work finishes, whole files stall
-
-claim: splitting the readme into shards finishes while the whole file
-stalls. section carries the cost contrast in the first paragraph; the
-figure is the at-a-glance version.
-
-![split vs unsplit: three numbered 220-line shards finishing in 5 turns each against one whole readme looping for 24 turns with zero words out](../assets/charts/ergo-split-1076x496.png)
-_3 shards | 5 turns each | 3 files vs 24 turns | 0 words_
-
-working on: the panel reads as a riddle without the section next to
-it. plan: name the logged comparison in the figure or tighten the
-claim so a cold reader gets it standing alone.
-
 ## the model: 1.1 trillion parameters, 55 billion at work per token
 
 claim: one token lights 8 of 256 experts while the full weights stay
