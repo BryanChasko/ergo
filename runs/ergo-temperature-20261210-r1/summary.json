@@ -1,0 +1,34 @@
+{
+  "arms": [
+    {
+      "error": null,
+      "status": 200,
+      "task": "us-no-temperature"
+    },
+    {
+      "error": "aws: [ERROR]: An error occurred (ValidationException) when calling the Converse operation: This model doesn't support the temperature field. Remove temperature and try again.",
+      "status": "error",
+      "task": "us-temperature-0.2"
+    },
+    {
+      "error": "aws: [ERROR]: An error occurred (ValidationException) when calling the Converse operation: This model doesn't support the temperature field. Remove temperature and try again.",
+      "status": "error",
+      "task": "us-temperature-1.0"
+    },
+    {
+      "error": null,
+      "status": 200,
+      "task": "global-no-temperature"
+    },
+    {
+      "error": "aws: [ERROR]: An error occurred (ValidationException) when calling the Converse operation: This model doesn't support the temperature field. Remove temperature and try again.",
+      "status": "error",
+      "task": "global-temperature-0.2"
+    },
+    {
+      "error": "aws: [ERROR]: An error occurred (ValidationException) when calling the Converse operation: This model doesn't support the temperature field. Remove temperature and try again.",
+      "status": "error",
+      "task": "global-temperature-1.0"
+    }
+  ]
+}

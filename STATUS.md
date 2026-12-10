@@ -1,5 +1,13 @@
 # status
 
+## 2026-12-10 nova act run and temperature test
+
+- nova act measured: `runs/nova-act-20261210-r1/` drove a local form through the nova act service with iam auth in us-east-1. 2 of 2 tasks verified from the page text, 40.9 seconds of agent work, about $0.054 at $4.75 per agent hour (aws price list api, service NovaAct). two setup attempts failed before any act call: the sdk https precheck on a local http page, and a missing playwright browser. both are in summary.json.
+- nova act dates: research preview 2025-03-31, general availability 2025-12-02, archived in docs/references/official.md (42 sources).
+- temperature settled: `runs/ergo-temperature-20261210-r1/` sent 0.2 and 1.0 on both profiles; all 4 were rejected with a ValidationException, and the calls without the field succeeded. readme, field notes, and references updated.
+- ledger rebuilt: 635 calls, 14 failed, $5.4315 ($5.377 bedrock, $0.0539 nova act).
+- cleanup: the nova act workflow definition ergo-ui-check and the .scratch/novaact-venv virtualenv were deleted after the run.
+
 ## 2026-12-10 strands eval task pack
 
 - landed [strands eval task pack](docs/strands-eval-task-pack.md) from pr 24, opened 2026-12-05: three frozen tasks (audit shard, small code fix with pinned test, forced tool-use judge call) plus shared rules, baselines from the recorded hand-loop runs, and the deliverable back. executor is the ec2 harness team; this repo supplies the pack and records the outcome.

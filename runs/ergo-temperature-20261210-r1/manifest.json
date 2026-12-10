@@ -1,0 +1,11 @@
+{
+  "change": "inferenceConfig.temperature: absent, 0.2, 1.0",
+  "max_tokens": 1024,
+  "model": "us.amazon.ergo-1.0",
+  "profiles": [
+    "us.amazon.ergo-1.0",
+    "global.amazon.ergo-1.0"
+  ],
+  "prompt": "reply with the single word ok",
+  "region": "us-west-2"
+}
