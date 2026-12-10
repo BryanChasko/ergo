@@ -17,12 +17,12 @@ the study protocol is in [ergo-study-protocol.md](ergo-study-protocol.md). the b
 - one owner per file. never two writers on one file.
 - parallel work uses separate worktrees or scratch clones and separate output directories.
 - the build lead owns the run manifest, budget ledger, merges, and final response.
-- every dispatch carries a hard time cap and a stop condition.
+- every dispatch carries a time cap and a stop condition.
 - every report gives evidence: command and exit code, test name, or file and line. a claim without evidence is not done.
 - a denied call is a harness issue. record it in the inbox and take another path. never route around it.
 - two failed tries change the approach. a third failure writes a continuity note and reports the command.
 - no visual rendering in this plan. the art director writes scene sheets and visual todos only.
-- aws account: jitsi (170473530355). every aws cli call uses `--profile jitsi-video-hosting --region us-west-2` literally. no exported credentials.
+- aws account: jitsi (<account>). every aws cli call uses `--profile jitsi-video-hosting --region us-west-2` literally. no exported credentials.
 
 ## brief and report contract
 

@@ -3,7 +3,7 @@
 set -u
 H=~/code/bryanchasko/ergo/runs/workflow-20261204-w1
 SRC=~/code/chasko-labs/signs-wt-friend-twist
-export ASL_IID=i-010153f385faf5098
+export ASL_IID=i-redacted
 for id in cand-t25 cand-t35 cand-t45 cand-t50; do
 	wt=/tmp/friend-gate-$id
 	rm -rf "$wt"

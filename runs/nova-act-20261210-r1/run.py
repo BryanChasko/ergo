@@ -1,9 +1,10 @@
 """nova act check: drive a local web form and verify the result from the dom.
 
 run: PYTHONPATH=. .scratch/novaact-venv/bin/python runs/nova-act-20261210-r1/run.py
-auth is iam through the jitsi-video-hosting profile in us-east-1. no api key.
+auth is iam through the default aws credential chain. set AWS_PROFILE to choose a
+named profile. no api key is read or written.
 the workflow definition ergo-ui-check was created for this run and deleted after it:
-  aws nova-act create-workflow-definition --profile jitsi-video-hosting --region us-east-1 --name ergo-ui-check
+  aws nova-act create-workflow-definition --profile "$AWS_PROFILE" --region us-east-1 --name ergo-ui-check
 price: usd 4.75 per agent hour, billed per second (aws price list, service
 NovaAct, usagetype USE1-act, effective 2025-12-01). cost per row is an estimate
 from the sdk time_worked_s of the act and act_get calls, falling back to
@@ -15,6 +16,7 @@ from __future__ import annotations
 import functools
 import http.server
 import json
+import os
 import threading
 import time
 from pathlib import Path
@@ -82,7 +84,10 @@ def main() -> int:
     with Workflow(
         model_id=MODEL,
         workflow_definition_name=WORKFLOW,
-        boto_session_kwargs={"profile_name": "jitsi-video-hosting", "region_name": "us-east-1"},
+        boto_session_kwargs={
+            "profile_name": os.environ.get("AWS_PROFILE", "default"),
+            "region_name": "us-east-1",
+        },
     ) as wf:
         for turn, task in enumerate(TASKS, start=1):
             api = RUN / task["id"] / "api.jsonl"

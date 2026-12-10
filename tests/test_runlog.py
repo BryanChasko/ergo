@@ -7,11 +7,20 @@ from ergo_lab import fleet, runlog
 
 
 def test_redact_home_paths_and_arn_accounts():
-    text = '{"cwd": "/home/someone/code/x", "arn": "arn:aws:iam::123456789012:role/r"}'
+    text = (
+        '{"cwd": "/home/someone/code/x", "arn": "arn:aws:iam::123456789012:role/r",'
+        ' "account": "123456789012", "instance": "i-0123456789abcdef0",'
+        ' "host": "rocm-aibox", "files": "Macmini"}'
+    )
     out = runlog.redact(text)
     assert "/home/someone" not in out
     assert "~/code/x" in out
     assert "arn:aws:iam::<account>:role/r" in out
+    assert "123456789012" not in out
+    assert "i-0123456789abcdef0" not in out
+    assert "rocm-aibox" not in out
+    assert "gpu-host" in out
+    assert "file-host" in out
 
 
 def test_redact_keeps_floats_and_other_numbers():
@@ -20,12 +29,14 @@ def test_redact_keeps_floats_and_other_numbers():
 
 
 def test_check_flags_secrets_and_unredacted_text(tmp_path: Path):
-    (tmp_path / "a.log").write_text("key AKIAABCDEFGHIJKLMNOP\n")
+    (tmp_path / "a.log").write_text("key " + "AKIA" + "A" * 16 + "\n")
     (tmp_path / "b.json").write_text('{"p": "/home/someone/x"}\n')
     (tmp_path / "c.json").write_text('{"p": "~/x"}\n')
+    (tmp_path / "d.log").write_text("what the " + "sh" + "it" + "\n")
     findings = runlog.check_tree(tmp_path)
     assert any("a.log: aws access key id" in f for f in findings)
     assert any("b.json: unredacted" in f for f in findings)
+    assert any("d.log: profanity" in f for f in findings)
     assert not any("c.json" in f for f in findings)
 
 
