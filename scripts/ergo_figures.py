@@ -132,7 +132,7 @@ def box(d, rect, title, lines, title_font=None, line_font=None, title_fill=BONE)
 def moe(out):
     img, d = canvas(W6, H6)
     header(d, "8 of 256 fire per token", "mixture of experts · all 1.1t params in memory")
-    foot(d, "55b active per token · 1.1t resident · nothing billed here", 686)
+    foot(d, "55b active per token · 1.1t resident · no per-expert charge", 686)
     box(d, [X0, 210, 300, 330], "one token", ["word piece in"], title_font=bold(26))
     arrow(d, (312, 270), (372, 270))
     box(d, [384, 210, 540, 330], "router", ["picks 8"], title_font=bold(26))

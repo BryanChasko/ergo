@@ -33,6 +33,9 @@ knowledge cutoff: may 2026 per the [aws bedrock model card](https://docs.aws.ama
 
 eight of 256 experts fire per token, with one shared expert always on; the full weights stay resident either way. no per-expert charge exists: the per-token price covers routing.
 
+![one token through a router lighting 8 of 256 expert blocks plus 1 always-on shared block, the rest dark in memory](assets/charts/ergo-moe-1076x743.png)
+_one token in · 8 of 256 lit · 1 shared always on_
+
 ### test-checked code work fits; unreviewed merges do not
 
 strong fits are code work that a test can check: feature work, refactors, migrations, debugging, test generation, and review where the agent runs the check itself. the million-token context also suits whole-repository changes and long trace, log, and json analysis.
