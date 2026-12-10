@@ -1,0 +1,28 @@
+{
+  "estimated_cost_usd": 0.063296464,
+  "finish_summary": "Wrote docs/inspiration.md per the owner decision. It keeps the muse-image-1.0 outputs as project property, moves them off the main pages, and documents: why the project builds deterministic blender rigs (five fingers, two arms, authored joint by joint) with the controlnet/stable-diffusion guidance idea labelled untested; a five-row prompts table (thank-you, hello, yes, eight, first) with verbatim prompts, cmp ai embeds beside cmp rig stills, reference asks, observed failures, FAIL verdicts, and the sentence overriding the earlier agentic pass labels; an edits table with all five edit prompts and images, all FAIL; a fingerspelling table of all nine fp images with target words, all FAIL; and a what-failed section covering palm orientation, handshape, finger contact, and motion, noting a still cannot show movement. Lifeprint references are text links only.",
+  "id": "inspiration-doc",
+  "sign": "docs",
+  "state": {
+    "checks_ok": false,
+    "dirty": true,
+    "export": null,
+    "exports": {},
+    "finished": true,
+    "gate_ok": false,
+    "summary": "Wrote docs/inspiration.md per the owner decision. It keeps the muse-image-1.0 outputs as project property, moves them off the main pages, and documents: why the project builds deterministic blender rigs (five fingers, two arms, authored joint by joint) with the controlnet/stable-diffusion guidance idea labelled untested; a five-row prompts table (thank-you, hello, yes, eight, first) with verbatim prompts, cmp ai embeds beside cmp rig stills, reference asks, observed failures, FAIL verdicts, and the sentence overriding the earlier agentic pass labels; an edits table with all five edit prompts and images, all FAIL; a fingerspelling table of all nine fp images with target words, all FAIL; and a what-failed section covering palm orientation, handshape, finger contact, and motion, noting a still cannot show movement. Lifeprint references are text links only.",
+    "tests_ok": false,
+    "two_hand": null,
+    "two_hand_ok": false,
+    "verified_hosts": [],
+    "verify_ok": false
+  },
+  "status": "done",
+  "tool_calls": 10,
+  "turns": 6,
+  "usage": {
+    "inputTokens": 24,
+    "outputTokens": 9419,
+    "totalTokens": 88687
+  }
+}

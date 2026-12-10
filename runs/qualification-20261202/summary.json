@@ -1,0 +1,48 @@
+{
+  "run": "qualification-20261202",
+  "status": "blocked",
+  "candidate_count": 12,
+  "qualified_count": 10,
+  "development_qualified": 5,
+  "held_out_qualified": 5,
+  "study_manifest_frozen": false,
+  "live_aws_or_bedrock_calls": 0,
+  "shards": {
+    "python": "runs/qualification-20261202/python/manifest.json",
+    "typescript": "runs/qualification-20261202/typescript/manifest.json",
+    "mixed": "runs/qualification-20261202/mixed/manifest.json"
+  },
+  "qualified": [
+    "py-shortlist-type",
+    "py-catalog-fallback",
+    "py-near-venue-gap",
+    "py-daymaps-label",
+    "ts-editorial-format",
+    "ts-writing-auth",
+    "mixed-plays-like",
+    "mixed-scorecard-range",
+    "mixed-hole-math",
+    "mixed-survey-parse"
+  ],
+  "blocked": [
+    {
+      "task_id": "ts-s3-prefix",
+      "split": "development",
+      "command": "npm run check:registry",
+      "base_exit": 0,
+      "expected": "nonzero base exit",
+      "output": "registry-drift: clean",
+      "log": "runs/qualification-20261202/typescript/logs/ts-s3-prefix.base.log"
+    },
+    {
+      "task_id": "ts-week-json",
+      "split": "held-out",
+      "command": "npx biome check data/reinvent26/week.json",
+      "base_exit": 0,
+      "expected": "nonzero base exit",
+      "output": "Checked 1 file in 14ms. No fixes applied.",
+      "log": "runs/qualification-20261202/typescript/logs/ts-week-json.base.log"
+    }
+  ],
+  "review_caveat": "the four mixed reference patches are authored scratch fixtures, not upstream fixes. mixed-scorecard-range uses a fixture-defined hole-number rule that needs product review before reuse."
+}

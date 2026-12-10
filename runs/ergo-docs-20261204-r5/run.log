@@ -1,0 +1,62 @@
+{
+  "estimated_cost_usd": 0.313566429,
+  "failures": [],
+  "ok": false,
+  "reports": [
+    {
+      "estimated_cost_usd": 0.133487519,
+      "finish_summary": "Wrote .ergo/README.draft.md (60 lines), a new README for blender-asl-cheremes-public built from the three audits. It opens with the required paragraph (asl dictionary plus blender -> glb -> babylon.js pipeline), the exact friend playback image line and caption, then the five required sections: how a sign is built (four cheremes, pose tables, render/export commands, runtime retarget and one clock), how a sign is checked (two validator gates, docs/ai-review.md gate, playback sheets beside reference stills, human eye review as acceptance), repository map (assets, data, docs, scripts, tests), built with amazon ergo agents (two sentences plus docs/ergo-agents.md), and licensing and credits (docs/asset-licensing.md, docs/credits.md). Slop, artifacts, private tooling, and cut material were excluded; moved detail links only to audit-named docs that exist. Verified lowercase plain ascii, no emoji, no \"real\"/\"honest\", and under 150 lines. Note: docs/ergo-agents.md is a required forward link but is not present in this worktree.",
+      "id": "readme-draft",
+      "sign": "docs",
+      "state": {
+        "checks_ok": false,
+        "dirty": true,
+        "export": null,
+        "exports": {},
+        "finished": true,
+        "gate_ok": false,
+        "summary": "Wrote .ergo/README.draft.md (60 lines), a new README for blender-asl-cheremes-public built from the three audits. It opens with the required paragraph (asl dictionary plus blender -> glb -> babylon.js pipeline), the exact friend playback image line and caption, then the five required sections: how a sign is built (four cheremes, pose tables, render/export commands, runtime retarget and one clock), how a sign is checked (two validator gates, docs/ai-review.md gate, playback sheets beside reference stills, human eye review as acceptance), repository map (assets, data, docs, scripts, tests), built with amazon ergo agents (two sentences plus docs/ergo-agents.md), and licensing and credits (docs/asset-licensing.md, docs/credits.md). Slop, artifacts, private tooling, and cut material were excluded; moved detail links only to audit-named docs that exist. Verified lowercase plain ascii, no emoji, no \"real\"/\"honest\", and under 150 lines. Note: docs/ergo-agents.md is a required forward link but is not present in this worktree.",
+        "tests_ok": false,
+        "two_hand": null,
+        "two_hand_ok": false,
+        "verified_hosts": [],
+        "verify_ok": false
+      },
+      "status": "done",
+      "tool_calls": 16,
+      "turns": 8,
+      "usage": {
+        "inputTokens": 935,
+        "outputTokens": 13790,
+        "totalTokens": 171408
+      }
+    },
+    {
+      "estimated_cost_usd": 0.18007890999999998,
+      "id": "ref-still-unlink",
+      "sign": "docs",
+      "state": {
+        "checks_ok": false,
+        "dirty": true,
+        "export": null,
+        "exports": {},
+        "finished": false,
+        "gate_ok": false,
+        "tests_ok": false,
+        "two_hand": null,
+        "two_hand_ok": false,
+        "verified_hosts": [],
+        "verify_ok": false
+      },
+      "status": "blocked",
+      "tool_calls": 52,
+      "turns": 12,
+      "usage": {
+        "inputTokens": 995,
+        "outputTokens": 12229,
+        "totalTokens": 246654
+      }
+    }
+  ],
+  "tokens_used": 418062
+}

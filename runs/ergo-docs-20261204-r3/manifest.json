@@ -1,0 +1,38 @@
+{
+  "model": "us.amazon.ergo-1.0",
+  "tasks": [
+    {
+      "id": "readme-shard1",
+      "max_turns": 14,
+      "mode": "docs",
+      "prompt": "You audit lines 1 to 220 of README.md in the public repo blender-asl-cheremes-public. Only that range.\nTurn 1: read_file README.md offset 0 limit 110. Turn 2: read_file README.md offset 110 limit 110. Turn 3: for each local link or path in the range, one search_text or list_files call to check it exists (batch several calls in one turn). Turn 4 at the latest: write_file .ergo/readme-audit-1-220.md, then finish.\nThe output is a markdown table with columns: lines, what it says (one short phrase), class (keep, slop, artifact, broken-link, private-tooling), action (keep in readme, move to a named docs/ file, cut, fix), reason. Slop: repeated claims, dated status or changelog prose, internal agent notes, counts that disagree, filler. Artifact: stale numbers, links to missing files, sections about private tooling. Then a list 'keep for the new readme': the facts worth keeping, each with its line number.\nStyle: lowercase plain ascii, no emoji, short sentences, no marketing words, never use the words real or honest.",
+      "sign": "docs",
+      "worktree": "~/code/bryanchasko/pub-wt-readme",
+      "write_paths": [
+        ".ergo/readme-audit-1-220.md"
+      ]
+    },
+    {
+      "id": "readme-shard2",
+      "max_turns": 14,
+      "mode": "docs",
+      "prompt": "You audit lines 221 to 440 of README.md in the public repo blender-asl-cheremes-public. Only that range.\nTurn 1: read_file README.md offset 220 limit 110. Turn 2: read_file README.md offset 330 limit 110. Turn 3: for each local link or path in the range, one search_text or list_files call to check it exists (batch several calls in one turn). Turn 4 at the latest: write_file .ergo/readme-audit-221-440.md, then finish.\nThe output is a markdown table with columns: lines, what it says (one short phrase), class (keep, slop, artifact, broken-link, private-tooling), action (keep in readme, move to a named docs/ file, cut, fix), reason. Slop: repeated claims, dated status or changelog prose, internal agent notes, counts that disagree, filler. Artifact: stale numbers, links to missing files, sections about private tooling. Then a list 'keep for the new readme': the facts worth keeping, each with its line number.\nStyle: lowercase plain ascii, no emoji, short sentences, no marketing words, never use the words real or honest.",
+      "sign": "docs",
+      "worktree": "~/code/bryanchasko/pub-wt-readme2",
+      "write_paths": [
+        ".ergo/readme-audit-221-440.md"
+      ]
+    },
+    {
+      "id": "readme-shard3",
+      "max_turns": 14,
+      "mode": "docs",
+      "prompt": "You audit lines 441 to 658 of README.md in the public repo blender-asl-cheremes-public. Only that range.\nTurn 1: read_file README.md offset 440 limit 110. Turn 2: read_file README.md offset 550 limit 108. Turn 3: for each local link or path in the range, one search_text or list_files call to check it exists (batch several calls in one turn). Turn 4 at the latest: write_file .ergo/readme-audit-441-658.md, then finish.\nThe output is a markdown table with columns: lines, what it says (one short phrase), class (keep, slop, artifact, broken-link, private-tooling), action (keep in readme, move to a named docs/ file, cut, fix), reason. Slop: repeated claims, dated status or changelog prose, internal agent notes, counts that disagree, filler. Artifact: stale numbers, links to missing files, sections about private tooling. Then a list 'keep for the new readme': the facts worth keeping, each with its line number.\nStyle: lowercase plain ascii, no emoji, short sentences, no marketing words, never use the words real or honest.",
+      "sign": "docs",
+      "worktree": "~/code/bryanchasko/pub-wt-readme3",
+      "write_paths": [
+        ".ergo/readme-audit-441-658.md"
+      ]
+    }
+  ]
+}

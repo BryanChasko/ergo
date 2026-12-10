@@ -1,0 +1,1 @@
+{"attempt": 1, "estimated_cost_usd": 0.07079138, "id": "hello-layout", "metrics": {"latencyMs": 49007}, "reply_ok": true, "seconds": 54.982, "status": 200, "stop_reason": "end_turn", "usage": {"cacheReadInputTokens": 4960, "cacheWriteInputTokens": 0, "inputTokens": 4, "outputTokens": 21401, "totalTokens": 26365}}

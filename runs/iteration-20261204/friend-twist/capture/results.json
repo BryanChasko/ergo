@@ -1,0 +1,593 @@
+{
+ "ts": 0.08,
+ "base": "http://127.0.0.1:8104/blender-asl-cheremes/",
+ "hosts": [
+  "fiona",
+  "cristine",
+  "maya",
+  "grace"
+ ],
+ "views": [
+  "front",
+  "side"
+ ],
+ "generated": "2026-12-04T20:55:05.307Z",
+ "results": [
+  {
+   "sign": "friend",
+   "host": "fiona",
+   "phases": {
+    "in": {
+     "from": 1,
+     "to": 20
+    },
+    "hold": {
+     "from": 20,
+     "to": 30
+    },
+    "out": {
+     "from": 30,
+     "to": 97.5
+    }
+   },
+   "pageErrors": [],
+   "views": {
+    "front": {
+     "shots": [
+      {
+       "file": "fiona-front-000.png",
+       "frame": 0,
+       "weight": 0
+      },
+      {
+       "file": "fiona-front-001.png",
+       "frame": 16.84624000005715,
+       "weight": 1
+      },
+      {
+       "file": "fiona-front-002.png",
+       "frame": 43.122719999885376,
+       "weight": 1
+      },
+      {
+       "file": "fiona-front-003.png",
+       "frame": 59.634239999770834,
+       "weight": 1
+      },
+      {
+       "file": "fiona-front-004.png",
+       "frame": 75.90863999977094,
+       "weight": 1
+      },
+      {
+       "file": "fiona-front-005.png",
+       "frame": 92.74703999977112,
+       "weight": 1
+      },
+      {
+       "file": "fiona-front-006.png",
+       "frame": 11.053120000171766,
+       "weight": 1
+      },
+      {
+       "file": "fiona-front-007.png",
+       "frame": 37.25568000011448,
+       "weight": 1
+      },
+      {
+       "file": "fiona-front-008.png",
+       "frame": 57.597600000000384,
+       "weight": 1
+      },
+      {
+       "file": "fiona-front-009.png",
+       "frame": 79.18560000000045,
+       "weight": 1
+      },
+      {
+       "file": "fiona-front-010.png",
+       "frame": 3.919840000057229,
+       "weight": 1
+      },
+      {
+       "file": "fiona-front-011.png",
+       "frame": 31.48031999988554,
+       "weight": 1
+      },
+      {
+       "file": "fiona-front-012.png",
+       "frame": 50.02415999994264,
+       "weight": 1
+      },
+      {
+       "file": "fiona-front-013.png",
+       "frame": 67.86048000011459,
+       "weight": 1
+      },
+      {
+       "file": "fiona-front-014.png",
+       "frame": 88.67951999988574,
+       "weight": 1
+      }
+     ],
+     "timeScale": 0.08,
+     "alpha": 1.5748318064157698
+    },
+    "side": {
+     "shots": [
+      {
+       "file": "fiona-side-000.png",
+       "frame": 0,
+       "weight": 0
+      },
+      {
+       "file": "fiona-side-001.png",
+       "frame": 21.068959999942855,
+       "weight": 1
+      },
+      {
+       "file": "fiona-side-002.png",
+       "frame": 49.72368000011444,
+       "weight": 1
+      },
+      {
+       "file": "fiona-side-003.png",
+       "frame": 70.52160000000003,
+       "weight": 1
+      },
+      {
+       "file": "fiona-side-004.png",
+       "frame": 90.5227199998856,
+       "weight": 1
+      },
+      {
+       "file": "fiona-side-005.png",
+       "frame": 12.915040000057015,
+       "weight": 1
+      },
+      {
+       "file": "fiona-side-006.png",
+       "frame": 41.006880000114506,
+       "weight": 1
+      },
+      {
+       "file": "fiona-side-007.png",
+       "frame": 65.33135999994323,
+       "weight": 1
+      },
+      {
+       "file": "fiona-side-008.png",
+       "frame": 85.40160000000026,
+       "weight": 1
+      },
+      {
+       "file": "fiona-side-009.png",
+       "frame": 7.326399999999921,
+       "weight": 1
+      },
+      {
+       "file": "fiona-side-010.png",
+       "frame": 34.914720000171144,
+       "weight": 1
+      },
+      {
+       "file": "fiona-side-011.png",
+       "frame": 58.88112000017085,
+       "weight": 1
+      },
+      {
+       "file": "fiona-side-012.png",
+       "frame": 79.16064000005682,
+       "weight": 1
+      },
+      {
+       "file": "fiona-side-013.png",
+       "frame": 2.8609600002287334,
+       "weight": 1
+      },
+      {
+       "file": "fiona-side-014.png",
+       "frame": 30.142559999942822,
+       "weight": 1
+      },
+      {
+       "file": "fiona-side-015.png",
+       "frame": 52.213440000057744,
+       "weight": 1
+      },
+      {
+       "file": "fiona-side-016.png",
+       "frame": 73.5470400000576,
+       "weight": 1
+      },
+      {
+       "file": "fiona-side-017.png",
+       "frame": 94.82351999988649,
+       "weight": 1
+      }
+     ],
+     "timeScale": 0.08,
+     "alpha": 3.1456281332106664
+    }
+   },
+   "wall_s": 174.3
+  },
+  {
+   "sign": "friend",
+   "host": "cristine",
+   "phases": {
+    "in": {
+     "from": 1,
+     "to": 20
+    },
+    "hold": {
+     "from": 20,
+     "to": 30
+    },
+    "out": {
+     "from": 30,
+     "to": 97.5
+    }
+   },
+   "pageErrors": [],
+   "views": {
+    "front": {
+     "shots": [
+      {
+       "file": "cristine-front-000.png",
+       "frame": 1,
+       "weight": 0.3516666665673256
+      },
+      {
+       "file": "cristine-front-001.png",
+       "frame": 31.474559999942866,
+       "weight": 1
+      },
+      {
+       "file": "cristine-front-002.png",
+       "frame": 57.69984000005745,
+       "weight": 1
+      },
+      {
+       "file": "cristine-front-003.png",
+       "frame": 84.01871999988595,
+       "weight": 1
+      },
+      {
+       "file": "cristine-front-004.png",
+       "frame": 9.411040000057255,
+       "weight": 1
+      },
+      {
+       "file": "cristine-front-005.png",
+       "frame": 43.376159999942686,
+       "weight": 1
+      },
+      {
+       "file": "cristine-front-006.png",
+       "frame": 74.00448000011446,
+       "weight": 1
+      },
+      {
+       "file": "cristine-front-007.png",
+       "frame": 2.9857600002288383,
+       "weight": 1
+      },
+      {
+       "file": "cristine-front-008.png",
+       "frame": 38.17439999999977,
+       "weight": 1
+      },
+      {
+       "file": "cristine-front-009.png",
+       "frame": 65.65535999994268,
+       "weight": 1
+      },
+      {
+       "file": "cristine-front-010.png",
+       "frame": 93.20928000011445,
+       "weight": 1
+      }
+     ],
+     "timeScale": 0.08,
+     "alpha": 1.574018120978392
+    },
+    "side": {
+     "shots": [
+      {
+       "file": "cristine-side-000.png",
+       "frame": 0,
+       "weight": 0
+      },
+      {
+       "file": "cristine-side-001.png",
+       "frame": 33.037439999771124,
+       "weight": 1
+      },
+      {
+       "file": "cristine-side-002.png",
+       "frame": 56.562239999771336,
+       "weight": 1
+      },
+      {
+       "file": "cristine-side-003.png",
+       "frame": 81.22895999994275,
+       "weight": 1
+      },
+      {
+       "file": "cristine-side-004.png",
+       "frame": 8.998719999885505,
+       "weight": 1
+      },
+      {
+       "file": "cristine-side-005.png",
+       "frame": 37.57871999988573,
+       "weight": 1
+      },
+      {
+       "file": "cristine-side-006.png",
+       "frame": 60.79055999994321,
+       "weight": 1
+      },
+      {
+       "file": "cristine-side-007.png",
+       "frame": 87.360959999943,
+       "weight": 1
+      },
+      {
+       "file": "cristine-side-008.png",
+       "frame": 14.509120000171679,
+       "weight": 1
+      },
+      {
+       "file": "cristine-side-009.png",
+       "frame": 53.52719999999994,
+       "weight": 1
+      },
+      {
+       "file": "cristine-side-010.png",
+       "frame": 95.61792000017165,
+       "weight": 1
+      },
+      {
+       "file": "cristine-side-011.png",
+       "frame": 34.32576000022884,
+       "weight": 1
+      },
+      {
+       "file": "cristine-side-012.png",
+       "frame": 64.95600000000013,
+       "weight": 1
+      },
+      {
+       "file": "cristine-side-013.png",
+       "frame": 90.08112000017172,
+       "weight": 1
+      }
+     ],
+     "timeScale": 0.08,
+     "alpha": 3.144814447773289
+    }
+   },
+   "wall_s": 182.1
+  },
+  {
+   "sign": "friend",
+   "host": "maya",
+   "phases": {
+    "in": {
+     "from": 1,
+     "to": 20
+    },
+    "hold": {
+     "from": 20,
+     "to": 30
+    },
+    "out": {
+     "from": 30,
+     "to": 97.5
+    }
+   },
+   "pageErrors": [],
+   "views": {
+    "front": {
+     "shots": [
+      {
+       "file": "maya-front-000.png",
+       "frame": 0,
+       "weight": 0
+      },
+      {
+       "file": "maya-front-001.png",
+       "frame": 54.131519999885676,
+       "weight": 1
+      },
+      {
+       "file": "maya-front-002.png",
+       "frame": 2.9545599999427576,
+       "weight": 1
+      },
+      {
+       "file": "maya-front-003.png",
+       "frame": 52.67615999994268,
+       "weight": 1
+      },
+      {
+       "file": "maya-front-004.png",
+       "frame": 92.59104000005715,
+       "weight": 1
+      },
+      {
+       "file": "maya-front-005.png",
+       "frame": 34.173120000171764,
+       "weight": 1
+      },
+      {
+       "file": "maya-front-006.png",
+       "frame": 81.78624000005759,
+       "weight": 1
+      }
+     ],
+     "timeScale": 0.08,
+     "alpha": 1.5737857517308647
+    },
+    "side": {
+     "shots": [
+      {
+       "file": "maya-side-000.png",
+       "frame": 0,
+       "weight": 0
+      },
+      {
+       "file": "maya-side-001.png",
+       "frame": 55.85135999994215,
+       "weight": 1
+      },
+      {
+       "file": "maya-side-002.png",
+       "frame": 94.88879999999888,
+       "weight": 1
+      },
+      {
+       "file": "maya-side-003.png",
+       "frame": 45.93888000011444,
+       "weight": 1
+      },
+      {
+       "file": "maya-side-004.png",
+       "frame": 1,
+       "weight": 0
+      },
+      {
+       "file": "maya-side-005.png",
+       "frame": 53.815679999828426,
+       "weight": 1
+      },
+      {
+       "file": "maya-side-006.png",
+       "frame": 93.14304000005751,
+       "weight": 1
+      },
+      {
+       "file": "maya-side-007.png",
+       "frame": 32.61264000005729,
+       "weight": 1
+      },
+      {
+       "file": "maya-side-008.png",
+       "frame": 80.25408000011433,
+       "weight": 1
+      }
+     ],
+     "timeScale": 0.08,
+     "alpha": 3.144582078525761
+    }
+   },
+   "wall_s": 192.3
+  },
+  {
+   "sign": "friend",
+   "host": "grace",
+   "phases": {
+    "in": {
+     "from": 1,
+     "to": 20
+    },
+    "hold": {
+     "from": 20,
+     "to": 30
+    },
+    "out": {
+     "from": 30,
+     "to": 97.5
+    }
+   },
+   "pageErrors": [],
+   "views": {
+    "front": {
+     "shots": [
+      {
+       "file": "grace-front-000.png",
+       "frame": 0,
+       "weight": 0
+      },
+      {
+       "file": "grace-front-001.png",
+       "frame": 56.799359999942645,
+       "weight": 1
+      },
+      {
+       "file": "grace-front-002.png",
+       "frame": 12.972160000228868,
+       "weight": 1
+      },
+      {
+       "file": "grace-front-003.png",
+       "frame": 68.6548799998283,
+       "weight": 1
+      },
+      {
+       "file": "grace-front-004.png",
+       "frame": 32.40767999982836,
+       "weight": 1
+      },
+      {
+       "file": "grace-front-005.png",
+       "frame": 89.20175999994291,
+       "weight": 1
+      }
+     ],
+     "timeScale": 0.08,
+     "alpha": 1.5739732769248107
+    },
+    "side": {
+     "shots": [
+      {
+       "file": "grace-side-000.png",
+       "frame": 0,
+       "weight": 0
+      },
+      {
+       "file": "grace-side-001.png",
+       "frame": 54.07535999994288,
+       "weight": 1
+      },
+      {
+       "file": "grace-side-002.png",
+       "frame": 4.541919999885577,
+       "weight": 1
+      },
+      {
+       "file": "grace-side-003.png",
+       "frame": 61.08000000000022,
+       "weight": 1
+      },
+      {
+       "file": "grace-side-004.png",
+       "frame": 10.06096000022917,
+       "weight": 1
+      },
+      {
+       "file": "grace-side-005.png",
+       "frame": 55.590240000057676,
+       "weight": 1
+      },
+      {
+       "file": "grace-side-006.png",
+       "frame": 1.6777599999429367,
+       "weight": 1
+      },
+      {
+       "file": "grace-side-007.png",
+       "frame": 82.29503999977075,
+       "weight": 1
+      }
+     ],
+     "timeScale": 0.08,
+     "alpha": 3.1447696037197073
+    }
+   },
+   "wall_s": 204.4
+  }
+ ]
+}

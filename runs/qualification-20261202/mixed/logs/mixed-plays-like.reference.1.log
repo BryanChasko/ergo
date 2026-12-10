@@ -1,0 +1,14 @@
+   Compiling plays-like v0.1.0 (~/code/bryanchasko/ergo/runs/qualification-20261202/mixed/work/mixed-plays-like/backend/plays-like)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.61s
+     Running unittests src/main.rs (target/debug/deps/plays_like-8b69d6355a1a0823)
+
+running 6 tests
+test tests::downhill_credits_half_drop ... ok
+test tests::flat_hole_plays_itself ... ok
+test tests::same_point_is_zero ... ok
+test tests::non_finite_query_param_rejected ... ok
+test tests::thousandth_of_a_degree_lat_is_about_365ft ... ok
+test tests::uphill_adds_full_climb ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,40 @@
+{
+  "model": "us.amazon.ergo-1.0",
+  "tasks": [
+    {
+      "id": "heuristics",
+      "max_turns": 8,
+      "mode": "docs",
+      "prompt": "Context artifacts are staged in .ergo/; read those first and in full. Do not explore the repo beyond the files named here.\nTurn 1: read .ergo/runs-digest.json, .ergo/notes.md and .ergo/heuristic-schema.md (three read_file calls in one turn, limit 2000). Turn 2: write docs/heuristics.jsonl, then finish.\nWrite 6 to 10 heuristic cards, one json object per line, using the schema in heuristic-schema.md (heuristic_id, statement, scope, evidence_rows, counterexamples, confidence, content_safe). evidence_rows are digest row ids like ergo-docs-20261204-r3:readme-shard1. Each statement is one testable rule about running amazon ergo agents cheaply (context staging, sharding, turn caps, token budgets, max_tokens, environment preflight, parallel fan-out, serial retry). Only claim what the digest or notes show; set confidence low when one run supports it. content_safe true for all. Style: lowercase plain ascii in prose and comments, no emoji, no em dashes. Never use the words real or honest.",
+      "sign": "docs",
+      "worktree": "~/code/bryanchasko/ergo-wt-w1",
+      "write_paths": [
+        "docs/heuristics.jsonl"
+      ]
+    },
+    {
+      "id": "context-builder",
+      "max_turns": 10,
+      "mode": "docs",
+      "prompt": "Context artifacts are staged in .ergo/; read those first and in full. Do not explore the repo beyond the files named here. Read ergo_lab/agent.py only with search_text for 'def safe_path' and read 15 lines there.\nWrite ergo_lab/context.py, standard library only, python 3.11, ruff clean (line length 100):\n- dataclass Excerpt(path: str, start: int, end: int, label: str = '') for a 1-based inclusive line range.\n- def build_context(root: Path, excerpts: list[Excerpt], out_dir: Path, facts: dict[str, str] | None = None) -> dict: writes each excerpt to out_dir/<n>-<safe name>.md with a header line '# <path> lines <start>-<end> <label>', writes facts as out_dir/facts.md, writes out_dir/context.json listing every file with its sha256 and the excerpt source, and returns that dict. refuse paths that escape root or name .git (ValueError). clamp end to the file length. the output is deterministic: same inputs give the same bytes and hashes.\n- def context_prompt(context: dict) -> str: a short paragraph telling the agent which staged files to read first, in order.\nWrite tests/test_context.py with pytest tests: excerpt content and header, clamped end, escape refused, deterministic hashes across two builds, facts file, context_prompt lists files. use tmp_path. Style: lowercase plain ascii in prose and comments, no emoji, no em dashes. Never use the words real or honest.",
+      "sign": "docs",
+      "worktree": "~/code/bryanchasko/ergo-wt-w1",
+      "write_paths": [
+        "ergo_lab/context.py",
+        "tests/test_context.py"
+      ]
+    },
+    {
+      "id": "joint-range",
+      "max_turns": 12,
+      "mode": "docs",
+      "prompt": "Context artifacts are staged in .ergo/; read those first and in full. Do not explore the repo beyond the files named here. Read every file in .ergo/ in turn 1 (several read_file calls in one turn).\nWrite scripts/qa/joint_range.py, pure python 3 standard library, no bpy import at module level (guardrails g1 and g3 math only):\n- quat_from_euler_xyz(e) using blender XYZ convention R = Rz(c) @ Ry(b) @ Rx(a) (see .ergo/euler-convention.md); quat_mul, quat_conj, quat_angle_deg(p, q) (shortest angle, sign-safe).\n- swing_twist(q, axis) -> (swing, twist) decomposition about a unit axis, and twist_deg(q, axis) signed.\n- LIMITS dict: wrist twist about the bone long axis x per .ergo/axis-convention.md, use -70 to +85 deg; wrist swing max 70 deg; and a per-key budget TRANSITION_MAX_DEG = 90 and per-frame FRAME_MAX_DEG = 20 (from .ergo/guardrails-g1-g3.md).\n- check_transition(bone, euler_a, euler_b) -> dict with angle_deg, ok, limit; check_keys(bone, eulers) over a list of key eulers; check_frames(bone, eulers) for per-frame steps.\n- a main() that takes --row 'x,y,z' --row 'x,y,z' ... and prints JOINT_RANGE_JSON {...} with the transition checks, exit 1 when any fails.\nWrite tests/test_joint_range.py (pytest, style like .ergo/test-style.md): identity angle 0; quat round trip on a 90 deg x rotation; swing_twist of a pure x rotation has zero swing; the friend rows in .ergo/friend-rows.md: start to old end is about 176.1 deg and fails the 90 deg transition budget, start to twist-capped end is about 88.1 deg and passes; thank-you start to end passes. Style: lowercase plain ascii in prose and comments, no emoji, no em dashes. Never use the words real or honest.",
+      "sign": "docs",
+      "worktree": "~/code/chasko-labs/signs-wt-joint-range",
+      "write_paths": [
+        "scripts/qa/joint_range.py",
+        "tests/test_joint_range.py"
+      ]
+    }
+  ]
+}

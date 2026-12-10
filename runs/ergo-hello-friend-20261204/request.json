@@ -1,0 +1,20 @@
+{
+  "modelId": "us.amazon.ergo-1.0",
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "text": "hello friend"
+        }
+      ]
+    }
+  ],
+  "inferenceConfig": {
+    "maxTokens": 1024
+  },
+  "requestMetadata": {
+    "study": "ergo-cheremes",
+    "task": "hello-friend-smoke"
+  }
+}

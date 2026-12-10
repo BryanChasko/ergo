@@ -1,0 +1,230 @@
+{
+ "workflow": "20261204-w1",
+ "stages": [
+  {
+   "name": "stage1",
+   "tasks": [
+    {
+     "id": "heuristics",
+     "sign": "docs",
+     "mode": "docs",
+     "worktree": "~/code/bryanchasko/ergo-wt-w1",
+     "max_turns": 8,
+     "write_paths": [
+      "docs/heuristics.jsonl"
+     ],
+     "prompt": "Context artifacts are staged in .ergo/; read those first and in full. Do not explore the repo beyond the files named here.\nTurn 1: read .ergo/runs-digest.json, .ergo/notes.md and .ergo/heuristic-schema.md (three read_file calls in one turn, limit 2000). Turn 2: write docs/heuristics.jsonl, then finish.\nWrite 6 to 10 heuristic cards, one json object per line, using the schema in heuristic-schema.md (heuristic_id, statement, scope, evidence_rows, counterexamples, confidence, content_safe). evidence_rows are digest row ids like ergo-docs-20261204-r3:readme-shard1. Each statement is one testable rule about running amazon ergo agents cheaply (context staging, sharding, turn caps, token budgets, max_tokens, environment preflight, parallel fan-out, serial retry). Only claim what the digest or notes show; set confidence low when one run supports it. content_safe true for all. Style: lowercase plain ascii in prose and comments, no emoji, no em dashes. Never use the words real or honest."
+    },
+    {
+     "id": "context-builder",
+     "sign": "docs",
+     "mode": "docs",
+     "worktree": "~/code/bryanchasko/ergo-wt-w1",
+     "max_turns": 10,
+     "write_paths": [
+      "ergo_lab/context.py",
+      "tests/test_context.py"
+     ],
+     "prompt": "Context artifacts are staged in .ergo/; read those first and in full. Do not explore the repo beyond the files named here. Read ergo_lab/agent.py only with search_text for 'def safe_path' and read 15 lines there.\nWrite ergo_lab/context.py, standard library only, python 3.11, ruff clean (line length 100):\n- dataclass Excerpt(path: str, start: int, end: int, label: str = '') for a 1-based inclusive line range.\n- def build_context(root: Path, excerpts: list[Excerpt], out_dir: Path, facts: dict[str, str] | None = None) -> dict: writes each excerpt to out_dir/<n>-<safe name>.md with a header line '# <path> lines <start>-<end> <label>', writes facts as out_dir/facts.md, writes out_dir/context.json listing every file with its sha256 and the excerpt source, and returns that dict. refuse paths that escape root or name .git (ValueError). clamp end to the file length. the output is deterministic: same inputs give the same bytes and hashes.\n- def context_prompt(context: dict) -> str: a short paragraph telling the agent which staged files to read first, in order.\nWrite tests/test_context.py with pytest tests: excerpt content and header, clamped end, escape refused, deterministic hashes across two builds, facts file, context_prompt lists files. use tmp_path. Style: lowercase plain ascii in prose and comments, no emoji, no em dashes. Never use the words real or honest."
+    },
+    {
+     "id": "joint-range",
+     "sign": "docs",
+     "mode": "docs",
+     "worktree": "~/code/chasko-labs/signs-wt-joint-range",
+     "max_turns": 12,
+     "write_paths": [
+      "scripts/qa/joint_range.py",
+      "tests/test_joint_range.py"
+     ],
+     "prompt": "Context artifacts are staged in .ergo/; read those first and in full. Do not explore the repo beyond the files named here. Read every file in .ergo/ in turn 1 (several read_file calls in one turn).\nWrite scripts/qa/joint_range.py, pure python 3 standard library, no bpy import at module level (guardrails g1 and g3 math only):\n- quat_from_euler_xyz(e) using blender XYZ convention R = Rz(c) @ Ry(b) @ Rx(a) (see .ergo/euler-convention.md); quat_mul, quat_conj, quat_angle_deg(p, q) (shortest angle, sign-safe).\n- swing_twist(q, axis) -> (swing, twist) decomposition about a unit axis, and twist_deg(q, axis) signed.\n- LIMITS dict: wrist twist about the bone long axis x per .ergo/axis-convention.md, use -70 to +85 deg; wrist swing max 70 deg; and a per-key budget TRANSITION_MAX_DEG = 90 and per-frame FRAME_MAX_DEG = 20 (from .ergo/guardrails-g1-g3.md).\n- check_transition(bone, euler_a, euler_b) -> dict with angle_deg, ok, limit; check_keys(bone, eulers) over a list of key eulers; check_frames(bone, eulers) for per-frame steps.\n- a main() that takes --row 'x,y,z' --row 'x,y,z' ... and prints JOINT_RANGE_JSON {...} with the transition checks, exit 1 when any fails.\nWrite tests/test_joint_range.py (pytest, style like .ergo/test-style.md): identity angle 0; quat round trip on a 90 deg x rotation; swing_twist of a pure x rotation has zero swing; the friend rows in .ergo/friend-rows.md: start to old end is about 176.1 deg and fails the 90 deg transition budget, start to twist-capped end is about 88.1 deg and passes; thank-you start to end passes. Style: lowercase plain ascii in prose and comments, no emoji, no em dashes. Never use the words real or honest."
+    }
+   ],
+   "workers": 3,
+   "checks": [
+    [
+     "~/code/bryanchasko/ergo-wt-w1",
+     "./bin/check"
+    ],
+    [
+     "~/code/chasko-labs/signs-wt-joint-range",
+     "python3 -m pytest -q tests/test_joint_range.py"
+    ],
+    [
+     "~/code/chasko-labs/signs-wt-joint-range",
+     "python3 scripts/qa/joint_range.py --row=-1.0091,0.0125,0.2773 --row=0.2705,-0.6345,0.6157"
+    ]
+   ]
+  },
+  {
+   "name": "stage1b",
+   "workers": 1,
+   "tasks": [
+    {
+     "id": "joint-range-retry",
+     "sign": "docs",
+     "mode": "docs",
+     "worktree": "~/code/chasko-labs/signs-wt-joint-range",
+     "max_turns": 14,
+     "write_paths": [
+      "scripts/qa/joint_range.py",
+      "tests/test_joint_range.py"
+     ],
+     "prompt": "Context artifacts are staged in .ergo/; read those first and in full. Do not explore the repo beyond the files named here. Read every file in .ergo/ in turn 1 (several read_file calls in one turn).\nWrite scripts/qa/joint_range.py, pure python 3 standard library, no bpy import at module level (guardrails g1 and g3 math only):\n- quat_from_euler_xyz(e) using blender XYZ convention R = Rz(c) @ Ry(b) @ Rx(a) (see .ergo/euler-convention.md); quat_mul, quat_conj, quat_angle_deg(p, q) (shortest angle, sign-safe).\n- swing_twist(q, axis) -> (swing, twist) decomposition about a unit axis, and twist_deg(q, axis) signed.\n- LIMITS dict: wrist twist about the bone long axis x per .ergo/axis-convention.md, use -70 to +85 deg; wrist swing max 70 deg; and a per-key budget TRANSITION_MAX_DEG = 90 and per-frame FRAME_MAX_DEG = 20 (from .ergo/guardrails-g1-g3.md).\n- check_transition(bone, euler_a, euler_b) -> dict with angle_deg, ok, limit; check_keys(bone, eulers) over a list of key eulers; check_frames(bone, eulers) for per-frame steps.\n- a main() that takes --row 'x,y,z' --row 'x,y,z' ... and prints JOINT_RANGE_JSON {...} with the transition checks, exit 1 when any fails.\nWrite tests/test_joint_range.py (pytest, style like .ergo/test-style.md): identity angle 0; quat round trip on a 90 deg x rotation; swing_twist of a pure x rotation has zero swing; the friend rows in .ergo/friend-rows.md: start to old end is about 176.1 deg and fails the 90 deg transition budget, start to twist-capped end is about 88.1 deg and passes; thank-you start to end passes. Style: lowercase plain ascii in prose and comments, no emoji, no em dashes. Never use the words real or honest.\nRetry note: the first attempt ended on the bedrock error 'increase max_tokens above 16384' before writing anything. Keep each reply short: write scripts/qa/joint_range.py in one write_file call (under 200 lines), then tests/test_joint_range.py in a separate turn (under 120 lines). Do not restate the files in prose."
+    }
+   ],
+   "checks": [
+    [
+     "~/code/chasko-labs/signs-wt-joint-range",
+     "python3 -m pytest -q tests/test_joint_range.py"
+    ],
+    [
+     "~/code/chasko-labs/signs-wt-joint-range",
+     "python3 scripts/qa/joint_range.py --row=-1.0091,0.0125,0.2773 --row=0.2705,-0.6345,0.6157"
+    ]
+   ]
+  },
+  {
+   "name": "stage2",
+   "workers": 1,
+   "tasks": [
+    {
+     "id": "friend-candidates",
+     "sign": "docs",
+     "mode": "docs",
+     "worktree": "~/code/chasko-labs/signs-wt-friend-cands",
+     "max_turns": 8,
+     "write_paths": [
+      "scripts/qa/friend_candidates.py",
+      "tests/test_friend_candidates.py"
+     ],
+     "prompt": "Context artifacts are staged in .ergo/; read .ergo/friend-rows.md and .ergo/joint-range-head.md in turn 1. Do not explore further.\nWrite scripts/qa/friend_candidates.py, standard library only, importing quat_from_euler_xyz and quat_angle_deg from scripts/qa/joint_range.py (sys.path insert of the script folder). It builds candidate end wrists for the sign friend: slerp between the start wrist and the old end wrist at fractions 0.25, 0.35, 0.45, 0.5, 0.55, converts each back to blender xyz euler (R = Rz Ry Rx; a = atan2(r21, r22), b = asin(-r20), c = atan2(r10, r00)), and records for each: id cand-tNN, fraction, wr euler rounded to 4 places, angle_deg from start, ok under the 90 deg transition budget. Same values go to lwr (the left wrist mirrors the right in the current source). main(--out path) writes {'sign': 'friend', 'start_wr': ..., 'old_end_wr': ..., 'candidates': [...]} as json and prints CANDIDATES_OK n=<count> passing=<count>.\nWrite tests/test_friend_candidates.py: fraction 0.5 gives about (0.2705, -0.6345, 0.6157) within 1e-3 and 88.1 deg; euler round trip of each candidate within 1e-6 in quaternion angle; every fraction up to 0.5 passes the budget and the json file is written. Keep each reply short; write each file in one call. Style: lowercase plain ascii comments, no em dashes."
+    }
+   ],
+   "checks": [
+    [
+     "~/code/chasko-labs/signs-wt-friend-cands",
+     "python3 -m pytest -q tests/test_friend_candidates.py"
+    ],
+    [
+     "~/code/chasko-labs/signs-wt-friend-cands",
+     "python3 scripts/qa/friend_candidates.py --out ~/code/bryanchasko/ergo/runs/workflow-20261204-w1/friend-candidates.json"
+    ]
+   ]
+  },
+  {
+   "name": "stage4",
+   "workers": 2,
+   "tasks": [
+    {
+     "id": "retry-policy",
+     "sign": "docs",
+     "mode": "docs",
+     "worktree": "~/code/bryanchasko/ergo-wt-retry",
+     "max_turns": 10,
+     "write_paths": [
+      "ergo_lab/agent.py",
+      "tests/test_agent.py"
+     ],
+     "prompt": "Context is staged in .ergo/; read all of it in turn 1 (several read_file calls in one turn). Do not explore beyond the files named.\nAdd a max_tokens retry policy to run_agent in ergo_lab/agent.py. When a model reply has stop_reason max_tokens: do not append the truncated assistant message; append a user message 'your last reply hit the output limit. keep the reply short: one tool call, no prose restating files.'; raise the per-call max_tokens to min(2 * current, 32768); retry the turn once per turn. Record each retry in task_out/api.jsonl with event max_tokens_retry and the new cap, and count it in report['max_tokens_retries']. If the cap is already 32768 and the reply still stops on max_tokens, end the task blocked with that reason. Use edit_file with exact old text from .ergo/run-agent-loop.md. Add a test in tests/test_agent.py that drives run_agent with a fake invoke returning one max_tokens reply then a normal finish path (see how existing tests fake invoke; search_text tests/test_agent.py for 'invoke=' first) and asserts the second call used a larger max_tokens and the retry was counted. Style: lowercase plain ascii comments, no em dashes. Keep replies short; write or edit each file in one call."
+    },
+    {
+     "id": "rotation-budget",
+     "sign": "docs",
+     "mode": "docs",
+     "worktree": "~/code/chasko-labs/signs-wt-rotbudget",
+     "max_turns": 10,
+     "write_paths": [
+      "scripts/qa/sign_rotation_budget.py",
+      "tests/test_sign_rotation_budget.py"
+     ],
+     "prompt": "Context is staged in .ergo/; read all of it in turn 1 (several read_file calls in one turn). Do not explore beyond the files named.\nWrite scripts/qa/sign_rotation_budget.py: runs without bpy. It reads scripts/blender/render_host_shots.py as text, finds the dict literals SIGNS and SIGNS_END with ast (parse the module, take the Assign nodes named SIGNS and SIGNS_END, ast.literal_eval their values; skip entries that are not literals), and for --sign NAME checks the start row to the end row for keys sh, el, wr, lsh, lel, lwr that exist in both, using check_transition from scripts/qa/joint_range.py (import via sys.path insert of the script folder). Print ROTATION_BUDGET_JSON {sign, transitions:[{key, angle_deg, ok, limit}], ok} and exit 1 when any transition fails, 2 when the sign is missing. Add --all to check every sign in both tables and print one line per sign plus a summary line ROTATION_BUDGET_SUMMARY checked=N failed=M names=[...].\nWrite tests/test_sign_rotation_budget.py using a small fake render_host_shots.py written to tmp_path (pass --source path; default is the repo file): a sign with a 176 deg wrist change fails, one with a small change passes, a missing sign exits 2. Style: lowercase plain ascii comments, no em dashes. Keep replies short; write or edit each file in one call."
+    }
+   ],
+   "checks": [
+    [
+     "~/code/bryanchasko/ergo-wt-retry",
+     "./bin/check"
+    ],
+    [
+     "~/code/chasko-labs/signs-wt-rotbudget",
+     "python3 -m pytest -q tests/test_sign_rotation_budget.py tests/test_joint_range.py"
+    ],
+    [
+     "~/code/chasko-labs/signs-wt-rotbudget",
+     "python3 scripts/qa/sign_rotation_budget.py --all | tail -3"
+    ]
+   ]
+  },
+  {
+   "name": "stage4b",
+   "workers": 2,
+   "tasks": [
+    {
+     "id": "retry-policy-test",
+     "sign": "docs",
+     "mode": "docs",
+     "worktree": "~/code/bryanchasko/ergo-wt-retry",
+     "max_turns": 10,
+     "write_paths": [
+      "tests/test_agent.py"
+     ],
+     "prompt": "The max_tokens retry policy is already in ergo_lab/agent.py run_agent (search_text ergo_lab/agent.py for 'max_tokens_retries' and read 60 lines around the retry loop). .ergo/fake-invoke.md lists how existing tests fake invoke. Turn 1: those reads plus read the matching fake in tests. Turn 3 at the latest: add two tests to tests/test_agent.py with edit_file (append after the last test): (1) a fake invoke returns stop_reason max_tokens once, then a reply whose tool use calls finish on a docs task with a written file; assert the second call got a larger max_tokens and report['max_tokens_retries'] == 1. (2) a fake that always returns max_tokens with max_tokens already 32768 ends the task blocked. Then finish. Style: lowercase plain ascii comments, no em dashes. Keep replies short; one tool call per change, no prose restating files."
+    },
+    {
+     "id": "context-prompt-path",
+     "sign": "docs",
+     "mode": "docs",
+     "worktree": "~/code/bryanchasko/ergo-wt-retry",
+     "max_turns": 6,
+     "write_paths": [
+      "ergo_lab/context.py",
+      "tests/test_context.py"
+     ],
+     "prompt": "Defect from experiment exp1: context_prompt in ergo_lab/context.py says the staged files 'are in the context directory' without naming it, so tailored agents tried 'context/<file>' and searched (exp1 tai1 turn 1 read_file context/... failed). Read .ergo/context-prompt.md and .ergo/context-build.md in turn 1, then read ergo_lab/context.py around build_context's return. Fix: build_context records the staged directory relative to root as context['dir'] (posix path, for example .ergo), and context_prompt names every file with that prefix, for example '1. .ergo/1-docs-motion-guardrails.md.md'. Update tests/test_context.py so the context_prompt test asserts the full relative paths. Then finish. Style: lowercase plain ascii comments, no em dashes. Keep replies short; one tool call per change, no prose restating files."
+    }
+   ],
+   "checks": [
+    [
+     "~/code/bryanchasko/ergo-wt-retry",
+     "./bin/check"
+    ]
+   ]
+  },
+  {
+   "name": "stage4c",
+   "workers": 2,
+   "tasks": [
+    {
+     "id": "retry-policy-test-r2",
+     "sign": "docs",
+     "mode": "docs",
+     "worktree": "~/code/bryanchasko/ergo-wt-retry",
+     "max_turns": 16,
+     "write_paths": [
+      "tests/test_agent.py"
+     ],
+     "prompt": "Staged context: .ergo/run-agent-loop.md (agent.py lines 1210-1330, the run_agent loop with the max_tokens retry already added), .ergo/bedrock-reply.md (the Reply dataclass) and .ergo/test-agent-head.md (tests/test_agent.py lines 1-60 with the existing fake invoke). Read only those three in turn 1. Turn 2: append both tests to tests/test_agent.py with one edit_file on the last lines (search_text tests/test_agent.py for 'def test_docs_finish_needs_a_write_in_this_run' and read 25 lines to get the exact last lines). Turn 4 at the latest: finish.\nTests: (1) a fake invoke returns a Reply with stop_reason max_tokens once, then a reply with a finish tool use on a docs task whose write path the fake already wrote through the tools (or use a docs task where finish is refused and the loop continues; keep it simple); assert the second call received a larger max_tokens and report['max_tokens_retries'] == 1. (2) a fake that always returns max_tokens, called with max_tokens=32768, ends with report status blocked. Keep replies short."
+    },
+    {
+     "id": "context-prompt-path-r2",
+     "sign": "docs",
+     "mode": "docs",
+     "worktree": "~/code/bryanchasko/ergo-wt-retry",
+     "max_turns": 16,
+     "write_paths": [
+      "ergo_lab/context.py",
+      "tests/test_context.py"
+     ],
+     "prompt": "Staged context: .ergo/context-prompt.md (context.py lines 95-125, which hold the end of build_context and context_prompt) and .ergo/context-test.md (tests/test_context.py lines 85-130). Read only those two in turn 1. Turn 2: edit ergo_lab/context.py with edit_file. Turn 3: edit tests/test_context.py. Turn 4: finish.\nDefect from experiment exp1: context_prompt in ergo_lab/context.py says the staged files 'are in the context directory' without naming it, so tailored agents tried 'context/<file>' and searched (exp1 tai1 turn 1 read_file context/... failed). Fix: build_context records the staged directory relative to root as context['dir'] (posix path, for example .ergo), and context_prompt names every file with that prefix, for example '1. .ergo/1-docs-motion-guardrails.md.md'. Update the context_prompt test to assert the full relative paths. Keep replies short."
+    }
+   ],
+   "checks": [
+    [
+     "~/code/bryanchasko/ergo-wt-retry",
+     "./bin/check"
+    ]
+   ]
+  }
+ ]
+}

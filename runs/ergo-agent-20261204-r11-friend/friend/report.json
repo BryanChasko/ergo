@@ -1,0 +1,26 @@
+{
+  "estimated_cost_usd": 0.13176529299999998,
+  "id": "friend",
+  "sign": "friend",
+  "state": {
+    "checks_ok": false,
+    "dirty": true,
+    "export": null,
+    "exports": {},
+    "finished": false,
+    "gate_ok": false,
+    "tests_ok": false,
+    "two_hand": null,
+    "two_hand_ok": false,
+    "verified_hosts": [],
+    "verify_ok": false
+  },
+  "status": "blocked",
+  "tool_calls": 36,
+  "turns": 24,
+  "usage": {
+    "inputTokens": 96,
+    "outputTokens": 11565,
+    "totalTokens": 594884
+  }
+}

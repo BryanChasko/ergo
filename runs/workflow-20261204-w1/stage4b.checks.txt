@@ -1,0 +1,8 @@
+fleet_exit=1
+== ./bin/check (cwd ~/code/bryanchasko/ergo-wt-retry) exit=0
+12 files already formatted
+All checks passed!
+....................................                                     [100%]
+36 passed in 0.13s
+
+done

@@ -1,0 +1,17 @@
+{
+  "estimated_cost_usd": 0.07079138,
+  "id": "hello-layout",
+  "metrics": {
+    "latencyMs": 49007
+  },
+  "model": "us.amazon.ergo-1.0",
+  "stop_reason": "end_turn",
+  "text": "{\n  \"summary\": \"Add a hello layout timed to the Brady ASLLVD token: f8-f16 spans 8 frames at 24 fps, with start/start_hold/end/end_hold/rest set to 8/12/16/20/36 and the existing f4/f7 rise keys retained. Update the regression tests to pin hello's layout and keys and verify that the default layout is unchanged.\",\n  \"patch\": \"diff --git a/scripts/blender/sign_keys.py b/scripts/blender/sign_keys.py\\n--- a/scripts/blender/sign_keys.py\\n+++ b/scripts/blender/sign_keys.py\\n@@ -27,8 +27,14 @@\\n     # The banked voice says \\\"thank\\\" during the rise and \\\"you\\\" from\\n     # 0.34 s, as the hand leaves the lips (gesture.json: in 1-17,\\n     # hold 17-20 at holdScale 0.25, out 20-90).\\n     \\\"thank-you\\\": {\\\"start\\\": 7, \\\"start_hold\\\": 8, \\\"end\\\": 16,\\n                   \\\"end_hold\\\": 19, \\\"rest\\\": 36},\\n+    # HELLO at the asllvd signer's pace (Brady ASL_2011_06_14_Brady,\\n+    # scene 29, frames 1865-1885 at 60 fps): 20 frames = 0.333 s, or\\n+    # 8 frames at 24 fps. Rise f1-f8 keeps keys f4/f7; token f8-f16\\n+    # (start hold f8-f12, out f12-f16), end hold f16-f20, rest f36.\\n+    \\\"hello\\\": {\\\"start\\\": 8, \\\"start_hold\\\": 12, \\\"end\\\": 16,\\n+              \\\"end_hold\\\": 20, \\\"rest\\\": 36},\\n }\\n \\n SIGN_KEYS = {\\ndiff --git a/tests/test_sign_keys.py b/tests/test_sign_keys.py\\n--- a/tests/test_sign_keys.py\\n+++ b/tests/test_sign_keys.py\\n@@ -25,8 +25,17 @@\\n                    \\\"end_hold\\\": 19, \\\"rest\\\": 36}\\n \\n \\n+def test_hello_uses_brady_token_layout_and_keeps_rise_keys():\\n+    # 20 frames at 60 fps = 8 frames at 24 fps (f8-f16).\\n+    assert SK.layout_for(\\\"hello\\\") == {\\\"start\\\": 8, \\\"start_hold\\\": 12,\\n+                                      \\\"end\\\": 16, \\\"end_hold\\\": 20, \\\"rest\\\": 36}\\n+    assert [k[\\\"frame\\\"] for k in SK.keys_for(\\\"hello\\\")] == [4, 7]\\n+\\n+\\n def test_unlisted_sign_uses_the_default_layout():\\n-    assert SK.layout_for(\\\"hello\\\") == SK.DEFAULT_LAYOUT\\n+    assert SK.DEFAULT_LAYOUT == {\\\"start\\\": 12, \\\"start_hold\\\": 20, \\\"end\\\": 44,\\n+                                 \\\"end_hold\\\": 52, \\\"rest\\\": 72}\\n+    assert SK.layout_for(\\\"no-such-sign\\\") == SK.DEFAULT_LAYOUT\\n \\n \\n def test_layout_must_be_strictly_increasing(monkeypatch):\\n\"\n}",
+  "usage": {
+    "cacheReadInputTokens": 4960,
+    "cacheWriteInputTokens": 0,
+    "inputTokens": 4,
+    "outputTokens": 21401,
+    "totalTokens": 26365
+  }
+}

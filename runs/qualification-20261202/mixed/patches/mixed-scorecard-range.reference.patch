@@ -1,0 +1,13 @@
+diff --git a/backend/scorecard/src/main.rs b/backend/scorecard/src/main.rs
+index b5292df..782277b 100644
+--- a/backend/scorecard/src/main.rs
++++ b/backend/scorecard/src/main.rs
+@@ -90,7 +90,7 @@ fn validate_post(body: &PostBody) -> Result<(), String> {
+     let entry_ok = body.entry == "meta"
+         || (body.entry.len() == 7
+             && body.entry.starts_with("hole#")
+-            && body.entry[5..].parse::<u32>().is_ok());
++            && body.entry[5..].parse::<u32>().is_ok_and(|n| n >= 1));
+     if !entry_ok {
+         return Err("entry must be \"meta\" or \"hole#NN\"".into());
+     }

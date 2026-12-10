@@ -1,0 +1,36 @@
+{
+  "estimated_cost_usd": 0.038690564,
+  "failures": [],
+  "ok": true,
+  "reports": [
+    {
+      "estimated_cost_usd": 0.038690564,
+      "finish_summary": "Applied all six lead-review corrections to docs/ergo-agents.md via edit_file calls: (1) harness and sign worktrees now stated to live in private repos, with the public repo showing clips, sheets, and docs rather than harness code; (2) measure_two_hand now described as wrist distance, index-tip distance, and left-right asymmetry against the reference in shoulder widths, not a contact score; (3) r4 friend done flagged as a mirrored left arm copying the right, found by eye review and repaired in r11 to r15; (4) lead pose authorship corrected to one logged exception, the friend twist cap at 88 degrees instead of 176 after the fiona frame 66 wrist issue, logged as manual work; (5) slow serial repair attributed to the serial loop of one agent and one four-host fit per turn at about 19 minutes per call, with the gpu lock mattering only when several agents queue; (6) docs mode sentence updated to say this doc, the readme audits, and the asset provenance audit were written by ergo agents in docs mode as parallel fleets of 3, then 2, then 3. no new sections added; file verified lowercase plain ascii with no use of the words real or honest.",
+      "id": "ergo-doc-fix",
+      "sign": "docs",
+      "state": {
+        "checks_ok": false,
+        "dirty": true,
+        "export": null,
+        "exports": {},
+        "finished": true,
+        "gate_ok": false,
+        "summary": "Applied all six lead-review corrections to docs/ergo-agents.md via edit_file calls: (1) harness and sign worktrees now stated to live in private repos, with the public repo showing clips, sheets, and docs rather than harness code; (2) measure_two_hand now described as wrist distance, index-tip distance, and left-right asymmetry against the reference in shoulder widths, not a contact score; (3) r4 friend done flagged as a mirrored left arm copying the right, found by eye review and repaired in r11 to r15; (4) lead pose authorship corrected to one logged exception, the friend twist cap at 88 degrees instead of 176 after the fiona frame 66 wrist issue, logged as manual work; (5) slow serial repair attributed to the serial loop of one agent and one four-host fit per turn at about 19 minutes per call, with the gpu lock mattering only when several agents queue; (6) docs mode sentence updated to say this doc, the readme audits, and the asset provenance audit were written by ergo agents in docs mode as parallel fleets of 3, then 2, then 3. no new sections added; file verified lowercase plain ascii with no use of the words real or honest.",
+        "tests_ok": false,
+        "two_hand": null,
+        "two_hand_ok": false,
+        "verified_hosts": [],
+        "verify_ok": false
+      },
+      "status": "done",
+      "tool_calls": 11,
+      "turns": 5,
+      "usage": {
+        "inputTokens": 687,
+        "outputTokens": 4615,
+        "totalTokens": 31290
+      }
+    }
+  ],
+  "tokens_used": 31290
+}

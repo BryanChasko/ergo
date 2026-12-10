@@ -1,0 +1,73 @@
+diff --git a/docs/STATUS.md b/docs/STATUS.md
+index 1c64e925..d45aea1c 100644
+--- a/docs/STATUS.md
++++ b/docs/STATUS.md
+@@ -430,3 +430,7 @@ not tested: a signed-in `/home/` with a cookie. the smoke script covers the bear
+ rollback: the pre-change distribution config is `.contain/distribution-E2E9BSL5RVN6DI-before-708.json` (etag `EPRF9WHFI3EET`) in the primary clone, plus timestamped copies under `.contain/rollback/`. restore with `scripts/rollback-distribution.sh .contain/rollback/<run>/distribution-before.json`, or re-point the behaviors at `writing-data-auth:4` and `home-gate:3`. published versions are immutable and stay. `.contain/` is not tracked by git.
+ 
+ done: the issue 708 item "live edge gates predate `requireSub`". the other issue 708 items are test and script follow-ups and stay open.
++
++## gate `/writing/issues.json` (writing-private issue 58)
++
++branch `feat/writing-issues-json-gate`, committed in PR #714, not applied. the gated list gains `/writing/issues.json` in four places: `allowed_paths` in `terraform/modules/writing-data-auth/variables.tf`, `GATED` in `scripts/apply-writing-data-auth.sh`, `GATED` in `scripts/smoke-writing-data-auth.sh`, and the handler test config. one rollout order, upload first. (1) upload `issues.json` only to `private/writing/issues.json`, through `deploy-writing.sh` in chasko-labs/writing-private. that script lists `issues.json` in `LEGACY_PUBLIC_KEYS`, deletes it from the public `writing/` prefix on every run, and uploads only to `private/writing/`. this is safe before the gate: `private/*` is denied to anonymous requests, and `/writing/issues.json` maps to the public key `writing/issues.json`, which is absent (head-object returned 404 on 2026-11-22). never upload to `writing/issues.json`. (2) publish the edge gate with `scripts/publish-edge-gate.sh writing-data-auth <rollback-dir>`, or run terraform plan with `-target=module.writing_data_auth` only, never a full root plan. (3) apply with `scripts/apply-writing-data-auth.sh <qualified-arn> <deny-fn-arn> <rollback-dir>`. (4) smoke check: anonymous `/writing/issues.json` returns 401 and the owner token returns 200. step 4 works because the object already exists from step 1. the writing-private rollout tracker is [chasko-labs/writing-private articles/drafts/webdev-simplified-agents/STATUS.md](https://github.com/chasko-labs/writing-private/blob/main/articles/drafts/webdev-simplified-agents/STATUS.md)
+diff --git a/scripts/apply-writing-data-auth.sh b/scripts/apply-writing-data-auth.sh
+index 951757f4..70cce312 100755
+--- a/scripts/apply-writing-data-auth.sh
++++ b/scripts/apply-writing-data-auth.sh
+@@ -37,7 +37,7 @@ base.pop("FunctionAssociations", None)
+ base["CachePolicyId"] = cp
+ base["Compress"] = True
+ base["ViewerProtocolPolicy"] = "https-only"
+-GATED = ["/writing/drafts.json", "/writing/references.json", "/compilers/transcript_v2.csv", "/compilers/pages/*", "/compilers/figures/*"]
++GATED = ["/writing/drafts.json", "/writing/references.json", "/writing/issues.json", "/compilers/transcript_v2.csv", "/compilers/pages/*", "/compilers/figures/*"]
+ items = c.get("CacheBehaviors", {}).get("Items", []) or []
+ items = [b for b in items if b["PathPattern"] not in GATED + ["/private/*"]]
+ 
+diff --git a/scripts/smoke-writing-data-auth.sh b/scripts/smoke-writing-data-auth.sh
+index caec391d..4996ac08 100755
+--- a/scripts/smoke-writing-data-auth.sh
++++ b/scripts/smoke-writing-data-auth.sh
+@@ -15,7 +15,7 @@ BASE="${1:-https://bryanchasko.com}"
+ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ PAGE="${SMOKE_PAGE_PATH:-/compilers/pages/page-0001.jpg}"
+ FIG="${SMOKE_FIGURE_PATH:-/compilers/figures/figures.json}"
+-GATED=(/writing/drafts.json /writing/references.json /compilers/transcript_v2.csv "$PAGE" "$FIG")
++GATED=(/writing/drafts.json /writing/references.json /writing/issues.json /compilers/transcript_v2.csv "$PAGE" "$FIG")
+ FAIL=0
+ 
+ check() { # label expected actual
+diff --git a/terraform/modules/writing-data-auth/main.tf b/terraform/modules/writing-data-auth/main.tf
+index 90c2f3eb..f24cda0f 100644
+--- a/terraform/modules/writing-data-auth/main.tf
++++ b/terraform/modules/writing-data-auth/main.tf
+@@ -1,4 +1,4 @@
+-# auth gate for /writing/drafts.json, /writing/references.json, /compilers/transcript_v2.csv,
++# auth gate for /writing/drafts.json, /writing/references.json, /writing/issues.json, /compilers/transcript_v2.csv,
+ # /compilers/pages/* and /compilers/figures/* (resource names keep the writing-data-auth prefix: live, renaming would replace them).
+ # the data lives at s3://bryanchasko.com/private/writing/*; the lambda@edge below verifies a
+ # cognito id token (rs256, shared pool) and rewrites the uri into that prefix. cloudfront
+diff --git a/terraform/modules/writing-data-auth/variables.tf b/terraform/modules/writing-data-auth/variables.tf
+index ead3a457..d0bfec88 100644
+--- a/terraform/modules/writing-data-auth/variables.tf
++++ b/terraform/modules/writing-data-auth/variables.tf
+@@ -40,7 +40,7 @@ variable "allowed_subs" {
+ 
+ variable "allowed_paths" {
+   type    = list(string)
+-  default = ["/writing/drafts.json", "/writing/references.json", "/compilers/transcript_v2.csv"]
++  default = ["/writing/drafts.json", "/writing/references.json", "/writing/issues.json", "/compilers/transcript_v2.csv"]
+ }
+ 
+ variable "allowed_prefixes" {
+diff --git a/tests/writing-data-auth/handler.test.mjs b/tests/writing-data-auth/handler.test.mjs
+index c1aa1eba..91907677 100644
+--- a/tests/writing-data-auth/handler.test.mjs
++++ b/tests/writing-data-auth/handler.test.mjs
+@@ -18,6 +18,7 @@ const config = {
+ 	allowedPaths: [
+ 		"/writing/drafts.json",
+ 		"/writing/references.json",
++		"/writing/issues.json",
+ 		"/compilers/transcript_v2.csv",
+ 	],
+ 	allowedPrefixes: ["/compilers/pages/", "/compilers/figures/"],

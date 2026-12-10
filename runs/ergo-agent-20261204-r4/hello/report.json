@@ -1,0 +1,22 @@
+{
+  "estimated_cost_usd": 0.173726234,
+  "id": "hello",
+  "sign": "hello",
+  "state": {
+    "checks_ok": true,
+    "dirty": false,
+    "export": ".ergo/export/sign-hello.glb",
+    "finished": false,
+    "gate_ok": false,
+    "tests_ok": true,
+    "verify_ok": false
+  },
+  "status": "blocked",
+  "tool_calls": 28,
+  "turns": 20,
+  "usage": {
+    "inputTokens": 80,
+    "outputTokens": 20976,
+    "totalTokens": 592802
+  }
+}

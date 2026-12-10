@@ -1,0 +1,29 @@
+{
+  "model": "us.amazon.ergo-1.0",
+  "tasks": [
+    {
+      "id": "retry-policy",
+      "max_turns": 10,
+      "mode": "docs",
+      "prompt": "Context is staged in .ergo/; read all of it in turn 1 (several read_file calls in one turn). Do not explore beyond the files named.\nAdd a max_tokens retry policy to run_agent in ergo_lab/agent.py. When a model reply has stop_reason max_tokens: do not append the truncated assistant message; append a user message 'your last reply hit the output limit. keep the reply short: one tool call, no prose restating files.'; raise the per-call max_tokens to min(2 * current, 32768); retry the turn once per turn. Record each retry in task_out/api.jsonl with event max_tokens_retry and the new cap, and count it in report['max_tokens_retries']. If the cap is already 32768 and the reply still stops on max_tokens, end the task blocked with that reason. Use edit_file with exact old text from .ergo/run-agent-loop.md. Add a test in tests/test_agent.py that drives run_agent with a fake invoke returning one max_tokens reply then a normal finish path (see how existing tests fake invoke; search_text tests/test_agent.py for 'invoke=' first) and asserts the second call used a larger max_tokens and the retry was counted. Style: lowercase plain ascii comments, no em dashes. Keep replies short; write or edit each file in one call.",
+      "sign": "docs",
+      "worktree": "~/code/bryanchasko/ergo-wt-retry",
+      "write_paths": [
+        "ergo_lab/agent.py",
+        "tests/test_agent.py"
+      ]
+    },
+    {
+      "id": "rotation-budget",
+      "max_turns": 10,
+      "mode": "docs",
+      "prompt": "Context is staged in .ergo/; read all of it in turn 1 (several read_file calls in one turn). Do not explore beyond the files named.\nWrite scripts/qa/sign_rotation_budget.py: runs without bpy. It reads scripts/blender/render_host_shots.py as text, finds the dict literals SIGNS and SIGNS_END with ast (parse the module, take the Assign nodes named SIGNS and SIGNS_END, ast.literal_eval their values; skip entries that are not literals), and for --sign NAME checks the start row to the end row for keys sh, el, wr, lsh, lel, lwr that exist in both, using check_transition from scripts/qa/joint_range.py (import via sys.path insert of the script folder). Print ROTATION_BUDGET_JSON {sign, transitions:[{key, angle_deg, ok, limit}], ok} and exit 1 when any transition fails, 2 when the sign is missing. Add --all to check every sign in both tables and print one line per sign plus a summary line ROTATION_BUDGET_SUMMARY checked=N failed=M names=[...].\nWrite tests/test_sign_rotation_budget.py using a small fake render_host_shots.py written to tmp_path (pass --source path; default is the repo file): a sign with a 176 deg wrist change fails, one with a small change passes, a missing sign exits 2. Style: lowercase plain ascii comments, no em dashes. Keep replies short; write or edit each file in one call.",
+      "sign": "docs",
+      "worktree": "~/code/chasko-labs/signs-wt-rotbudget",
+      "write_paths": [
+        "scripts/qa/sign_rotation_budget.py",
+        "tests/test_sign_rotation_budget.py"
+      ]
+    }
+  ]
+}

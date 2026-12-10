@@ -1,0 +1,54 @@
+{
+  "sign": "friend",
+  "reference_tokens": [
+    "ASL_2011_06_14_Brady/s23/2547-2575"
+  ],
+  "frames": {
+    "start": {
+      "frame": 8,
+      "reference": {
+        "wrist_distance": 0.6747,
+        "index_tip_distance": 0.2424,
+        "mirror_error": 0.1804
+      },
+      "clip": {
+        "wrist_distance": 0.7859,
+        "index_tip_distance": 0.1603,
+        "mirror_error": 0.0001
+      },
+      "delta": {
+        "wrist_distance": 0.1112,
+        "index_tip_distance": -0.0821
+      },
+      "position_error": {
+        "l_wrist": 0.1711,
+        "l_index_tip": 0.2061,
+        "r_wrist": 0.2539,
+        "r_index_tip": 0.1588
+      }
+    },
+    "end": {
+      "frame": 23,
+      "reference": {
+        "wrist_distance": 0.6943,
+        "index_tip_distance": 0.2824,
+        "mirror_error": 0.2259
+      },
+      "clip": {
+        "wrist_distance": 0.9026,
+        "index_tip_distance": 0.5534,
+        "mirror_error": 0.0
+      },
+      "delta": {
+        "wrist_distance": 0.2083,
+        "index_tip_distance": 0.271
+      },
+      "position_error": {
+        "l_wrist": 0.2461,
+        "l_index_tip": 0.3917,
+        "r_wrist": 0.246,
+        "r_index_tip": 0.3762
+      }
+    }
+  }
+}

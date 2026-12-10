@@ -1,0 +1,5 @@
+[fiona] friend: 177s 
+[cristine] friend: 262.5s 
+[maya] friend: 252.7s 
+[grace] friend: 217.4s 
+capture: 2 sign/host with errors, see results.json

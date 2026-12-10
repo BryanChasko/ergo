@@ -1,0 +1,1 @@
+GATE sign=thank-you result=PASS fiona=29.2/4.3 cristine=8.7/1.5 maya=55.9/13.3 grace=54.0/6.7 reasons=none

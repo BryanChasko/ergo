@@ -1,0 +1,24 @@
+{
+  "estimated_cost_usd": 0.033576774000000004,
+  "finish_summary": "friend solved and verified. Layout: rise=8, start_hold=12, end=23 (movement 11 = round(11.2) from token ASL_2011_06_14_Brady/s23/2547-2575 at 24fps), end_hold=27, rest=39. Fixed two staged syntax errors (missing commas after the friend rows in SIGNS and SIGNS_END). run_fit host=cristine keys=auto applied (keys frames [4,7]); run_tests 171 passed; run_checks: pytest 171 passed, LEXICON PASS 61 entries, GLOSS PASS 30 tokens. Final gate: GATE sign=friend result=PASS fiona=8.4/- cristine=15.8/- maya=8.0/- grace=15.0/- reasons=none. Export: CLIP_OK .ergo/sign-friend.glb action=friend (host fiona). Bake verify: BAKE_OK worst=0.0000 rad (tol 0.020), all frames f1/f8/f12/f23/f27/f39 match source pose tables on host fiona.",
+  "id": "friend",
+  "sign": "friend",
+  "state": {
+    "checks_ok": true,
+    "dirty": false,
+    "export": ".ergo/export/sign-friend.glb",
+    "finished": true,
+    "gate_ok": true,
+    "summary": "friend solved and verified. Layout: rise=8, start_hold=12, end=23 (movement 11 = round(11.2) from token ASL_2011_06_14_Brady/s23/2547-2575 at 24fps), end_hold=27, rest=39. Fixed two staged syntax errors (missing commas after the friend rows in SIGNS and SIGNS_END). run_fit host=cristine keys=auto applied (keys frames [4,7]); run_tests 171 passed; run_checks: pytest 171 passed, LEXICON PASS 61 entries, GLOSS PASS 30 tokens. Final gate: GATE sign=friend result=PASS fiona=8.4/- cristine=15.8/- maya=8.0/- grace=15.0/- reasons=none. Export: CLIP_OK .ergo/sign-friend.glb action=friend (host fiona). Bake verify: BAKE_OK worst=0.0000 rad (tol 0.020), all frames f1/f8/f12/f23/f27/f39 match source pose tables on host fiona.",
+    "tests_ok": true,
+    "verify_ok": true
+  },
+  "status": "done",
+  "tool_calls": 17,
+  "turns": 16,
+  "usage": {
+    "inputTokens": 64,
+    "outputTokens": 2071,
+    "totalTokens": 116281
+  }
+}

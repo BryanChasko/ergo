@@ -1,0 +1,14 @@
+diff --git a/backend/scorecard/src/main.rs b/backend/scorecard/src/main.rs
+index b5292df..a90f877 100644
+--- a/backend/scorecard/src/main.rs
++++ b/backend/scorecard/src/main.rs
+@@ -215,4 +215,9 @@ mod tests {
+         let back = attr_to_json(&json_value_to_attr(&v));
+         assert_eq!(back, v);
+     }
++
++    #[test]
++    fn hole_zero_rejected() {
++        assert!(validate_post(&post("r1", "hole#00")).is_err());
++    }
+ }

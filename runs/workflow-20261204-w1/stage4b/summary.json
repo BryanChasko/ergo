@@ -1,0 +1,60 @@
+{
+  "estimated_cost_usd": 0.03396482099999999,
+  "failures": [],
+  "ok": false,
+  "reports": [
+    {
+      "estimated_cost_usd": 0.008535285,
+      "id": "context-prompt-path",
+      "sign": "docs",
+      "state": {
+        "checks_ok": false,
+        "dirty": true,
+        "export": null,
+        "exports": {},
+        "finished": false,
+        "gate_ok": false,
+        "tests_ok": false,
+        "two_hand": null,
+        "two_hand_ok": false,
+        "verified_hosts": [],
+        "verify_ok": false
+      },
+      "status": "blocked",
+      "tool_calls": 7,
+      "turns": 6,
+      "usage": {
+        "inputTokens": 744,
+        "outputTokens": 763,
+        "totalTokens": 13140
+      }
+    },
+    {
+      "estimated_cost_usd": 0.025429535999999996,
+      "id": "retry-policy-test",
+      "sign": "docs",
+      "state": {
+        "checks_ok": false,
+        "dirty": true,
+        "export": null,
+        "exports": {},
+        "finished": false,
+        "gate_ok": false,
+        "tests_ok": false,
+        "two_hand": null,
+        "two_hand_ok": false,
+        "verified_hosts": [],
+        "verify_ok": false
+      },
+      "status": "blocked",
+      "tool_calls": 12,
+      "turns": 10,
+      "usage": {
+        "inputTokens": 762,
+        "outputTokens": 1910,
+        "totalTokens": 68010
+      }
+    }
+  ],
+  "tokens_used": 81150
+}

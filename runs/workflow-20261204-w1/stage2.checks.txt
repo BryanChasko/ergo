@@ -1,0 +1,9 @@
+fleet_exit=0
+== python3 -m pytest -q tests/test_friend_candidates.py (cwd ~/code/chasko-labs/signs-wt-friend-cands) exit=0
+...                                                                      [100%]
+3 passed in 0.04s
+
+== python3 scripts/qa/friend_candidates.py --out ~/code/bryanchasko/ergo/runs/workflow-20261204-w1/friend-candidates.json (cwd ~/code/chasko-labs/signs-wt-friend-cands) exit=0
+CANDIDATES_OK n=5 passing=4
+
+done

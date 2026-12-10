@@ -1,0 +1,126 @@
+{
+  "estimated_cost_usd": 0.267994958,
+  "failures": [],
+  "ok": false,
+  "reports": [
+    {
+      "estimated_cost_usd": 0.022059807,
+      "finish_summary": "goodbye final solved and verified. Layout: rise=8, start_hold=12, end=28 (movement 16 = round(16.4) from first token ASL_2011_07_22_Brady/s25/2180-2221), end_hold=32, rest=44. Fit: host cristine, keys auto -> keys [4,7], path_ok=true, path_min_clear_mm=8.58 (fiona 11.12, cristine 8.58, maya 71.05, grace 72.67); apply_fit wrote start/end/rise keys. Tests: 171 passed. Gate: GATE sign=goodbye result=PASS fiona=11.1/- cristine=10.8/- maya=71.1/- grace=72.7/- reasons=none. Checks: pytest 171 passed, LEXICON PASS 61 entries, GLOSS PASS 30 tokens. Export: CLIP_OK sign-goodbye.glb action=goodbye. Bake: BAKE_OK worst=0.0000 rad (tol 0.020), all frames f1/f8/f12/f28/f32/f44 maxd=0.0000.",
+      "id": "goodbye",
+      "sign": "goodbye",
+      "state": {
+        "checks_ok": true,
+        "dirty": false,
+        "export": ".ergo/export/sign-goodbye.glb",
+        "finished": true,
+        "gate_ok": true,
+        "summary": "goodbye final solved and verified. Layout: rise=8, start_hold=12, end=28 (movement 16 = round(16.4) from first token ASL_2011_07_22_Brady/s25/2180-2221), end_hold=32, rest=44. Fit: host cristine, keys auto -> keys [4,7], path_ok=true, path_min_clear_mm=8.58 (fiona 11.12, cristine 8.58, maya 71.05, grace 72.67); apply_fit wrote start/end/rise keys. Tests: 171 passed. Gate: GATE sign=goodbye result=PASS fiona=11.1/- cristine=10.8/- maya=71.1/- grace=72.7/- reasons=none. Checks: pytest 171 passed, LEXICON PASS 61 entries, GLOSS PASS 30 tokens. Export: CLIP_OK sign-goodbye.glb action=goodbye. Bake: BAKE_OK worst=0.0000 rad (tol 0.020), all frames f1/f8/f12/f28/f32/f44 maxd=0.0000.",
+        "tests_ok": true,
+        "verify_ok": true
+      },
+      "status": "done",
+      "tool_calls": 10,
+      "turns": 9,
+      "usage": {
+        "inputTokens": 36,
+        "outputTokens": 1042,
+        "totalTokens": 62005
+      }
+    },
+    {
+      "estimated_cost_usd": 0.024453704000000003,
+      "finish_summary": "Sign `no` solved via ASLLVD IK on host cristine (keys auto \u2192 [4,7]). Layout rise=8, start_hold=12, end=16, end_hold=20, rest=32 (token span 1.6 24fps frames \u2192 min movement 4). Final gate: GATE sign=no result=PASS fiona=27.4/- cristine=9.6/- maya=81.7/- grace=79.0/- reasons=none. Tests: 171 passed; lexicon 61 entries 0 failures; gloss 30 tokens 0 failures. Export CLIP_OK on fiona; bake verify BAKE_OK worst=0.0000 rad (tol 0.020), all frames f1/f8/f12/f16/f20/f32 match source pose tables exactly.",
+      "id": "no",
+      "sign": "no",
+      "state": {
+        "checks_ok": true,
+        "dirty": false,
+        "export": ".ergo/export/sign-no.glb",
+        "finished": true,
+        "gate_ok": true,
+        "summary": "Sign `no` solved via ASLLVD IK on host cristine (keys auto \u2192 [4,7]). Layout rise=8, start_hold=12, end=16, end_hold=20, rest=32 (token span 1.6 24fps frames \u2192 min movement 4). Final gate: GATE sign=no result=PASS fiona=27.4/- cristine=9.6/- maya=81.7/- grace=79.0/- reasons=none. Tests: 171 passed; lexicon 61 entries 0 failures; gloss 30 tokens 0 failures. Export CLIP_OK on fiona; bake verify BAKE_OK worst=0.0000 rad (tol 0.020), all frames f1/f8/f12/f16/f20/f32 match source pose tables exactly.",
+        "tests_ok": true,
+        "verify_ok": true
+      },
+      "status": "done",
+      "tool_calls": 10,
+      "turns": 9,
+      "usage": {
+        "inputTokens": 36,
+        "outputTokens": 1649,
+        "totalTokens": 64003
+      }
+    },
+    {
+      "estimated_cost_usd": 0.10474546499999998,
+      "id": "question",
+      "sign": "question",
+      "state": {
+        "checks_ok": false,
+        "dirty": false,
+        "export": null,
+        "finished": false,
+        "gate_ok": false,
+        "tests_ok": true,
+        "verify_ok": false
+      },
+      "status": "blocked",
+      "tool_calls": 25,
+      "turns": 20,
+      "usage": {
+        "inputTokens": 80,
+        "outputTokens": 12002,
+        "totalTokens": 365519
+      }
+    },
+    {
+      "estimated_cost_usd": 0.09253549800000001,
+      "finish_summary": "ASLLVD-solved thank-you finalized and verified.\n\nFIT: host=cristine keys=auto (exit 0). Solved start pose (f7): sh=(0.2042,-0.8557,-0.4419) el=(0.6855,-0.9142,-1.7112) wr=(-1.4756,-0.5183,0.4269); solved end pose (f16): sh=(0.3287,-0.9288,-0.6394) el=(-0.2128,-0.2932,-1.1483) wr=(-1.3741,-0.6627,0.3595). apply_fit wrote start/end/rise. Per the repo's deliberate design (test_thank_you_has_no_rise_keys_and_a_fast_layout: thank-you rises straight from bind on its own clock), the fitted rise keys were removed from SIGN_KEYS and the duplicate layout entry cleaned; final layout is the hand-tuned ASLLVD-pace {start:7, start_hold:8, end:16, end_hold:19, rest:36}.\n\nGATE (final): GATE sign=thank-you result=PASS fiona=29.2/4.3 cristine=8.7/1.5 maya=55.9/13.3 grace=54.0/6.7 reasons=none (clear_mm/contact_mm, all four hosts, exit 0).\n\nCHECKS: pytest 171 passed; LEXICON PASS 61 entries 0 failures; GLOSS PASS 30 tokens 0 failures (strict).\n\nEXPORT: CLIP_OK action=thank-you (fiona) -> .ergo/sign-thank-you.glb.\n\nBAKE: BAKE_OK worst=0.0000 rad (tol 0.020); f1/f7/f8/f16/f19/f36 shoulder/elbow/wrist/neck all maxd=0.0000 on host fiona.",
+      "id": "thank-you",
+      "sign": "thank-you",
+      "state": {
+        "checks_ok": true,
+        "dirty": false,
+        "export": ".ergo/export/sign-thank-you.glb",
+        "finished": true,
+        "gate_ok": true,
+        "summary": "ASLLVD-solved thank-you finalized and verified.\n\nFIT: host=cristine keys=auto (exit 0). Solved start pose (f7): sh=(0.2042,-0.8557,-0.4419) el=(0.6855,-0.9142,-1.7112) wr=(-1.4756,-0.5183,0.4269); solved end pose (f16): sh=(0.3287,-0.9288,-0.6394) el=(-0.2128,-0.2932,-1.1483) wr=(-1.3741,-0.6627,0.3595). apply_fit wrote start/end/rise. Per the repo's deliberate design (test_thank_you_has_no_rise_keys_and_a_fast_layout: thank-you rises straight from bind on its own clock), the fitted rise keys were removed from SIGN_KEYS and the duplicate layout entry cleaned; final layout is the hand-tuned ASLLVD-pace {start:7, start_hold:8, end:16, end_hold:19, rest:36}.\n\nGATE (final): GATE sign=thank-you result=PASS fiona=29.2/4.3 cristine=8.7/1.5 maya=55.9/13.3 grace=54.0/6.7 reasons=none (clear_mm/contact_mm, all four hosts, exit 0).\n\nCHECKS: pytest 171 passed; LEXICON PASS 61 entries 0 failures; GLOSS PASS 30 tokens 0 failures (strict).\n\nEXPORT: CLIP_OK action=thank-you (fiona) -> .ergo/sign-thank-you.glb.\n\nBAKE: BAKE_OK worst=0.0000 rad (tol 0.020); f1/f7/f8/f16/f19/f36 shoulder/elbow/wrist/neck all maxd=0.0000 on host fiona.",
+        "tests_ok": true,
+        "verify_ok": true
+      },
+      "status": "done",
+      "tool_calls": 25,
+      "turns": 17,
+      "usage": {
+        "inputTokens": 68,
+        "outputTokens": 10431,
+        "totalTokens": 345295
+      }
+    },
+    {
+      "estimated_cost_usd": 0.024200483999999998,
+      "finish_summary": "Sign `yes` solved and verified end-to-end.\n\nPace: first token ASL_2011_07_22_Brady/s35/2313-2330 (#YES, clip_frames_24fps=6.8 -> movement=7). Layout: start/rise=8, start_hold=12, end=19, end_hold=23, rest=35.\n\nFit: run_fit host=cristine keys=auto -> exit 0, path_ok=true, path_min_clear_mm=8.08, clear_by_host fiona=23.63/cristine=8.08/maya=106.7/grace=101.91, no contacts. apply_fit wrote keys=[4,7].\n\nTests: 171 passed. Gate: GATE sign=yes result=PASS fiona=23.6/205.1 cristine=8.3/202.6 maya=106.7/215.0 grace=101.9/208.0 reasons=none.\n\nrun_checks: pytest 171 passed; LEXICON PASS 61 entries, 0 failures; GLOSS PASS 30 tokens, 0 failures (strict).\n\nExport: CLIP_OK sign-yes.glb action=yes (host fiona). Bake verify: BAKE_OK worst=0.0000 rad (tol 0.020), all sampled frames f1/f8/f12/f19/f23/f35 match source pose tables exactly on shoulder/elbow/wrist/neck bones.",
+      "id": "yes",
+      "sign": "yes",
+      "state": {
+        "checks_ok": true,
+        "dirty": false,
+        "export": ".ergo/export/sign-yes.glb",
+        "finished": true,
+        "gate_ok": true,
+        "summary": "Sign `yes` solved and verified end-to-end.\n\nPace: first token ASL_2011_07_22_Brady/s35/2313-2330 (#YES, clip_frames_24fps=6.8 -> movement=7). Layout: start/rise=8, start_hold=12, end=19, end_hold=23, rest=35.\n\nFit: run_fit host=cristine keys=auto -> exit 0, path_ok=true, path_min_clear_mm=8.08, clear_by_host fiona=23.63/cristine=8.08/maya=106.7/grace=101.91, no contacts. apply_fit wrote keys=[4,7].\n\nTests: 171 passed. Gate: GATE sign=yes result=PASS fiona=23.6/205.1 cristine=8.3/202.6 maya=106.7/215.0 grace=101.9/208.0 reasons=none.\n\nrun_checks: pytest 171 passed; LEXICON PASS 61 entries, 0 failures; GLOSS PASS 30 tokens, 0 failures (strict).\n\nExport: CLIP_OK sign-yes.glb action=yes (host fiona). Bake verify: BAKE_OK worst=0.0000 rad (tol 0.020), all sampled frames f1/f8/f12/f19/f23/f35 match source pose tables exactly on shoulder/elbow/wrist/neck bones.",
+        "tests_ok": true,
+        "verify_ok": true
+      },
+      "status": "done",
+      "tool_calls": 10,
+      "turns": 9,
+      "usage": {
+        "inputTokens": 36,
+        "outputTokens": 1520,
+        "totalTokens": 64912
+      }
+    }
+  ],
+  "tokens_used": 901734
+}

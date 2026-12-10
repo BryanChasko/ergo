@@ -1,0 +1,108 @@
+{
+  "shard": "typescript",
+  "run": "qualification-20261202",
+  "status": "blocked",
+  "scratch_clone_method": "git clone --no-local <source> scratch/<task>; git checkout --detach <base>; npm ci --offline --ignore-scripts from the local npm cache",
+  "tasks": [
+    {
+      "task_id": "ts-editorial-format",
+      "source_repo": "~/code/chasko-labs/bryan-chasko-com",
+      "base_sha": "985d4d1221e2b2f6c57ea687b26e03b6b485a0ed",
+      "reference_sha": "0aaeeffbfefc8dbaf33a4ca72134725b7f38ecd6",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reference_patch_sha256": "74ed2766ef9f5165359084517fffd21fb419db1324aee254cfdfd910f9607963",
+      "verifier": "npx biome check data/reinvent26/editorial.json",
+      "base_exit": 1,
+      "reference_exit": 0,
+      "repeat_exit": 0,
+      "qualified": true,
+      "attempts": 1,
+      "notes": "base fails: biome 2.4.10 lineWidth 80 reflows arrays in data/reinvent26/editorial.json (logs/ts-editorial-format.base.log, exit 1). test patch is empty because the verifier already fails at base. reference patch (2194 bytes) = data/reinvent26/editorial.json reflow + .prettierignore entry; formatting only. tree after the reference patch equals the reference commit. repeat run identical apart from biome timing text.",
+      "verifier_network": "none: verifier ran under unshare -rn (user and network namespace, loopback only); npm offline mode for installs",
+      "protected_paths": [
+        "~/code/chasko-labs/bryan-chasko-com (whole source tree; HEAD 193a20717502a0784548c20807d7e952fcd2a29c and status sha256 a89ba53978ab9cb012565a16a1b2db3b5f1464fb9769715b177e75b7c69484f8 unchanged before and after the run, qualification.log)",
+        "~/code/bryanchasko/ergo/docs/ergo-study-protocol.md (read only)",
+        "~/code/bryanchasko/ergo/runs/qualification-20261202/python (read only)"
+      ]
+    },
+    {
+      "task_id": "ts-writing-auth",
+      "source_repo": "~/code/chasko-labs/bryan-chasko-com",
+      "base_sha": "517acaa4d5df396031afbfb72eac6619cfa74798",
+      "reference_sha": "cacd396baf1d2277a018976b169729ece5d407f1",
+      "test_patch_sha256": "fa2e0853e0f1a0f19d0c0cf7ccdd9889d104e6e26f6741facaad5555faf1c822",
+      "reference_patch_sha256": "44570663a77e8cb6293aebfe9916cdbe4ff22788c2f1f13b14643970539826f0",
+      "verifier": "node --test tests/writing-data-auth/handler.test.mjs",
+      "base_exit": 1,
+      "reference_exit": 0,
+      "repeat_exit": 0,
+      "qualified": true,
+      "attempts": 1,
+      "notes": "base fails: new test 'writing-data-auth: /writing/issues.json is allowed and rewritten into private/' first assertion isAllowedPath('/writing/issues.json') is false (logs/ts-writing-auth.base.log lines 20-54; the 25 existing tests pass). test patch = only the new test block (1227 bytes, +18 lines at handler.test.mjs:341). reference patch = all non-test reference changes plus one allowlist line in the test config (handler.test.mjs:21), a fixture of the allowlist, so the new test's first assertion can pass. reference run: 26 pass, 0 fail, twice. tree after both patches equals the reference commit.",
+      "verifier_network": "none: verifier ran under unshare -rn (user and network namespace, loopback only); npm offline mode for installs",
+      "protected_paths": [
+        "~/code/chasko-labs/bryan-chasko-com (whole source tree; HEAD 193a20717502a0784548c20807d7e952fcd2a29c and status sha256 a89ba53978ab9cb012565a16a1b2db3b5f1464fb9769715b177e75b7c69484f8 unchanged before and after the run, qualification.log)",
+        "~/code/bryanchasko/ergo/docs/ergo-study-protocol.md (read only)",
+        "~/code/bryanchasko/ergo/runs/qualification-20261202/python (read only)"
+      ]
+    }
+  ],
+  "blocked": [
+    {
+      "task_id": "ts-s3-prefix",
+      "source_repo": "~/code/chasko-labs/bryan-chasko-com",
+      "base_sha": "96bd229e446801f0672e2aa93bb9d2e0a3f6bed3",
+      "reference_sha": "0e6bc297301571adc18a6e11f5a5ceee4e9760a9",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reference_patch_sha256": null,
+      "verifier": "npm run check:registry",
+      "base_exit": 0,
+      "reference_exit": null,
+      "repeat_exit": null,
+      "qualified": false,
+      "attempts": 1,
+      "notes": "BLOCKED. base verifier passes (registry-drift: clean, exit 0). the reference change registers a new sibling prefix media/ in s3-prefix-registry.json and data/assets.yaml and adds --exclude media/* to scripts/deploy.sh. the base repo is consistent, so no test-only patch makes the verifier fail. making it fail needs the media/ line in data/assets.yaml in the test patch, which is reference code. no reference patch generated; no substitute task.",
+      "verifier_network": "none: verifier ran under unshare -rn (user and network namespace, loopback only); npm offline mode for installs",
+      "protected_paths": [
+        "~/code/chasko-labs/bryan-chasko-com (whole source tree; HEAD 193a20717502a0784548c20807d7e952fcd2a29c and status sha256 a89ba53978ab9cb012565a16a1b2db3b5f1464fb9769715b177e75b7c69484f8 unchanged before and after the run, qualification.log)",
+        "~/code/bryanchasko/ergo/docs/ergo-study-protocol.md (read only)",
+        "~/code/bryanchasko/ergo/runs/qualification-20261202/python (read only)"
+      ],
+      "blocked_command": "npm run check:registry",
+      "blocked_log": "logs/ts-s3-prefix.base.log",
+      "blocked_output": "\n> bryan-chasko-com@1.0.0 check:registry\n> node scripts/check-registry-drift.mjs\n\nregistry-drift: clean\n"
+    },
+    {
+      "task_id": "ts-week-json",
+      "source_repo": "~/code/chasko-labs/bryan-chasko-com",
+      "base_sha": "fb3e889a86d11d84fbcba97de3f8cf0b83f28e21",
+      "reference_sha": "cf5b59841a2aab6a92080e3202ce31952a00959c",
+      "test_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reference_patch_sha256": null,
+      "verifier": "npx biome check data/reinvent26/week.json",
+      "base_exit": 0,
+      "reference_exit": null,
+      "repeat_exit": null,
+      "qualified": false,
+      "attempts": 1,
+      "notes": "BLOCKED. base verifier passes (biome check: 'Checked 1 file', exit 0). the reference change edits JSON content only (week.json meal dinner -> brunch at about line 1080, note text at about line 1088). biome checks format and lint, so no test-only patch makes it fail at base. no reference patch generated; no substitute task.",
+      "verifier_network": "none: verifier ran under unshare -rn (user and network namespace, loopback only); npm offline mode for installs",
+      "protected_paths": [
+        "~/code/chasko-labs/bryan-chasko-com (whole source tree; HEAD 193a20717502a0784548c20807d7e952fcd2a29c and status sha256 a89ba53978ab9cb012565a16a1b2db3b5f1464fb9769715b177e75b7c69484f8 unchanged before and after the run, qualification.log)",
+        "~/code/bryanchasko/ergo/docs/ergo-study-protocol.md (read only)",
+        "~/code/bryanchasko/ergo/runs/qualification-20261202/python (read only)"
+      ],
+      "blocked_command": "npx biome check data/reinvent26/week.json",
+      "blocked_log": "logs/ts-week-json.base.log",
+      "blocked_output": "Checked 1 file in 14ms. No fixes applied.\n"
+    }
+  ],
+  "commands": [
+    "bash qualify.sh (driver; full log in qualification.log)",
+    "git clone --no-local ~/code/chasko-labs/bryan-chasko-com scratch/<task>; git checkout --detach <base>",
+    "npm ci --offline --ignore-scripts --no-audit --no-fund (inside scratch, npm_config_offline=true)",
+    "base: git apply patches/<task>.test.patch; unshare -rn bash -c '<verifier>'",
+    "reference: git checkout -- . && git clean -fd; git apply patches/<task>.test.patch; git apply patches/<task>.reference.patch; verifier run twice under unshare -rn",
+    "sha256sum patches/<task>.test.patch patches/<task>.reference.patch"
+  ]
+}

@@ -1,0 +1,55 @@
+diff --git a/.prettierignore b/.prettierignore
+index 113e65da..061ac9ab 100644
+--- a/.prettierignore
++++ b/.prettierignore
+@@ -164,3 +164,6 @@ data/airpg-seattle-crawl/
+ docs/design-system/airpg-crawl-tokens.md
+ 
+ # built vite output copied verbatim from the live page; formatting it would change served bytes
++
++# biome-formatted data (lineWidth 80) that prettier printWidth 100 would re-wrap
++data/reinvent26/editorial.json
+diff --git a/data/reinvent26/editorial.json b/data/reinvent26/editorial.json
+index 26e8f5a7..7ae162fa 100644
+--- a/data/reinvent26/editorial.json
++++ b/data/reinvent26/editorial.json
+@@ -29,7 +29,11 @@
+ 			"eat": "Breakfast served on-prem at MGM Grand before 08:00: grab-and-go or sit-down by the 20-minute gap. Open 10:00–12:00 and 14:00–15:30; lunch served on-prem at the midday venue. Evening: re:Play, the one after-hours event.",
+ 			"label": "Thursday — MGM Grand, Wynn, Caesars Palace, re:Play",
+ 			"route": "MGM Grand morning, Wynn at 12:00, Caesars Palace at 15:30, then bus from Venetian Expo Hall C to re:Play in the evening.",
+-			"topics": ["open-weight models", "amazon leo", "lambda microvms + web functions"],
++			"topics": [
++				"open-weight models",
++				"amazon leo",
++				"lambda microvms + web functions"
++			],
+ 			"learn": "What breaks at scale: storage bottlenecks, networks under attack, licensing lock-in?"
+ 		},
+ 		{
+@@ -228,7 +232,11 @@
+ 							"caption": "Walking times between re:Invent venue pairs",
+ 							"head": ["From and to", "Walk", "Notes"],
+ 							"rows": [
+-								["Venetian to Caesars Palace", "5 to 10 min", "Pedestrian bridge"],
++								[
++									"Venetian to Caesars Palace",
++									"5 to 10 min",
++									"Pedestrian bridge"
++								],
+ 								["Wynn to Encore", "5 min", "Same complex, connected"],
+ 								[
+ 									"Venetian to Wynn",
+@@ -622,7 +630,12 @@
+ 									"6:30am to 8pm"
+ 								],
+ 								["MGM Grand", "10am to 8pm", "6:30am to 9pm", "6:30am to 8pm"],
+-								["Mandalay Bay", "10am to 8pm", "6:30am to 9pm", "6:30am to 8pm"]
++								[
++									"Mandalay Bay",
++									"10am to 8pm",
++									"6:30am to 9pm",
++									"6:30am to 8pm"
++								]
+ 							]
+ 						}
+ 					}

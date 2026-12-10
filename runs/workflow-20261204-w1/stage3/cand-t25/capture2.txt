@@ -1,0 +1,4 @@
+[fiona] friend: 195.1s 
+[cristine] friend: 204.2s 
+[maya] friend: 235.7s 
+[grace] friend: 210.9s 

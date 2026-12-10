@@ -1,0 +1,28 @@
+{
+  "estimated_cost_usd": 0.072612903,
+  "finish_summary": "Audited README.md lines 1-220 only, per the four-turn plan. Read the range in two reads, then batch-checked every local target with list_files/search_text. All local links and paths exist, including the line-230 anchor, so there are no broken-link findings; external github, s3, aws, and meta urls were not fetched. Wrote .ergo/readme-audit-1-220.md with the required table (lines, what it says, class, action, reason) and the 'keep for the new readme' list. Main findings: stale/conflicting counts (58 validated v1 vs 35 unscored drafts; november 115/16/94/5 scorecard vs 23 reviewed), dated v0.142 status, internal muse code/meta api tooling to move into docs/meta-models.md, sibling-checkout instructions to move into docs/cookbook.md, filler poster aside to cut, and stray _T_ artifacts at lines 133, 149, 158 to fix. No other paths were written.",
+  "id": "readme-shard1",
+  "sign": "docs",
+  "state": {
+    "checks_ok": false,
+    "dirty": true,
+    "export": null,
+    "exports": {},
+    "finished": true,
+    "gate_ok": false,
+    "summary": "Audited README.md lines 1-220 only, per the four-turn plan. Read the range in two reads, then batch-checked every local target with list_files/search_text. All local links and paths exist, including the line-230 anchor, so there are no broken-link findings; external github, s3, aws, and meta urls were not fetched. Wrote .ergo/readme-audit-1-220.md with the required table (lines, what it says, class, action, reason) and the 'keep for the new readme' list. Main findings: stale/conflicting counts (58 validated v1 vs 35 unscored drafts; november 115/16/94/5 scorecard vs 23 reviewed), dated v0.142 status, internal muse code/meta api tooling to move into docs/meta-models.md, sibling-checkout instructions to move into docs/cookbook.md, filler poster aside to cut, and stray _T_ artifacts at lines 133, 149, 158 to fix. No other paths were written.",
+    "tests_ok": false,
+    "two_hand": null,
+    "two_hand_ok": false,
+    "verified_hosts": [],
+    "verify_ok": false
+  },
+  "status": "done",
+  "tool_calls": 10,
+  "turns": 5,
+  "usage": {
+    "inputTokens": 809,
+    "outputTokens": 10769,
+    "totalTokens": 51623
+  }
+}

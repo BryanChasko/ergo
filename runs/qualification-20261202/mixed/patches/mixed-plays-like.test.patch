@@ -1,0 +1,17 @@
+diff --git a/backend/plays-like/src/main.rs b/backend/plays-like/src/main.rs
+index 5a5e6f1..f75e056 100644
+--- a/backend/plays-like/src/main.rs
++++ b/backend/plays-like/src/main.rs
+@@ -111,4 +111,12 @@ mod tests {
+     fn downhill_credits_half_drop() {
+         assert_eq!(plays_like_ft(300.0, -80.0), 260.0);
+     }
++
++    #[test]
++    fn non_finite_query_param_rejected() {
++        let mut raw = std::collections::HashMap::new();
++        raw.insert("from_lat".to_string(), "NaN".to_string());
++        let query = lambda_http::aws_lambda_events::query_map::QueryMap::from(raw);
++        assert!(param(&query, "from_lat").is_err());
++    }
+ }

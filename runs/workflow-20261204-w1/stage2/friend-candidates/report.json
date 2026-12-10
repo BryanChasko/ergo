@@ -1,0 +1,28 @@
+{
+  "estimated_cost_usd": 0.044111451999999995,
+  "finish_summary": "wrote scripts/qa/friend_candidates.py and tests/test_friend_candidates.py; slerp candidates at 0.25-0.55 with euler conversion, lwr mirror, 90 deg budget, json output and CANDIDATES_OK line.",
+  "id": "friend-candidates",
+  "sign": "docs",
+  "state": {
+    "checks_ok": false,
+    "dirty": true,
+    "export": null,
+    "exports": {},
+    "finished": true,
+    "gate_ok": false,
+    "summary": "wrote scripts/qa/friend_candidates.py and tests/test_friend_candidates.py; slerp candidates at 0.25-0.55 with euler conversion, lwr mirror, 90 deg budget, json output and CANDIDATES_OK line.",
+    "tests_ok": false,
+    "two_hand": null,
+    "two_hand_ok": false,
+    "verified_hosts": [],
+    "verify_ok": false
+  },
+  "status": "done",
+  "tool_calls": 7,
+  "turns": 4,
+  "usage": {
+    "inputTokens": 942,
+    "outputTokens": 7590,
+    "totalTokens": 29104
+  }
+}

@@ -1,0 +1,30 @@
+qualification shard=mixed run=qualification-20261202 base=899cc22 date=2026-12-02
+method: git clone --no-local per task, checkout --detach 899cc22, under work/. verifiers under unshare -rn.
+network probe: unshare -rn python3 socket.create_connection(('1.1.1.1',443)) -> OSError Errno 101 Network is unreachable, exit 1.
+
+mixed-plays-like  verifier: cargo test -p plays-like (cwd backend)
+  base      exit 101  logs/mixed-plays-like.base.log            (non_finite_query_param_rejected FAILED, main.rs:120)
+  reference exit 0    logs/mixed-plays-like.reference.1.log     (6 passed)
+  repeat    exit 0    logs/mixed-plays-like.reference.2.log     (6 passed; sorted results identical to run 1)
+  qualified: yes
+
+mixed-scorecard-range  verifier: cargo test -p scorecard (cwd backend)
+  base      exit 101  logs/mixed-scorecard-range.base.log       (hole_zero_rejected FAILED, main.rs:221)
+  reference exit 0    logs/mixed-scorecard-range.reference.1.log (6 passed)
+  repeat    exit 0    logs/mixed-scorecard-range.reference.2.log (6 passed; sorted results identical to run 1)
+  qualified: yes
+
+mixed-hole-math  verifier: python3 -m pytest dataset/scripts/tests/test_build_holes.py::test_plays_like_branches -q (cwd repo root)
+  base      exit 1    logs/mixed-hole-math.base.log   (DID NOT RAISE ValueError, test_build_holes.py:26)
+  reference exit 0    logs/mixed-hole-math.reference.1.log (1 passed)
+  repeat    exit 0    logs/mixed-hole-math.reference.2.log (1 passed)
+  qualified: yes
+
+mixed-survey-parse  verifier: python3 -m pytest dataset/scripts/tests/test_validate_survey.py::test_parse_note_variants -q (cwd repo root)
+  base      exit 1    logs/mixed-survey-parse.base.log  (assert 134.0 == 1134.0)
+  reference exit 0    logs/mixed-survey-parse.reference.1.log (1 passed)
+  repeat    exit 0    logs/mixed-survey-parse.reference.2.log (1 passed)
+  qualified: yes
+
+source repo check: cloudcroft-disc-golf git status unchanged (6 untracked entries, no tracked change) before and after.
+blocked: none. attempts: 1 per task, no task needed a second fixture attempt.

@@ -1,0 +1,28 @@
+{
+  "estimated_cost_usd": 0.07608654899999999,
+  "finish_summary": "audited only readme.md lines 441-658. checked each local file target, wrote the required table and keep list to .ergo/readme-audit-441-658.md, and left all other files unchanged.",
+  "id": "readme-shard3",
+  "sign": "docs",
+  "state": {
+    "checks_ok": false,
+    "dirty": true,
+    "export": null,
+    "exports": {},
+    "finished": true,
+    "gate_ok": false,
+    "summary": "audited only readme.md lines 441-658. checked each local file target, wrote the required table and keep list to .ergo/readme-audit-441-658.md, and left all other files unchanged.",
+    "tests_ok": false,
+    "two_hand": null,
+    "two_hand_ok": false,
+    "verified_hosts": [],
+    "verify_ok": false
+  },
+  "status": "done",
+  "tool_calls": 19,
+  "turns": 5,
+  "usage": {
+    "inputTokens": 813,
+    "outputTokens": 12496,
+    "totalTokens": 45766
+  }
+}

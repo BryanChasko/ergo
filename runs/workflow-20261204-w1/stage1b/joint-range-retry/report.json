@@ -1,0 +1,28 @@
+{
+  "estimated_cost_usd": 0.19195587399999997,
+  "finish_summary": "wrote scripts/qa/joint_range.py (stdlib-only quaternion/euler math with Rz@Ry@Rx convention, swing-twist decomposition, wrist/transition/frame limits, cli printing JOINT_RANGE_JSON and exit 1 on failure) and tests/test_joint_range.py covering identity, 90 deg x round trip, zero swing for pure x twist, friend old/capped rows, and thank-you rows.",
+  "id": "joint-range-retry",
+  "sign": "docs",
+  "state": {
+    "checks_ok": false,
+    "dirty": true,
+    "export": null,
+    "exports": {},
+    "finished": true,
+    "gate_ok": false,
+    "summary": "wrote scripts/qa/joint_range.py (stdlib-only quaternion/euler math with Rz@Ry@Rx convention, swing-twist decomposition, wrist/transition/frame limits, cli printing JOINT_RANGE_JSON and exit 1 on failure) and tests/test_joint_range.py covering identity, 90 deg x round trip, zero swing for pure x twist, friend old/capped rows, and thank-you rows.",
+    "tests_ok": false,
+    "two_hand": null,
+    "two_hand_ok": false,
+    "verified_hosts": [],
+    "verify_ok": false
+  },
+  "status": "done",
+  "tool_calls": 12,
+  "turns": 6,
+  "usage": {
+    "inputTokens": 24,
+    "outputTokens": 38559,
+    "totalTokens": 140993
+  }
+}

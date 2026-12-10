@@ -1,0 +1,40 @@
+{
+  "model": "us.amazon.ergo-1.0",
+  "tasks": [
+    {
+      "id": "thank-you",
+      "max_turns": 20,
+      "mode": "solver",
+      "sign": "thank-you",
+      "worktree": "~/code/chasko-labs/signs-wt-ergo-thank-you-r4"
+    },
+    {
+      "id": "yes",
+      "max_turns": 20,
+      "mode": "solver",
+      "sign": "yes",
+      "worktree": "~/code/chasko-labs/signs-wt-ergo-yes-r4"
+    },
+    {
+      "id": "no",
+      "max_turns": 20,
+      "mode": "solver",
+      "sign": "no",
+      "worktree": "~/code/chasko-labs/signs-wt-ergo-no-r4"
+    },
+    {
+      "id": "question",
+      "max_turns": 20,
+      "mode": "solver",
+      "sign": "question",
+      "worktree": "~/code/chasko-labs/signs-wt-ergo-question-r4"
+    },
+    {
+      "id": "goodbye",
+      "max_turns": 20,
+      "mode": "solver",
+      "sign": "goodbye",
+      "worktree": "~/code/chasko-labs/signs-wt-ergo-goodbye-r4"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+$ cd crates/viseme && wasm-pack build --target web && node ../../scripts/patch-wasm-pkg-name.mjs
+[INFO]: 🎯  Checking for the Wasm target...
+[INFO]: 🌀  Compiling to Wasm...
+    Finished `release` profile [optimized] target(s) in 0.37s
+[INFO]: ⬇️  Installing wasm-bindgen...
+[INFO]: Optimizing wasm binaries with `wasm-opt`...
+[INFO]: Optional field missing from Cargo.toml: 'repository'. This is not necessary, but recommended
+[INFO]: License key is set in Cargo.toml but no LICENSE file(s) were found; Please add the LICENSE file(s) to your project directory
+[INFO]: ✨   Done in 2.88s
+[INFO]: 📦   Your wasm pkg is ready to publish at ~/code/chasko-labs/bace-wt-ergo-hello-friend/crates/viseme/pkg.
+Bundled 988 modules in 455ms
+
+  main.js  3.16 MB  (entry point)
+
+Bundled 1 module in 11ms
+
+  asl-clock.js  5.21 KB  (entry point)
+
+Bundled 1 module in 10ms
+
+  a11y-core.js  2.39 KB  (entry point)
+
+Bundled 1 module in 11ms
+
+  stage-life.js  5.36 KB  (entry point)
+
+--- demo version v0.163
+--- staged dist-sign-demo ---
+273M	dist-sign-demo
+a11y-core.js
+art
+asl-clock.js
+bss-surface.css
+fixtures
+index.html
+main.bc5bb2c4.js
+stage-life.css
+stage-life.js
+ui-juice.css
+viseme_bg.wasm
