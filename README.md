@@ -35,14 +35,15 @@ arithmetic, not a measurement: one ec2 hour at $63.296 equals about 21 million o
 
 open-weights, text-only mixture-of-experts model for software engineering and agentic work, released by amazon frontier model research on december 1, 2026.
 
-| fact                 | value                                            |
-| -------------------- | ------------------------------------------------ |
-| parameters           | 1.1t total, 55b active per token                 |
-| experts              | 256 routed, 8 active, plus 1 shared              |
-| context / max output | 1,048,576 / 128k tokens                          |
-| reasoning            | fixed, always on; thinking tokens bill as output |
-| input                | text only; an image block is rejected            |
-| knowledge cutoff     | june 2026                                        |
+| fact                 | value                                                                                 |
+| -------------------- | ------------------------------------------------------------------------------------- |
+| parameters           | 1.1t total, 55b active per token                                                      |
+| experts              | 256 routed, 8 active, plus 1 shared                                                   |
+| context / max output | 1,048,576 / 128k tokens                                                               |
+| reasoning            | fixed, always on; thinking tokens bill as output                                      |
+| input                | text only; an image block is rejected                                                 |
+| license              | amazon ergo open-weights license; commercial use subject to the acceptable use policy |
+| knowledge cutoff     | june 2026                                                                             |
 
 sources: [model card](https://huggingface.co/Amazon-FMR/Ergo), [aws product page](https://aws.amazon.com/products/ergo/), [kiro model table](https://kiro.dev/docs/models/).
 
@@ -87,7 +88,7 @@ we have not downloaded the weights, started a sagemaker endpoint, rented an ec2 
 - set temperature or other sampler settings on bedrock. the field is rejected.
 - import the weights into bedrock. custom model import caps text models at 200 gb and the smallest weights are 626 gb.
 - use bedrock knowledge bases. the model card lists them as unsupported, so retrieval stays in this repo.
-- fine-tune on a hobby budget. the official lora recipe costs about $524.09 an hour, so $100 buys about 11 minutes.
+- fine-tune on a hobby budget. training is a separate job from hosting, and the official lora recipe (bf16 base weights, 4 nodes) costs about $524.09 an hour, so $100 buys about 11 minutes.
 - fine-tune through serverless customization. the sequence-length table does not list ergo.
 
 ## what self-hosting needs
