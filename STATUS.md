@@ -7,6 +7,7 @@
 - temperature settled: `runs/ergo-temperature-20261210-r1/` sent 0.2 and 1.0 on both profiles; all 4 were rejected with a ValidationException, and the calls without the field succeeded. readme, field notes, and references updated.
 - ledger rebuilt: 635 calls, 14 failed, $5.4313 ($5.377 bedrock, $0.0539 nova act).
 - cleanup: the nova act workflow definition ergo-ui-check and the .scratch/novaact-venv virtualenv were deleted after the run.
+- github returned http 500 on every pr create from 17:06z to 17:17z. two probe branches pushed while diagnosing it stay on origin for the owner prune lane, since prune-merged only removes branches with a merged pr: agent/20261210-nova-act-measured (an earlier commit of pr 54, already merged with it) and agent/20261210-probe-docs (a docs-only copy of the same change).
 
 ## 2026-12-10 real-artifact figures
 
