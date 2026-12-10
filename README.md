@@ -1,10 +1,26 @@
 # ergo
 
-field notes and reproducible evaluations for amazon ergo: the hosted bedrock model and the open-weight release. the question this repo answers: call bedrock, or host the weights?
+a living record of what we know about amazon ergo: what we have measured, what we tried, what we want to try next, and what we wish we could try. amazon ergo is a text-only language model from amazon, released december 1, 2026. you can call it as a hosted model on amazon bedrock, or download the weights and host it yourself. this repo tracks both.
 
-## short answer
+last updated 2026-12-05. dated entries and raw run logs are in [STATUS.md](STATUS.md) and `runs/`. when a claim here changes, change it here and say why in STATUS.md.
 
-call bedrock. measured fleet work cost cents per job. one hour of the cheapest self-hosting node costs $63.296, and bedrock custom model import cannot take the weights.
+## what we know
+
+measured here, from our own run logs:
+
+- bedrock calls work on `us.amazon.ergo-1.0` and `global.amazon.ergo-1.0`. the base model id is not callable.
+- 13 agent runs cost $0.9018 in model fees. finished runs cost 2 to 9 cents. details below.
+- the output budget (`maxTokens`) decides whether a call returns anything: 256 failed 7 of 8 parallel tool-call workers.
+- splitting work into shards beat whole-file work in the one case we compared.
+- ergo rejects image blocks and the temperature field.
+
+taken from amazon's documentation, not yet checked by us:
+
+- the benchmark scores and the model specs below.
+- the vllm and sglang serving commands.
+- the sagemaker lora recipe and its cost.
+
+### cost: bedrock against self-hosting
 
 |              | bedrock                                                                                             | self-host                                                                                                                             |
 | ------------ | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
@@ -13,7 +29,7 @@ call bedrock. measured fleet work cost cents per job. one hour of the cheapest s
 | fine-tune    | none run here; aws documents sagemaker only                                                         | sft lora on 4 `ml.p6-b200.48xlarge` nodes (32 b200), bf16, 16,384 sequence, 2 epochs: about $524.09/hr, so $100 buys about 11 minutes |
 | status       | measured in this repo                                                                               | not tested here; vllm and sglang commands are from the model card                                                                     |
 
-arithmetic, not a measurement: one ec2 hour at $63.296 equals about 21m output tokens at the global bedrock rate.
+arithmetic, not a measurement: one ec2 hour at $63.296 equals about 21 million output tokens at the global bedrock rate.
 
 ## the model
 
@@ -30,9 +46,9 @@ open-weights, text-only mixture-of-experts model for software engineering and ag
 
 sources: [model card](https://huggingface.co/Amazon-FMR/Ergo), [aws product page](https://aws.amazon.com/products/ergo/), [kiro model table](https://kiro.dev/docs/models/).
 
-## what bedrock cost and where it stalled
+## what bedrock cost and where runs got blocked
 
-13 fleet coding jobs: 187 turns, $0.9018. 7 finished at $0.0195 to $0.0925 each. 6 ended blocked and delivered nothing, at $0.038 to $0.1737 each. a stalled job costs more and delivers nothing.
+13 agent runs: 187 turns, $0.9018. 7 finished at $0.0195 to $0.0925 each. 6 ended blocked and delivered nothing, at $0.038 to $0.1737 each. blocked runs tended to cost more than finished ones and delivered nothing; the cost ranges overlap.
 
 - an unsharded whole-file audit wrote nothing in 24 turns. the same work split into three 220-line shards finished in 5 turns each.
 - `maxTokens` 256 failed 7 of 8 parallel tool-call workers (output capped, no tool call). 1024 is the floor for tool calls. long code needs 16,384 or more; truncation appeared at 8,192 and at 16,384, and a retry that doubled to 32,768 finished in 6 turns.
@@ -42,6 +58,38 @@ sources: [model card](https://huggingface.co/Amazon-FMR/Ergo), [aws product page
 
 full tables, run folders, and the fleet rules: [bedrock ergo fleet field notes](docs/bedrock-fleet-field-notes.md).
 
+## what we tried
+
+| date       | what                                                                          | result                                                                                                                                                                                        |
+| ---------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-04 | docs fleets: audit and rewrite a public readme, 11 agent runs                 | $1.3567; one whole-file agent wrote nothing in 24 turns; three 220-line shards finished in 5 turns each                                                                                       |
+| 2026-12-04 | workflow w1: three agents in parallel with staged `.ergo/` context            | heuristic cards finished in 3 turns; the context builder hit its 10-turn cap; joint-range stopped at 16,384 tokens, and a retry with the error fed back and 32,768 tokens finished in 6 turns |
+| 2026-12-05 | exp1: one small docs task, 2 runs per arm, with and without staged context    | all six runs passed the citation check; staging gave no gain on a task this small                                                                                                             |
+| 2026-12-05 | vision arm: composite image with a strict pass/fail schema, on a vision model | passed; a single view with a loose schema misjudged a known good pose                                                                                                                         |
+| 2026-12-05 | bedrock hello smoke and tool-use judge calls                                  | about $0.0003 and $0.0025 per call; forced tool use returns a tool block                                                                                                                      |
+
+we have not downloaded the weights, started a sagemaker endpoint, rented an ec2 gpu node, or run any training. bedrock is the only path we have used.
+
+## what we want to try
+
+1. the paid 100-dollar bedrock study across 12 qualified tasks. it is blocked until all 12 pass the offline qualification gate ([study plan](docs/ergo-experiment-plan.md), [protocol](docs/ergo-study-protocol.md)).
+2. a controlled comparison: bedrock against a self-hosted endpoint, same context, same tasks.
+3. the open-weight smoke on `Amazon-FMR/Ergo` mxfp4, on a sagemaker real-time endpoint first, ec2 as the fallback.
+4. asynchronous inference with scale-to-zero for recurring runs, so nothing bills while idle.
+5. more shard-size and `maxTokens` measurements, since we have one comparison so far.
+6. raw bedrock calls against a hosted agent runtime, to see whether the runtime changes token cost.
+7. prompt optimization and retrieval, then local recipe and dataset validation, before any fine-tune.
+
+## what we wish we could try
+
+- send it images. ergo is text-only, so a second model judges every picture.
+- turn reasoning off or down for simple, high-volume calls. it is fixed, and thinking tokens bill as output.
+- set temperature or other sampler settings on bedrock. the field is rejected.
+- import the weights into bedrock. custom model import caps text models at 200 gb and the smallest weights are 626 gb.
+- use bedrock knowledge bases. the model card lists them as unsupported, so retrieval stays in this repo.
+- fine-tune on a hobby budget. the official lora recipe costs about $524.09 an hour, so $100 buys about 11 minutes.
+- fine-tune through serverless customization. the sequence-length table does not list ergo.
+
 ## what self-hosting needs
 
 | precision | repository              | download |
@@ -50,18 +98,18 @@ full tables, run folders, and the fleet rules: [bedrock ergo fleet field notes](
 | mxfp8     | `Amazon-FMR/Ergo-mxfp8` | 1.17 tb  |
 | bf16      | `Amazon-FMR/Ergo-bf16`  | 2.22 tb  |
 
-| use           | ec2 candidate                                |
-| ------------- | -------------------------------------------- |
-| mxfp4 serving | `p5e.48xlarge`, 8x h200, 1,128 gb            |
-| mxfp8         | `p6-b200.48xlarge`, 8x blackwell, 1,432 gb   |
-| bf16          | p6e-gb200 ultraserver or a multi-node layout |
+| use           | ec2 candidate                                          |
+| ------------- | ------------------------------------------------------ |
+| mxfp4 serving | `p5e.48xlarge`, 8x h200, 1,128 gb                      |
+| mxfp8         | `p6-b200.48xlarge`, 8x blackwell, 1,432 gb             |
+| bf16          | p6e-gb200 ultraserver or a supported multi-node layout |
 
 the model card documents `vllm serve "Amazon-FMR/Ergo"` and `python3 -m sglang.launch_server --model-path "Amazon-FMR/Ergo"`. neither is tested here, and the card gives no minimum gpu configuration. the candidates above are weight-fit guesses, not validated recipes. the local computer is a control plane, not an ergo host.
 
 - bedrock custom model import is ruled out: 200 gb text limit against 626 gb of mxfp4 weights.
 - bedrock marketplace does not list ergo.
-- first candidate: a sagemaker ai real-time endpoint (large model inference container, vllm). container support for ergo is unverified. fallback: a bounded ec2 node with vllm or sglang if quota, container support, or instance fit blocks the managed path. self-hosting is one option, not the goal: run the same fixtures and record startup, serving metrics, and cost.
-- a real-time endpoint bills while `InService`, idle or not. delete the endpoint and endpoint configuration, or terminate the instance, in the same run. for recurring sporadic runs, preflight asynchronous inference with scale-to-zero. serverless inference is out: 6 gb memory limit, no gpu.
+- open weights are the first milestone after the hosted fixture hello world. first candidate: a sagemaker ai real-time endpoint (large model inference container, vllm). container support for ergo is unverified. fallback: a bounded ec2 node with vllm or sglang if quota, container support, or instance fit blocks the managed path. self-hosting is one option, not the goal: run the same fixtures and record startup, serving metrics, and cost.
+- a real-time endpoint bills while `InService`, idle or not. no endpoint is left running between evaluation runs: delete the endpoint and endpoint configuration, or terminate the instance, in the same run. for recurring sporadic runs, preflight asynchronous inference with scale-to-zero. serverless inference is out: 6 gb memory limit, no gpu.
 - customization: prompt optimization and retrieval first, then local recipe and dataset validation. serverless customization is unverified because the sequence-length table omits ergo. the [100-dollar study](docs/ergo-experiment-plan.md) keeps gpu training out of scope.
 
 cost tables and the teardown contract: [roadmap](docs/agent-toolbox-roadmap.md#cost-projections-and-teardown).

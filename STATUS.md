@@ -2,7 +2,7 @@
 
 ## 2026-12-05 readme
 
-- reordered the README decision first: bedrock vs self-host table, measured fleet costs and failure modes, then hosting needs. content kept after review-diff found drops, which were restored. no files created and replaced.
+- rewrote the README as a living record (know, tried, want to try, wish we could try) and reordered it decision first: bedrock vs self-host table, measured fleet costs and failure modes, then hosting needs. content kept after review-diff found drops, which were restored. no files created and replaced.
 
 ## 2026-12-05 bedrock fleet notes
 
