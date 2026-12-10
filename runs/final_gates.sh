@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run the four-host gate for all seven Ergo-repaired signs from the integration worktree.
 set -euo pipefail
-export ASL_IID=i-010153f385faf5098
+export ASL_IID=i-redacted
 WT=~/code/chasko-labs/signs-wt-ergo-final
 RUNNER=~/.local/state/kiro-core/asl-box/blender-aws.sh
 OUT=~/code/bryanchasko/ergo/runs/final-gates

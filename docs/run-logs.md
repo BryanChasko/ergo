@@ -25,19 +25,25 @@ images, animation clips, and pid files stay local; `.gitignore` keeps only text 
 
 these follow common practice for agent tracing: the [opentelemetry gen_ai conventions](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/README.md) for field names, and the redact-before-write and never-zero rules described in [tracing for coding agents](https://dev.to/gosha70/tracing-for-coding-agents-that-redacts-before-it-writes-and-never-reportsan-unknown-as-a-zero-159h).
 
-1. **redact when writing.** every log writer passes text through `ergo_lab.runlog.redact`, which turns local home paths into `~` and arn account ids into `<account>`. nothing is cleaned up later by hand.
-2. **block secrets at push.** `bin/check` runs `python3 -m ergo_lab.runlog check runs`. it fails on aws access key ids, secret key and session token fields, bearer tokens, bedrock api keys, private keys, unredacted text, or a stale ledger. a secret in a log is a writer bug: fix the writer, then the log.
+1. **redact when writing.** every log writer passes text through `ergo_lab.runlog.redact`, which turns local home paths into `~`, aws account ids into `<account>`, ec2 instance ids into `<instance>`, and private host names into `gpu-host` or `file-host`. nothing is cleaned up later by hand.
+2. **block secrets and profanity at push.** `bin/check` runs `python3 -m ergo_lab.runlog check runs`. it fails on aws access key ids, secret key and session token fields, bearer tokens, bedrock api keys, private keys, profanity, unredacted identifiers, or a stale ledger. a finding is a writer bug: fix the writer, then the log.
 3. **unknown is null, never zero.** a field the run did not capture stays null in the ledger. a zero means zero was measured.
 4. **keep the denominator.** runs with model calls but no task reports still appear in the summary, so total spend is never smaller than what was billed.
 5. **keep raw rows.** summaries are built from the jsonl rows. rows are not rewritten into prose or deleted when a run goes badly; blocked and failed rows are the most useful ones.
 6. **one change per run.** a new run changes one thing from the run it is compared with (task size, `maxTokens`, staged context, prompt) and says which in its manifest or in [STATUS.md](../STATUS.md).
+
+## public export
+
+`python3 scripts/export_public.py <dir>` writes a one-commit public copy. it keeps the call and task rows behind the published figures and omits prompts, tool transcripts, worktree paths, and project-specific artifacts. summaries are rebuilt from the sanitized rows, so the published totals can still be checked. the export has no git history: changing the working repo from private to public would expose every earlier commit, including raw tool output and a fake aws key in test history.
+
+run `gitleaks dir <dir>` and `python3 scripts/check_public.py <dir>` against the export before publishing. a finding stops the release.
 
 ## the ledger
 
 ```bash
 python3 -m ergo_lab.runlog ledger runs    # rebuild runs/ledger/calls.jsonl and tasks.jsonl
 python3 -m ergo_lab.runlog summary runs   # per-run calls, cost, tasks done, cost per done task
-python3 -m ergo_lab.runlog check runs     # secrets, redaction, ledger freshness
+python3 -m ergo_lab.runlog check runs     # secrets, profanity, redaction, ledger freshness
 python3 -m ergo_lab.runlog scrub runs     # one-time cleanup of logs written before redaction
 ```
 

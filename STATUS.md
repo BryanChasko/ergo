@@ -1,5 +1,13 @@
 # status
 
+## 2026-12-10 public-readiness pass
+
+- sanitized run logs and tracked docs: aws account ids, ec2 instance ids, and private host names are replaced; the log check now also rejects profanity. no profanity or live secret was found. the only gitleaks history finding is the fake aws key in an old test fixture, removed from the working tree.
+- public export: `scripts/export_public.py` writes a one-commit copy with call and task rows but no prompts, tool transcripts, worktree paths, or project-specific artifacts. `scripts/check_public.py` and gitleaks both pass on the export, and its ledger matches the working ledger (635 calls, 41 tasks, $5.4313).
+- readme now starts with the hosting bill and agent loop, states the monthly self-host estimate, and points students to the guide before `runs/README.md`. the run guide maps each published figure to its evidence.
+- filler removed: "hard limits" is "limits", staging prose drops the banned adjective, and the old "what ergo did for us" heading is gone.
+- the existing private repo cannot be flipped public: its history still carries raw transcripts and the old test fixture. the public link must use the fresh export.
+
 ## 2026-12-10 jargon sweep, figures down to 3
 
 - pulled split, moe, budget, rental, and ladder off the main readme into the staging doc with working-on lists: riddle panel, confusing foot, unexplained chokes, cute rent, missing us dollars. plain sentences keep the moe, budget, and rental-honesty claims on the page. main readme holds agent-loop, jobs, and meters only.
@@ -123,7 +131,7 @@
 
 ## 2026-12-05 workflow w1 stage 4
 
-- gpu `i-010153f385faf5098` was terminated by aws spot reclaim (`Server.SpotInstanceTermination`); the friend candidate gates failed on `InvalidInstanceId` and did not run. no gpu is running for this project.
+- gpu `<instance>` was terminated by aws spot reclaim (`Server.SpotInstanceTermination`); the friend candidate gates failed on `InvalidInstanceId` and did not run. no gpu is running for this project.
 - merged #21: run_agent retries a turn once on max_tokens (doubles the cap to 32768) and reports `blocked_reason`; context_prompt names `.ergo/` paths. three agent rounds: the first two hit turn caps while reading; staging the exact lines to edit got both done.
 - exp1 (one small docs task, 2 runs per arm): out-of-box 4-5 turns, 0.0076-0.0103 usd; tailored with the unnamed context dir 9 turns, about 0.02 usd; tailored after the fix 6-7 turns, 0.0083-0.0095 usd. all six pass the citation check. staging gave no gain on a task this small.
 - signs #224: sign_rotation_budget.py, 7 of 115 signs exceed the 90 deg start-to-end budget (learn, sad, start, that, welcome, work, yes).
@@ -146,7 +154,7 @@
 ## 2026-12-04
 
 - live bedrock smoke: `hello friend` to `us.amazon.ergo-1.0` on profile `jitsi-video-hosting`, region `us-west-2`, exited 0. response `Hello! How can I help you today?`, 68 input tokens, 67 output tokens, 841 ms, estimated 0.00029590 usd. request and response are under `runs/ergo-hello-friend-20261204/`.
-- shared gpu lease: `i-010153f385faf5098`, g6.4xlarge one-time spot in us-west-2b, account `170473530355`, started after the existing stopped box had no spot capacity. recorded in `~/.local/state/kiro-core/known-gpu.list` and `run-gpu:lease:i-010153f385faf5098`. stop and verify in the same run.
+- shared gpu lease: `<instance>`, g6.4xlarge one-time spot in us-west-2b, account `<account>`, started after the existing stopped box had no spot capacity. recorded in `~/.local/state/kiro-core/known-gpu.list` and `run-gpu:lease:<instance>`. stop and verify in the same run.
 - parallel ergo api workers produced the hello layout patch and the friend ASLLVD mapping patch. offline tests pass before integration.
 
 - created private repository `BryanChasko/ergo`. planning prs are merged; offline qualification is complete, and the paid study is blocked.

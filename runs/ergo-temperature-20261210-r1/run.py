@@ -8,6 +8,7 @@ run: PYTHONPATH=. python3 runs/ergo-temperature-20261210-r1/run.py
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import tempfile
 import time
@@ -52,7 +53,7 @@ def converse(model: str, temperature: float | None) -> dict:
                 "--cli-input-json",
                 f"file://{path}",
                 "--profile",
-                "jitsi-video-hosting",
+                os.environ.get("AWS_PROFILE", "default"),
                 "--region",
                 "us-west-2",
                 "--output",

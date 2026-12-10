@@ -81,7 +81,7 @@ both arms use `us.amazon.ergo-1.0`, the same task snapshot, the same verifier, t
 
 arm order is randomized per task with seed 42. the model, region, sampling, and verifier stay identical between arms. the tailored arm is frozen before held-out runs.
 
-a call is one model invocation. an attempt is a verifier cycle. the 20-call figure is a hard cap per task-arm-repetition, not a prediction of actual usage. out-of-box gets one attempt. tailored may use up to three attempts within the same 20-call cap. the repair experiment uses one model call per attempt. reaching the cap fails the task and records the row.
+a call is one model invocation. an attempt is a verifier cycle. the 20-call figure is a cap per task-arm-repetition, not a prediction of actual usage. out-of-box gets one attempt. tailored may use up to three attempts within the same 20-call cap. the repair experiment uses one model call per attempt. reaching the cap fails the task and records the row.
 
 ## experiment matrix
 

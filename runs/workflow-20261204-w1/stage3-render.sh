@@ -21,7 +21,7 @@ s2 = re.sub(r'("lwr": )\([^)]*\)(?=\},\n    # 2026-11-28)', '"lwr": ' + v, s2, c
 open(p, "w").write(s2)
 PY
 	grep -n -A3 '"friend": {"sh": (0.0072' "$src/scripts/blender/render_host_shots.py" >"$out/rows.txt"
-	ASL_IID=i-010153f385faf5098 timeout 900 ~/.local/state/kiro-core/asl-box/blender-aws.sh "friend-$id" "$src" 'set -e; /root/blender-run.sh -P scripts/blender/export_sign_clip.py -- --sign friend --host fiona --out "$OUT/sign-friend.glb" > $OUT/export.txt 2>&1' >"$out/export.log" 2>&1
+	ASL_IID=i-redacted timeout 900 ~/.local/state/kiro-core/asl-box/blender-aws.sh "friend-$id" "$src" 'set -e; /root/blender-run.sh -P scripts/blender/export_sign_clip.py -- --sign friend --host fiona --out "$OUT/sign-friend.glb" > $OUT/export.txt 2>&1' >"$out/export.log" 2>&1
 	echo "export_exit=$?" >"$out/status.txt"
 	cp "/tmp/blender-friend-$id/sign-friend.glb" "$out/sign-friend.glb" || continue
 	cp "$out/sign-friend.glb" "$fixture"
