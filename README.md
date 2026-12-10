@@ -1,6 +1,14 @@
 # Getting to Know the Amazon Ergo Open-Weight Coding Model
 
-a finished agent job on amazon ergo 1.0 costs 2 to 9 cents on amazon bedrock. the same model, handed an unsplit readme, burned 24 turns and wrote nothing, and self-hosting its public weights starts at 8 h200 gpus for $63.296 an hour. task size, output budget, and billing unit decide which of those outcomes a team gets. measured numbers on this page come from the bedrock and nova act run logs committed in `runs/`; estimates name their source in the text, and [references](docs/references/README.md) archives 42 published sources with what each adds.
+a finished agent job on amazon ergo 1.0 costs 2 to 9 cents on amazon bedrock. the same model, handed an unsplit readme, burned 24 turns and wrote nothing, and self-hosting its public weights on eight h200 gpus costs about $45,600 if left running for 30 days. task size, output budget, and billing unit decide which of those outcomes a team gets. measured numbers on this page come from the bedrock and nova act run logs committed in `runs/`; estimates name their source in the text, and [references](docs/references/README.md) archives 42 published sources with what each adds.
+
+## start with the hosting bill, then the agent loop
+
+1. [five hosting paths and their bills](#billing-cents-per-token-credits-per-task-dollars-per-gpu-hour): token, credit, and gpu-hour pricing, including what each path charges while idle.
+2. [one agent turn](#agent-jobs-small-tasks-finish-in-cents-unsplit-tasks-stall): the model asks for a tool, the harness runs it, and the test result decides whether the job is done.
+3. [limits and workarounds](#limits-and-workarounds): context, output, image input, and service limits with the fix for each.
+
+the files in `runs/` are evidence for the measured figures, not the tutorial. start with [the run guide](runs/README.md) if you want to check a number.
 
 ## The model: 1.1 trillion parameters, 55 billion at work per token
 
@@ -89,21 +97,21 @@ _256 chokes · 1024 clears · one measured example each_
 
 ### worked example: a sign animation job finished in 9 turns for $0.022
 
-blender-asl-cheremes animates american sign language signs on 3d characters for a website (public mirror: `BryanChasko/blender-asl-cheremes-public`). each sign needs keyframe timing, a hand path that clears the body, and an exported animation clip. reference timing comes from asllvd, a research dataset of recorded signs.
+blender-asl-cheremes animates american sign language signs on 3d characters for a website (public mirror: `BryanChasko/blender-asl-cheremes-public`). each sign needs keyframe timing, a hand path that clears the body, and an exported animation clip. reference timing comes from a research dataset of recorded signs.
 
 seventeen tools are available to the model on these jobs: file tools (`list_files`, `read_file`, `search_text`, `write_file`, `edit_file`), project tools (`set_layout`, `run_fit`, `apply_fit`, `run_tests`, `run_checks`, `run_gate`, `export_clip`, `verify_clip`, and three more), and `finish`.
 
 a finished `goodbye` job, from `runs/ergo-agent-20261204-r5/goodbye/`:
 
-| turn   | model called                                                      | harness returned                                                         |
-| ------ | ----------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| 1      | `read_file .ergo/summary.json`                                    | asllvd timing for goodbye: a 16.4-frame movement at 24 frames per second |
-| 2      | `set_layout` start 8, start hold 12, end 28, end hold 32, rest 44 | the layout, saved                                                        |
-| 3 to 4 | `run_fit` on one character, then `apply_fit`                      | a hand path that clears the body, written as keyframes                   |
-| 5      | `run_tests` and `run_gate`                                        | `171 passed`; the pose gate passed on all four characters                |
-| 6      | `run_checks`                                                      | the repo checks passed                                                   |
-| 7 to 8 | `export_clip`, `verify_clip`                                      | `sign-goodbye.glb` exported and verified                                 |
-| 9      | `finish`                                                          | job done                                                                 |
+| turn   | model called                                                      | harness returned                                                            |
+| ------ | ----------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| 1      | `read_file .ergo/summary.json`                                    | reference timing for goodbye: a 16.4-frame movement at 24 frames per second |
+| 2      | `set_layout` start 8, start hold 12, end 28, end hold 32, rest 44 | the layout, saved                                                           |
+| 3 to 4 | `run_fit` on one character, then `apply_fit`                      | a hand path that clears the body, written as keyframes                      |
+| 5      | `run_tests` and `run_gate`                                        | `171 passed`; the pose gate passed on all four characters                   |
+| 6      | `run_checks`                                                      | the repo checks passed                                                      |
+| 7 to 8 | `export_clip`, `verify_clip`                                      | `sign-goodbye.glb` exported and verified                                    |
+| 9      | `finish`                                                          | job done                                                                    |
 
 total: 9 turns, 10 tool calls, $0.022 in model fees.
 
@@ -236,7 +244,7 @@ at 141 gb per card (1,128 gb across one 8-card h200 node), the 626 gb mxfp4 weig
 
 aws publishes a lora recipe for fine-tuning ergo on sagemaker hyperpod. lora trains a small add-on layer instead of all 1.1 trillion parameters. the recipe uses 4 `ml.p6-b200.48xlarge` nodes (32 b200 gpus), bf16 base weights, 16,384-token training examples, and 2 passes over the data, at about $524.09 an hour. serverless customization does not list ergo.
 
-## Hard limits and workarounds
+## Limits and workarounds
 
 _every block rule in one place._
 

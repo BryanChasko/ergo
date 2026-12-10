@@ -21,6 +21,18 @@ LEDGER_DIR = "ledger"
 
 HOME_PATH = re.compile(r"/home/[A-Za-z0-9._-]+(?=/|\b)")
 ARN_ACCOUNT = re.compile(r"(arn:aws[a-z-]*:[a-z0-9-]+:[a-z0-9-]*:)\d{12}")
+ACCOUNT_ID = re.compile(r"(?<![\d.])\d{12}(?!\d)")
+INSTANCE_ID = re.compile(r"\bi-[0-9a-f]{8,17}\b")
+HOST_NAME = re.compile(r"\b(?:rocm-aibox|rocmaibox|macmini|mac-mini)\b", re.IGNORECASE)
+
+# public logs should not carry profanity or slurs. the check fails on a match;
+# the writer fixes the log rather than silently rewriting quoted model output.
+PROFANITY = re.compile(
+    r"\b(?:fuck\w*|shit\w*|bitch\w*|bastard\w*|asshole\w*|cunt\w*|dick\w*|piss\w*|"
+    r"crap\w*|damn\w*|whore\w*|slut\w*|fag\w*|retard\w*|nigg\w*|kike\w*|spic\w*|"
+    r"chink\w*|tranny\w*)\b",
+    re.IGNORECASE,
+)
 
 # patterns that must never reach a commit. redact does not rewrite these:
 # a secret in a log is a bug in the writer, so check fails and a person fixes it.
@@ -39,9 +51,21 @@ SECRETS = {
 
 
 def redact(text: str) -> str:
-    """replace local home paths with ~ and account ids inside arns with <account>."""
+    """replace local paths and infrastructure identifiers with public labels."""
     text = HOME_PATH.sub("~", text)
-    return ARN_ACCOUNT.sub(r"\1<account>", text)
+    text = ARN_ACCOUNT.sub(r"\1<account>", text)
+    text = ACCOUNT_ID.sub(
+        lambda match: (
+            match.group()
+            if "frame" in text[max(0, match.start() - 12) : match.start()].lower()
+            else "<account>"
+        ),
+        text,
+    )
+    text = INSTANCE_ID.sub("<instance>", text)
+    return HOST_NAME.sub(
+        lambda match: "gpu-host" if "rocm" in match.group().lower() else "file-host", text
+    )
 
 
 def text_files(root: Path) -> Iterable[Path]:
@@ -70,8 +94,10 @@ def check_tree(root: Path) -> list[str]:
         for label, pattern in SECRETS.items():
             if pattern.search(text):
                 findings.append(f"{path}: {label}")
+        if PROFANITY.search(text):
+            findings.append(f"{path}: profanity")
         if redact(text) != text:
-            findings.append(f"{path}: unredacted home path or arn account id")
+            findings.append(f"{path}: unredacted home path or infrastructure identifier")
     return findings
 
 

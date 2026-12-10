@@ -14,14 +14,14 @@ a figure leaves this file in the same pr that wires it back into the
 readme. assets stay committed under `../assets/charts/` either way, so
 no test or path changes ride along.
 
-## opening: what ergo did for us
+## opening: split work finishes, whole files stall
 
 claim: splitting the readme into shards finishes while the whole file
 stalls. section carries the cost contrast in the first paragraph; the
 figure is the at-a-glance version.
 
 ![split vs unsplit: three numbered 220-line shards finishing in 5 turns each against one whole readme looping for 24 turns with zero words out](../assets/charts/ergo-split-1076x496.png)
-_3 shards · 5 turns each · 3 files vs 24 turns · 0 words_
+_3 shards | 5 turns each | 3 files vs 24 turns | 0 words_
 
 working on: the panel reads as a riddle without the section next to
 it. plan: name the logged comparison in the figure or tighten the
@@ -34,7 +34,7 @@ resident. section carries the size table; the figure is the
 at-a-glance version.
 
 ![mixture of experts: one token through a router, 8 of 256 blocks lit plus 1 always-on](../assets/charts/ergo-moe-1076x743.png)
-_one token in · 8 of 256 lit · 1 shared always on · 247 dark in memory_
+_one token in | 8 of 256 lit | 1 shared always on | 247 dark in memory_
 
 working on (less urgent): the "nothing billed here" foot confuses.
 plan: say what it means, that routing carries no per-expert charge
@@ -47,13 +47,13 @@ bedrock. section carries the full turn table; the figure is the
 at-a-glance version.
 
 ![goodbye job as a strip of 9 frames, one per turn, each with the tool name and a one-word result](../assets/charts/ergo-goodbye-strip-1076x743.png)
-_9 turns · 10 tool calls · $0.022 on bedrock_
+_9 turns | 10 tool calls | $0.022 on bedrock_
 
 working on: frame type runs small in the 9-frame grid at phone
 widths; the t9 wave glyph reads as a glitch, not a wave; the t5
 run_gate footnote sits crammed under the grid. plan: verify the task
 was a blender animation run and what the 9 turns built, then rework
-with real frames from the goodbye pipeline, larger type, a real wave
+with recorded frames from the goodbye pipeline, larger type, a legible wave
 mark, footnote breathing room.
 
 ## aws self-hosted: ec2 or sagemaker ai
@@ -63,7 +63,7 @@ from the memory math table. section carries the precision and fit
 tables; the figure is the at-a-glance version.
 
 ![three weight blocks set into two gpu trays, showing which fit and the headroom left in each](../assets/charts/ergo-weight-trays-1076x743.png)
-_626 / 1170 / 2220 gb · trays 1128 / 1432 gb · math, not serving_
+_626 / 1170 / 2220 gb | trays 1128 / 1432 gb | math, not serving_
 
 working on: cold readers ask what the two trays are and what "not
 tested serving" means. plan: name the trays in plain words (two
@@ -78,7 +78,7 @@ at $63.296 an hour. section carries the rate table; the figure is
 the at-a-glance version.
 
 ![hourly rent bars: sagemaker $72.80 and ec2 $63.30 per hour, two-hour smokes $145.59 and $126.59](../assets/charts/rental-hourly.png)
-_idle bills every hour · published prices · zero self-hosted runs_
+_idle bills every hour | published prices | zero self-hosted runs_
 
 working on: "rent" is cute; these are aws bills. plan: retitle to
 aws bills, name idle plainly, keep the zero-runs honesty.
@@ -90,7 +90,7 @@ rent, owned hardware, and hyperpod training. section carries the
 billing table; the figure is the at-a-glance ladder.
 
 ![billing ladder: bedrock cents and kiro credits per use above, hourly gpu rent, owned hardware, and hyperpod training per hour below](../assets/charts/ergo-billing-ladder-1076x743.png)
-_cents per use · dollars per hour · units labeled_
+_cents per use | dollars per hour | units labeled_
 
 working on: prices never name their currency on a page the whole
 world reads. plan: state us dollars once and use it everywhere, drop

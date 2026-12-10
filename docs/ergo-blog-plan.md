@@ -18,7 +18,7 @@ this is a plan, not a draft. no result numbers, code excerpts, or visual assets 
 
 ## voice and shape
 
-the public post follows `WRITING.md` and `BRAND.md` from the writing workspace. the internal source files are `/home/bryanchasko/writing/WRITING.md` and `/home/bryanchasko/writing/BRAND.md`.
+the public post follows `WRITING.md` and `BRAND.md` from the writing workspace. the internal source files are `~/writing/WRITING.md` and `~/writing/BRAND.md`.
 
 - use "i" for bryan's decisions and experience. use "you" for procedures. use "we" only for a named team decision.
 - open with a concrete result, then the thesis. showcase before spec.

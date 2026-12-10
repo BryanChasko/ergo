@@ -1,5 +1,17 @@
 # status
 
+## 2026-12-10 public guide link
+
+- public copy is live at https://github.com/BryanChasko/ergo-guide with one commit and no private history. the readme and 73 tests pass there; the public scan reports 0 findings and gitleaks reports no leaks. the working repo stays private. poll links use the public guide, not the private `runs/` tree.
+
+## 2026-12-10 public-readiness pass
+
+- sanitized run logs and tracked docs: aws account ids, ec2 instance ids, and private host names are replaced; the log check now also rejects profanity. no profanity or live secret was found. the only gitleaks history finding is the fake aws key in an old test fixture, removed from the working tree.
+- public export: `scripts/export_public.py` writes a one-commit copy with call and task rows but no task prompts, tool transcripts, worktree paths, or project-specific artifacts. `scripts/check_public.py` and gitleaks both pass on the export, and its ledger matches the working ledger (635 calls, 41 tasks, $5.4313).
+- readme now starts with the hosting bill and agent loop, states the monthly self-host estimate, and points students to the guide before `runs/README.md`. the run guide maps each published figure to its evidence.
+- filler removed: the limits heading and the spending tables drop empty intensifiers, staging prose drops the banned adjective, and the first-person heading is gone.
+- the existing private repo cannot be flipped public: its history still carries raw transcripts and the old test fixture. the public link must use the fresh export.
+
 ## 2026-12-10 meters go loud on idle
 
 - five meters now shouts idle: amber "$0 at idle" on bedrock and kiro, dim notes on the billed three, foot chatter deleted, every meter carries its rate (bedrock cents a job, kiro dollars a credit, hourly rent, sunk hardware, training hourly).
@@ -30,9 +42,9 @@
 - cleanup: the nova act workflow definition ergo-ui-check and the .scratch/novaact-venv virtualenv were deleted after the run.
 - github returned http 500 on every pr create from 17:06z to 17:17z. two probe branches pushed while diagnosing it stay on origin for the owner prune lane, since prune-merged only removes branches with a merged pr: agent/20261210-nova-act-measured (an earlier commit of pr 54, already merged with it) and agent/20261210-probe-docs (a docs-only copy of the same change).
 
-## 2026-12-10 real-artifact figures
+## 2026-12-10 recorded-artifact figures
 
-- hero is now a code-drawn split-vs-unsplit panel (3 numbered 220-line shards at 5 turns each vs the whole readme at 24 turns, 0 words) and billing closes with a code-drawn ladder (bedrock cents and kiro credits per use, hourly rent, owned hardware, hyperpod training). both carry real readme numbers in code, flat full-bleed, no painterly plates. the two-paths hero webp is deleted; the token cup stays until its section gets the same treatment.
+- hero is now a code-drawn split-vs-unsplit panel (3 numbered 220-line shards at 5 turns each vs the whole readme at 24 turns, 0 words) and billing closes with a code-drawn ladder (bedrock cents and kiro credits per use, hourly rent, owned hardware, hyperpod training). both carry measured readme numbers in code, flat full-bleed, no painterly plates. the two-paths hero webp is deleted; the token cup stays until its section gets the same treatment.
 
 ## 2026-12-10 strands eval task pack
 
@@ -62,7 +74,7 @@
 
 - README opens on the cost and stall contrast instead of the release date. headings state the takeaway (model size vs active size, small tasks finish while unsplit tasks stall, billing units). model facts are one table of decision numbers; general definitions cut.
 - every billing section states its unit, idle behavior, and whether its numbers are measured, estimated, or published. the lora recipe is labeled sagemaker hyperpod, which bills while the cluster exists.
-- block rules (images, temperature, fixed reasoning, inference profiles, knowledge bases, serverless inference, custom model import, fine-tune cost) live once, in the hard limits table.
+- block rules (images, temperature, fixed reasoning, inference profiles, knowledge bases, serverless inference, custom model import, fine-tune cost) live once, in the limits table.
 
 ## 2026-12-10 readme limits
 
@@ -74,7 +86,7 @@
 
 ## 2026-12-10 readme for outside readers
 
-- README sections are named for what they hold (meet ergo, what ergo did for us, running ergo, plans and limits, for contributors, reference) instead of part numbers, each with a one-line tagline and image requests for the image team.
+- README sections are named for what they hold (meet ergo, a worked example, running ergo, plans and limits, for contributors, reference) instead of part numbers, each with a one-line tagline and image requests for the image team.
 - the model facts table became paragraphs. the sign animation work is introduced with the project, the harness loop, the tools, and a turn-by-turn table of the finished goodbye job from its transcript.
 - the base model id line now explains the inference profiles. the benchmark line now says this repo measures cost and finish rate instead of rerunning benchmarks.
 - removed the promotional credits footnote, the unlisted-models paragraph, the other-providers paragraph, and the retirement column from the active model table. retired amazon models keep their own table.
@@ -127,7 +139,7 @@
 
 ## 2026-12-05 workflow w1 stage 4
 
-- gpu `i-010153f385faf5098` was terminated by aws spot reclaim (`Server.SpotInstanceTermination`); the friend candidate gates failed on `InvalidInstanceId` and did not run. no gpu is running for this project.
+- gpu `<instance>` was terminated by aws spot reclaim (`Server.SpotInstanceTermination`); the friend candidate gates failed on `InvalidInstanceId` and did not run. no gpu is running for this project.
 - merged #21: run_agent retries a turn once on max_tokens (doubles the cap to 32768) and reports `blocked_reason`; context_prompt names `.ergo/` paths. three agent rounds: the first two hit turn caps while reading; staging the exact lines to edit got both done.
 - exp1 (one small docs task, 2 runs per arm): out-of-box 4-5 turns, 0.0076-0.0103 usd; tailored with the unnamed context dir 9 turns, about 0.02 usd; tailored after the fix 6-7 turns, 0.0083-0.0095 usd. all six pass the citation check. staging gave no gain on a task this small.
 - signs #224: sign_rotation_budget.py, 7 of 115 signs exceed the 90 deg start-to-end budget (learn, sad, start, that, welcome, work, yes).
@@ -150,7 +162,7 @@
 ## 2026-12-04
 
 - live bedrock smoke: `hello friend` to `us.amazon.ergo-1.0` on profile `jitsi-video-hosting`, region `us-west-2`, exited 0. response `Hello! How can I help you today?`, 68 input tokens, 67 output tokens, 841 ms, estimated 0.00029590 usd. request and response are under `runs/ergo-hello-friend-20261204/`.
-- shared gpu lease: `i-010153f385faf5098`, g6.4xlarge one-time spot in us-west-2b, account `170473530355`, started after the existing stopped box had no spot capacity. recorded in `~/.local/state/kiro-core/known-gpu.list` and `run-gpu:lease:i-010153f385faf5098`. stop and verify in the same run.
+- shared gpu lease: `<instance>`, g6.4xlarge one-time spot in us-west-2b, account `<account>`, started after the existing stopped box had no spot capacity. recorded in `~/.local/state/kiro-core/known-gpu.list` and `run-gpu:lease:<instance>`. stop and verify in the same run.
 - parallel ergo api workers produced the hello layout patch and the friend ASLLVD mapping patch. offline tests pass before integration.
 
 - created private repository `BryanChasko/ergo`. planning prs are merged; offline qualification is complete, and the paid study is blocked.
@@ -169,7 +181,7 @@
 - open weights are the first milestone after the hosted fixture hello world. preflight a sagemaker ai live endpoint with lmi and vllm first, then fall back to a bounded ec2 smoke. self-hosting is one option, not the goal.
 - bedrock custom model import is ruled out for the current artifact: the text-model limit is 200 gb and mxfp4 is 626 gb. ergo is not in the current bedrock marketplace compatibility table.
 - added [cost and usage projections](docs/cost-and-usage-projections.md): bedrock developer usage patterns, agent-loop examples, hosting and training scenarios, duration expectations, the training procedure, and zero-compute teardown. all figures are scenarios, not measured usage or a training recipe.
-- added [ergo study protocol](docs/ergo-study-protocol.md): 12 candidate tasks across python, typescript, and rust projects, a base-fail/reference-pass qualification gate, paired out-of-box and tailored arms, run-once capture, generated charts, heuristic cards, samples, and blog/video storyboards. planned model spend is 32.92 dollars with a 100-dollar hard ceiling.
+- added [ergo study protocol](docs/ergo-study-protocol.md): 12 candidate tasks across python, typescript, and rust projects, a base-fail/reference-pass qualification gate, paired out-of-box and tailored arms, run-once capture, generated charts, heuristic cards, samples, and blog/video storyboards. planned model spend is 32.92 dollars with a 100-dollar ceiling.
 - added [ergo dispatch plan](docs/ergo-dispatch-plan.md): three parallel qualification shards, a single-writer live run, three analysis shards, writing and review roles, and explicit gates. added [ergo blog plan](docs/ergo-blog-plan.md): a claim-led outline, code-to-prose rules, and one visual todo per header. no visual assets are created.
 - verified the official sagemaker hyperpod sft lora recipe: 4 `ml.p6-b200.48xlarge` nodes, 32 b200 gpus, bf16 weights, a 16,384-token sequence, and 2 epochs. at about 524.09 dollars per hour, it is outside the study budget. the serverless sequence-length table does not list ergo, so serverless customization is unverified.
 - no amazon ergo weights have been downloaded or served. bedrock access, sagemaker instance fit, and ec2 gpu capacity are unverified.

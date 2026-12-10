@@ -1,10 +1,10 @@
 """Host shots for README and docs. Reusable rig utility, not a one-off.
 
-Runs headless on rocmaibox (Blender 4.4.0) against the sibling
+Runs headless on gpu-host (Blender 4.4.0) against the sibling
 sumerian-hosts fixtures. Renders go to the given output dir
 (docs/assets/ or the asset pipeline), never /tmp.
 
-Usage (rocmaibox, from a checkout of this repo or a copy of this file):
+Usage (gpu-host, from a checkout of this repo or a copy of this file):
 
     blender -b --factory-startup --python-exit-code 1 \\
         -P scripts/blender/render_host_shots.py -- \\
@@ -58,7 +58,7 @@ HOST_NAME = os.environ.get("HOST_NAME", "cristine")
 # Fixture root for host rigs. RIG_DIR overrides the default sibling
 # blender-asl-cheremes (site) checkout so the pipeline runs on any
 # workstation. The site repo sits next to this signs repo under
-# ~/code/chasko-labs/ on rocm-aibox.
+# ~/code/chasko-labs/ on gpu-host.
 def _default_rig_base():
     if "RIG_DIR" in os.environ:
         return os.environ["RIG_DIR"]

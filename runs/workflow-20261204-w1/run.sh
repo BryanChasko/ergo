@@ -5,7 +5,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 ergo=~/code/bryanchasko/ergo
 stage="${1:?stage name}"
 cd "$ergo"
-ASL_IID=i-010153f385faf5098 python3 -m ergo_lab.agent --manifest "$here/$stage.jsonl" --out "$here/$stage" \
+ASL_IID=i-redacted python3 -m ergo_lab.agent --manifest "$here/$stage.jsonl" --out "$here/$stage" \
 	--workers 3 --profile jitsi-video-hosting --region us-west-2 --max-tokens "${MAX_TOKENS:-16384}" --max-total-tokens 6000000 \
 	>"$here/$stage.fleet.json" 2>&1
 echo "fleet_exit=$?" >"$here/$stage.checks.txt"
