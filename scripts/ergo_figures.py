@@ -267,7 +267,7 @@ SPLIT = {"shards": 3, "lines_each": 220, "turns_each": 5, "whole_turns": 24, "wh
 
 def split_unsplit(out):
     img, d = canvas(W_HERO, H_HERO)
-    header(d, "split finishes · unsplit stalls", "docs fleet · one logged comparison")
+    header(d, "split finishes · unsplit stalls", "one readme audit · split vs whole")
     foot(d, "hosted on bedrock · field notes · 6 runs", 452)
     d.line([(538, 160), (538, 424)], fill=PANEL_LINE, width=2)
     d.text((292, 168), "3 shards · 220 lines each", font=bold(22), fill=BONE, anchor="ma")

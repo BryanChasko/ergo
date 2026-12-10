@@ -75,6 +75,9 @@ _task + tools · tool call · tool output · finish or cap_
 
 **split big files.** an agent asked to audit a whole readme used 24 turns and wrote nothing. split into three 220-line pieces, the same audit finished in 5 turns per piece. this rests on one logged comparison.
 
+![split vs whole on one readme audit: three numbered shards finishing in 5 turns each against the whole file looping 24 turns with nothing written](assets/charts/ergo-split-1076x496.png)
+_3 shards at 5 turns each · whole file 24 turns · 0 words_
+
 **leave enough output room.** `maxTokens` caps the tokens in one reply, and the hidden reasoning counts against the cap. set too low, the budget runs out mid-reasoning and no tool call or code arrives.
 
 | job type            | `maxTokens`      | measured result                               |
