@@ -177,7 +177,7 @@ def agent_loop(out):
     box(
         d,
         [560, 330, 760, 470],
-        "ergo",
+        "model",
         ["replies with", "tool calls"],
         title_font=bold(26),
     )
