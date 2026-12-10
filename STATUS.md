@@ -1,5 +1,9 @@
 # status
 
+## 2026-12-09 charts, not decoration
+
+- owner review: the seven workshop art plates in the readme communicated nothing about amazon ergo and their captions were slop. all seven deleted from assets/ergo/ (hero gate, verifier conveyor, loop stations, three paths, context lanes, source register, five steps) with their readme blocks. kept visuals are code-drawn charts of numbers already in this readme: the three study charts (budget bar, empty long-context chart, fine-tuning timeline) with plain factual captions, plus three new charts from the readme's own log rows (scripts/readme_charts.py: turns and cost per job shape, monthly bills, hourly rental and two-hour smokes). every caption now states its source rows. tests cover chart determinism, size, and the stalled-row amber fill. the ergo-wt-charts worktree was removed and local branch agent/20261209-charts pruned before merge; the remote branch stays for the owner prune lane.
+
 ## 2026-12-09 rich plates
 
 - the seven art figures in assets/ergo/ are re-rendered rich painterly workshop plates (same stems, claims, captions, and placements); the flat vector set read cheap next to the muse image lane in owner review. the hero is now the 1000x420 band (1076x496 with margin); the old 1076x638 hero file is deleted. data charts (budget bar, long-context, fine-tuning timeline) are unchanged code-drawn figures. sources and gate: blog-image-pipeline proof/ergo/ pr 80 (compare sheet on white and dark, meter clean, rerun byte-identical). the ergo-wt-rich worktree was removed and local branch agent/20261209-ergo-rich pruned before merge; the remote branch stays for the owner prune lane.

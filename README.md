@@ -1,10 +1,5 @@
 # amazon ergo 1.0: a trillion-parameter coder on amazon bedrock, cents per job
 
-![a lidded stone cube waits beside a timber gate frame, one blank card stopped at the bar](assets/ergo/ergo-model-gate-workbench-1076x496.webp)
-
-_the gate first, the bill second. every number below comes from a run
-log, and every source sits in [plans and logs](#plans-and-logs-behind-every-number-above)._
-
 amazon frontier model research built amazon ergo 1.0 at trillion scale: 1.1 trillion parameters, 55 billion working per word across 256 experts, reading room of 1,048,576 tokens. amazon ergo 1.0 writes features, refactors with tests, fixes bugs, generates tests, reviews code, and reads whole repos, traces, logs, and json as text. nova pro judges pictures. titan embeddings rank retrieval text. amazon ergo 1.0 read code, wrote code, ran tests, fixed bugs for us: 13 logged jobs took 187 turns and cost $0.90 in model fees. small jobs finished in 7 to 17 turns for 2 to 9 cents each. whole-file jobs stalled for 24 turns and wrote nothing, shards finished in 5 turns each. numbers below come from our run logs. links point at every log.
 
 contents: [one-line fit](#amazon-ergo-10-fits-in-one-line-11-trillion-parameters-text-only) · [three logged jobs](#three-logged-jobs-pennies-spent-stalls-counted-zero-files-from-blocked-runs) · [finished job cents](#finished-coding-job-2-to-9-cents-on-amazon-bedrock) · [company bill](#company-bill-532-a-month-light-1052-heavy-zero-idle-fees) · [kiro cli](#run-amazon-ergo-10-in-kiro-cli) · [bedrock](#run-amazon-ergo-10-on-amazon-bedrock) · [pictures to nova](#pictures-go-to-nova-text-goes-to-amazon-ergo-10) · [rent gpus](#renting-8-h200-gpus-bills-6330-an-hour) · [training math](#training-amazon-ergo-10-524-an-hour-100-buys-11-minutes) · [known-answer batches](#known-answer-batches-10-of-12-tasks-passed-gates) · [checks](#bincheck-guards-amazon-ergo-10-code-offline) · [plans and logs](#plans-and-logs-behind-every-number-above) · [the loop closes](#the-loop-closes)
@@ -33,9 +28,7 @@ amazon reports 74.2% on deepswe, 31.5% on frontierswe v2, 46.2% on terminal-benc
 
 ![an empty chart: four context sizes by three evidence positions, no marks yet](assets/ergo/ergo-long-context-empty-chart-1076x743.webp)
 
-_the reading room above is the advertised maximum. how much of it helps
-on a logged job is still unmeasured: four sizes, three evidence positions,
-zero plotted points._
+_no run on record measures pass rate by context size. the rings stay empty until 100k, 250k, 500k, and 1m are each run with evidence at start, middle, and end._
 
 ## three logged jobs: pennies spent, stalls counted, zero files from blocked runs
 
@@ -45,7 +38,9 @@ amazon ergo 1.0 finished chunked jobs fast and stalled on whole-file jobs. one a
 
 amazon ergo 1.0 ran 13 coding jobs in fleets. 7 jobs finished. 6 jobs stalled. finished jobs took 7 to 17 turns, cost $0.0195 to $0.0925 each. stalled jobs took 14 to 24 turns, cost $0.038 to $0.1737 each, delivered zero files. total bill: $0.9018.
 
-full logs: [bedrock fleet field notes](docs/bedrock-fleet-field-notes.md), [status](STATUS.md).
+![turn ranges per job shape: small docs jobs at 4 to 7 turns, finished fleets at 7 to 17, stalled fleets at 14 to 24, one whole readme at 24 with zero words](assets/charts/jobs-turns.png)
+
+_turns and cost per job from the paragraphs above. drawn in code by `scripts/readme_charts.py` from the same log rows. full logs: [bedrock fleet field notes](docs/bedrock-fleet-field-notes.md), [status](STATUS.md). _turns and cost per job shape, from the paragraphs above, drawn in code by `scripts/readme_charts.py`._
 
 ## finished coding job: 2 to 9 cents on amazon bedrock
 
@@ -65,12 +60,6 @@ worked examples from our logs:
 
 recipe per job: name exact files in the prompt. cap turns above expected turns. set output budget high enough for thinking plus final code. run a verifier test after every save. test results decide pass or fail. agent summaries carry zero weight.
 
-![five textured lanes converge on a gate; one arrow returns to a small cube](assets/ergo/ergo-context-lanes-repair-1076x743.webp)
-
-_staged context in, verifier verdict out, failure back in as repair.
-the lanes are policies the test jobs below measure, not gains claimed
-here._
-
 output budgets that worked for amazon ergo 1.0:
 
 - tool calls: set `maxTokens` at 1024 or higher. 256 starved 7 of 8 parallel workers. zero tool calls came back.
@@ -87,6 +76,10 @@ amazon ergo 1.0 on amazon bedrock bills per use. idle time bills zero dollars. c
 | active            |           60 | 20k in, 3k out         |                   $42.11 |
 | heavy agent fleet |          150 | 50k in, 8k out         |                  $268.62 |
 | stress fleet      |          300 | 100k in, 15k out       |                $1,052.70 |
+
+![monthly bill bars: light $5.32, active $42.11, heavy fleet $268.62, stress fleet $1,052.70](assets/charts/monthly-bill.png)
+
+_monthly bills from the table above: 22 workdays, thinking counted as output, zero idle fees. projections at us prices, not invoices._
 
 global prices run about 9% lower. projections, zero idle fees, zero rented computers. full math: [cost and usage projections](docs/cost-and-usage-projections.md).
 
@@ -152,11 +145,6 @@ amazon ergo 1.0 fleets run cookbook shape. lead agent makes once-decisions. work
 
 gaps against cookbook shape, stated plainly: widest measured fan-out is 8 workers, zero 16-worker runs on record. zero sample-to-taxonomy runs. zero agreement percent against ground truth. filed counts in experiments below say done and blocked plainly.
 
-![one cube at center ringed by card stacks, tools, a gate frame, and an empty tray](assets/ergo/ergo-model-loop-stations-1076x743.webp)
-
-_one model call inside the loop. task, context, tools, verifier, and
-ledger set the turns and the bill around it._
-
 model pillars, team pick order by job class. ladder climbs spend and capability per rung. pick by job, every rung measured or labelled pick:
 
 | rung job                    | model pick                                                                         | status in our runs                                                                                                                                                                                                                                                                                                   |
@@ -187,12 +175,6 @@ december 17 ember workshop stays meta-only for public judging. amazon ergo 1.0 s
 
 amazon published amazon ergo 1.0 weights for download. download sizes tower over typical disks. renting time on huge gpu computers bills dollars by the hour. teams pay hourly rent plus storage plus data transfer. delete endpoints and terminate instances inside the same run that starts rental. idle rented endpoints bill every hour.
 
-![one cube branches along three paths to a token tap, a tall tower, and a crate on a pallet jack](assets/ergo/ergo-one-weights-three-paths-1076x743.webp)
-
-_one weight artifact, three operating models below: token-priced managed
-inference, a managed endpoint that bills while idle, and a rented
-instance that bills until terminated._
-
 | format | repo                    |    size |
 | ------ | ----------------------- | ------: |
 | mxfp4  | `Amazon-FMR/Ergo`       |  626 gb |
@@ -205,6 +187,10 @@ instance that bills until terminated._
 | amazon ec2 `p5e.48xlarge`, 8x h200 gpus          |                           $63.296 | rental fallback, vllm or sglang serving, sizing unproven |
 | amazon bedrock custom import                     | $0 hourly, per-token after import | blocked today: 200 gb import cap vs 626 gb mxfp4 weights |
 | amazon bedrock marketplace                       |                         $0 hourly | absent from current compatibility table                  |
+
+![hourly rent bars: sagemaker $72.80 and ec2 $63.30 per hour, two-hour smokes $145.59 and $126.59](assets/charts/rental-hourly.png)
+
+_hourly rent and two-hour smoke totals from the table above, us-west-2 price lists. storage, transfer, and token fees extra._
 
 rental tables above carry planning math from price lists. two-hour rental smoke, planning math: $145.59 on sagemaker ai, $126.59 on ec2, plus storage, transfer, token fees. model card documents vllm serving with `vllm serve "Amazon-FMR/Ergo"` and sglang serving with `python3 -m sglang.launch_server --model-path "Amazon-FMR/Ergo"`. amazon bedrock results above carry our measured record.
 
@@ -222,8 +208,7 @@ amazon sagemaker ai fine-tuning supports amazon ergo 1.0. amazon ships an offici
 
 ![four cost bars rising past an amber $100 budget line, logarithmic axis](assets/ergo/ergo-finetune-cost-timeline-1076x743.webp)
 
-_the same math as a picture, drawn in code from the recipe rates in
-this section. the budget line sits below the 30-minute bar._
+_recipe rent at $524.09 per hour: 30 minutes $262.05, 1 hour $524.09, 4 hours $2,096.36, 24 hours $12,578.18. the $100 line is crossed at about 11 minutes, before the first bar ends. cost axis logarithmic._
 
 cheaper gains come first for most teams:
 
@@ -255,18 +240,7 @@ qualification record: 10 of 12 candidate test jobs passed gates. two typescript 
 
 planned tracks, amazon ergo 1.0 only: track one, amazon bedrock hello job with known right answers. track two, rented-computer smoke with mxfp4 weights. track three, coding jobs from run logs, amazon bedrock vs rented computer, identical staged files, identical prompts, verifier decides.
 
-![cards ride a conveyor into a gate; one amber-edged card stops at the bar, an empty tray sits below](assets/ergo/ergo-verifier-gate-cards-1076x743.webp)
-
-_the two typescript jobs above, as a picture: a verifier that already
-passes at base stops the card before any paid call can prove a fix._
-
 full test design: [rag evaluation plan](docs/rag-eval-plan.md), [study protocol](docs/ergo-study-protocol.md), [100-dollar study](docs/ergo-experiment-plan.md).
-
-![five ascending steps: card stack, tray, sealed glass case, paired slabs, curled receipt](assets/ergo/ergo-qualified-task-steps-1076x743.webp)
-
-_the qualification chain above, as five steps in order: cards, logs,
-frozen manifest, paired rows, teardown receipt. no step is skipped
-after the freeze._
 
 ## bin/check guards amazon ergo 1.0 code offline
 
@@ -285,9 +259,7 @@ plans and logs below track amazon ergo 1.0 measured runs, costs, studies.
 
 ![a horizontal bar split to scale: amber planned segment, reserve segment, outlined unallocated segment](assets/ergo/ergo-budget-bar-plan-1076x743.webp)
 
-_the 100-dollar study plan from the list below, to scale and drawn in
-code: $32.92 planned, $30.00 replication reserve, $37.08 unallocated
-under the $100 ceiling. a plan, not a measured bill._
+_100-dollar study plan from the 100-dollar study doc below: $32.92 planned experiments, $30.00 replication reserve, $37.08 unallocated. a plan, not a measured bill._
 
 - [bedrock fleet field notes](docs/bedrock-fleet-field-notes.md): measured amazon ergo 1.0 behavior, token budgets, chunking wins, fleet costs, hybrid nova split.
 - [cost and usage projections](docs/cost-and-usage-projections.md): per-month company bills, rental math, training math, teardown steps.
@@ -305,10 +277,4 @@ opening problem: whole-file jobs stalled 24 turns and wrote nothing. closing sta
 
 chunk the file. stage the lines. let tests call pass.
 
-![an index cabinet of blank cards in four tabbed rows, one card pulled forward with an amber tab](assets/ergo/ergo-source-register-cards-1076x743.webp)
-
-_the register shape behind the list above: every measured claim in this
-readme traces to a log or a plan in it, or stays flagged unverified.
-figures in `assets/ergo/`: wordless plates and code-drawn data charts,
-finished to one card edge so each reads the same on light and dark
-surfaces, charted and scored in the blog-image-pipeline proof folder._
+_every chart in this readme is drawn in code from the tables and log rows beside it (`scripts/readme_charts.py`, plus the three study charts in `assets/ergo/` from the blog-image-pipeline proof set). no decorative images._
