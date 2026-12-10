@@ -2,13 +2,13 @@
 
 ## 2026-12-10 backlog closeout
 
-- public guide: https://github.com/BryanChasko/ergo-guide is public with no private history. its check passes 74 tests, `scripts/check_public.py` reports 0 findings, and gitleaks finds no leaks. dependabot pr 1 and sync prs 2 and 3 are merged.
+- guide: all work stays in https://github.com/BryanChasko/ergo. the separate public mirror created during this session was deleted; no second repo is used.
 - blog: chasko-labs/writing-private#237 is merged at d016e65. the draft keeps the blocked qualification study separate from later agent runs. its three image urls and two public guide links return 200.
 - branches: 25 merged agent branches are pruned. probe branches `agent/20261210-nova-act-measured` and `agent/20261210-probe-docs` remain because they have no merged pr; their content is already in main. a closed figure-pr branch from another session and open prs 67 and 69 are left for their authors.
 
 ## 2026-12-10 public guide link
 
-- public copy is live at https://github.com/BryanChasko/ergo-guide with no private history. the readme and 74 tests pass there; the public scan reports 0 findings and gitleaks reports no leaks. the working repo stays private. poll links use the public guide, not the private `runs/` tree.
+- repo link: https://github.com/BryanChasko/ergo. the repo is public, including its full commit history. older commits contain raw transcripts and the old test fixture; the current tree is sanitized and the public export stays reproducible with `scripts/export_public.py`.
 
 ## 2026-12-10 public-readiness pass
 
@@ -16,7 +16,7 @@
 - public export: `scripts/export_public.py` writes a copy with no private git history, with call and task rows but no task prompts, tool transcripts, worktree paths, or project-specific artifacts. `scripts/check_public.py` and gitleaks both pass on the export, and its ledger matches the working ledger (635 calls, 41 tasks, $5.4313).
 - readme now starts with the hosting bill and agent loop, states the monthly self-host estimate, and points students to the guide before `runs/README.md`. the run guide maps each published figure to its evidence.
 - filler removed: the limits heading and the spending tables drop empty intensifiers, staging prose drops the banned adjective, and the first-person heading is gone.
-- the existing private repo cannot be flipped public: its history still carries raw transcripts and the old test fixture. the public link must use the fresh export.
+- visibility: bryan approved public access on 2026-12-10 after the history warning. the repo is public with older raw transcripts in history; the current tree is sanitized.
 
 ## 2026-12-10 meters go loud on idle
 
