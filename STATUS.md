@@ -1,5 +1,9 @@
 # status
 
+## 2026-12-10 public guide link
+
+- public copy is live at https://github.com/BryanChasko/ergo-guide with one commit and no private history. the readme and 73 tests pass there; the public scan reports 0 findings and gitleaks reports no leaks. the working repo stays private. poll links use the public guide, not the private `runs/` tree.
+
 ## 2026-12-10 public-readiness pass
 
 - sanitized run logs and tracked docs: aws account ids, ec2 instance ids, and private host names are replaced; the log check now also rejects profanity. no profanity or live secret was found. the only gitleaks history finding is the fake aws key in an old test fixture, removed from the working tree.
