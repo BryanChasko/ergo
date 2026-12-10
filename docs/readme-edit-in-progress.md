@@ -71,18 +71,6 @@ rentable 8-gpu nodes), say the figure is memory math with zero
 self-hosted runs behind it, drop the rim rails, seat annotations
 inside or below the bars.
 
-## aws self-hosted rental rates
-
-claim: aws bills by the hour with idle included; self-hosting starts
-at $63.296 an hour. section carries the rate table; the figure is
-the at-a-glance version.
-
-![hourly rent bars: sagemaker $72.80 and ec2 $63.30 per hour, two-hour smokes $145.59 and $126.59](../assets/charts/rental-hourly.png)
-_idle bills every hour | published prices | zero self-hosted runs_
-
-working on: "rent" is cute; these are aws bills. plan: retitle to
-aws bills, name idle plainly, keep the zero-runs honesty.
-
 ## billing close: trainable sagemaker hyperpod lora
 
 claim: per-use bedrock cents and kiro credits against hourly gpu

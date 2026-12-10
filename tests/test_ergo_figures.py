@@ -90,6 +90,15 @@ def test_budget_matches_measured_rows():
     }
 
 
+def test_rental_matches_readme_table():
+    assert figures.RENTAL_ROWS == [
+        ("sagemaker endpoint · per hour", 72.795, "$72.795"),
+        ("ec2 p5e.48xlarge · per hour", 63.296, "$63.296"),
+        ("2-hour smoke · sagemaker", 145.59, "$145.59"),
+        ("2-hour smoke · ec2", 126.59, "$126.59"),
+    ]
+
+
 def test_meters_idle_free_two_read_zero():
     assert len(figures.METERS) == 5
     units = [unit for _, unit, _, _, _ in figures.METERS]
