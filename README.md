@@ -227,6 +227,7 @@ on-demand prices in us-west-2 for the mxfp4 node:
 | sagemaker ai `ml.p5en.48xlarge` (managed endpoint) | $72.795  | $145.59           | about 82.4       |
 
 ![hourly rent bars: sagemaker $72.80 and ec2 $63.30 per hour, two-hour smokes $145.59 and $126.59](assets/charts/rental-hourly.png)
+_idle bills every hour · published prices · zero self-hosted runs_
 
 storage, data transfer, and bedrock token fees for comparison runs are extra. since an always-on endpoint bills every hour it exists, each test run deletes the endpoint and its configuration, or terminates the ec2 instance, before it ends. asynchronous inference can scale to zero between occasional runs and is the first option to check.
 

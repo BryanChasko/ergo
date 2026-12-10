@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
+import json
 import pathlib
 
 import pytest
@@ -91,11 +92,27 @@ def test_meters_idle_free_two_read_zero():
     assert zeros == [(("bedrock",)), (("kiro cli",))]
 
 
-def test_jobs_totals_match_ledger():
-    turns = sum(t for _, t, _, _ in figures.JOBS)
-    cost = sum(c for _, _, c, _ in figures.JOBS)
-    done = sum(1 for _, _, _, d in figures.JOBS if d)
-    assert turns == 187
-    assert round(cost, 4) == 0.9018
-    assert done == 7
+LEDGER_RUN = "ergo-agent-20261204"
+
+
+def _ledger_rows():
+    path = ROOT / "runs" / "ledger" / "tasks.jsonl"
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
+def test_jobs_match_ledger_rows():
+    rows = _ledger_rows()
     assert len(figures.JOBS) == 13
+    for name, turns, cost, done in figures.JOBS:
+        run, task = (part.strip() for part in name.split("·"))
+        cand = [
+            row
+            for row in rows
+            if row["run"] in (f"{LEDGER_RUN}-{run}", f"{LEDGER_RUN}-{run}-{task}")
+            and row["task"] == task
+        ]
+        assert len(cand) == 1, name
+        row = cand[0]
+        assert row["turns"] == turns, name
+        assert round(row["estimated_cost_usd"], 4) == cost, name
+        assert row["finished"] == done, name
